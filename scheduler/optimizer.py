@@ -9,7 +9,7 @@ from .conflict import course_occupancy, find_time_conflicts, overlap_slots, stud
 from .course_filter import filter_courses
 from .models import (
     FilterCriteria, OptimizerReport, ScheduleOption, ScheduleScore,
-    ScoreWeights, SystemData,
+    ScoreWeights, SearchContext, SystemData,
 )
 from .result import ErrorItem, NO_FEASIBLE_TIMETABLE, Result
 from .timeslot import describe_slots, parse_slot
@@ -131,11 +131,11 @@ def _search(data, report, baseline):
     report.schedules = [option for _, option in sorted(ranked)]
 
 
-def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria | dict,
+def prepare_search(data: SystemData, sid: str, criteria: FilterCriteria | dict,
                            *, weights: ScoreWeights | dict | None = None,
                            preferred_courses: list[str] | None = None,
                            top_k: int | None = 5) -> Result:
-    """搜尋全部可行課表並評分，回傳 Result(data=OptimizerReport)，不讀寫檔案。
+    """F7/F8 共用準備，回傳 Result(data=SearchContext)，不執行組合搜尋。
 
     data 為 SystemData；sid 不分大小寫；criteria 沿用 F5，學分含已選課程。
     已選課程及已報名活動固定保留。preferred_courses 預設為希望修習清單；
@@ -159,10 +159,43 @@ def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria 
                              preferred if preferred is not None else filtered.data.criteria.desired_courses,
                              top_k)
     errors.extend(_baseline_errors(filtered.data, baseline))
-    if errors:
-        return Result(False, report, errors)
-    _search(normalized, report, baseline)
+    return Result(not errors, SearchContext(normalized, report, baseline), errors)
+
+
+def build_schedule(context: SearchContext, selected: list[int], credits: int) -> ScheduleOption:
+    """以候選索引及總學分建立 F7 評分結果；僅供已驗證可行的組合使用。"""
+    report = context.report
+    options = report.filter_report.candidates
+    added = sorted(options[i].code for i in selected)
+    codes = sorted(report.filter_report.already_enrolled + added)
+    occupancies = context.baseline + [course_occupancy(context.data.courses[code]) for code in added]
+    score = _score(occupancies, codes, set(report.preferred_courses),
+                   set(report.filter_report.criteria.preferred_days), report.weights)
+    return ScheduleOption(codes, added, credits, score, occupancies)
+
+
+def schedule_sort_key(option: ScheduleOption) -> tuple:
+    """回傳 F7 的總分、分項指標、學分及課號排序鍵，供 F8 共用。"""
+    return _rank(option)
+
+
+def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria | dict,
+                           *, weights: ScoreWeights | dict | None = None,
+                           preferred_courses: list[str] | None = None,
+                           top_k: int | None = 5) -> Result:
+    """完整搜尋並回傳 Result(data=OptimizerReport)，參數及錯誤見 prepare_search。
+
+    學分包含已選課程；top_k只限制輸出。無解回傳NO_FEASIBLE_TIMETABLE。
+    不修改資料、不讀寫檔案；供CLI及舊版轉接使用。
+    """
+    prepared = prepare_search(data, sid, criteria, weights=weights,
+                               preferred_courses=preferred_courses, top_k=top_k)
+    context = prepared.data
+    if not prepared.ok:
+        return Result(False, context.report if context else None, prepared.errors)
+    report = context.report
+    _search(context.data, report, context.baseline)
     if not report.feasible_count:
-        errors.append(ErrorItem(NO_FEASIBLE_TIMETABLE,
-                                "候選課程無法同時滿足不衝堂、必修及學分範圍，找不到可行課表"))
-    return Result(not errors, report, errors)
+        return Result(False, report, [ErrorItem(NO_FEASIBLE_TIMETABLE,
+                      "候選課程無法同時滿足不衝堂、必修及學分範圍，找不到可行課表")])
+    return Result(True, report)

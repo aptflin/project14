@@ -1,4 +1,4 @@
-"""F1–F7 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
+"""F1–F8 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
 import re
 
 from f5_system import filterCourses
@@ -12,6 +12,9 @@ from .storage_bridge import legacy_views, record_dict
 from .optimizer import search_best_timetables
 from .optimizer_display import format_optimizer_report
 from .models import ScoreWeights, SystemData
+from .search import compare_searches, run_benchmarks
+from .search_display import format_search_report, search_report_html, search_report_json
+from .storage import save_search_reports
 
 
 def _tokens(text: str) -> list[str]:
@@ -56,9 +59,7 @@ def show_load_report(report) -> None:
         print("資料檔有錯誤，本次工作階段暫停修改與儲存；請確認報告與備份後重新啟動。")
 
 
-def run_optimizer(data: SystemData) -> None:
-    """收集 F7 條件與可調權重，顯示排名、課表及錯誤，不儲存資料。"""
-    print("\n--- F7 最佳課表搜尋 ---")
+def _read_search_options(data: SystemData):
     sid = input("學號：").strip().upper()
     desired = _tokens(input("候選選修課程（逗號或空白分隔，可留空）："))
     required = _tokens(input("必修課程（逗號或空白分隔，可留空）："))
@@ -86,9 +87,59 @@ def run_optimizer(data: SystemData) -> None:
     except (ValueError, TypeError) as exc:
         print(f"[INVALID_VALUE] 輸入格式錯誤：{exc}")
         return
-    result = search_best_timetables(data, sid, criteria, weights=weights,
-                                    preferred_courses=preferred or None, top_k=top_k)
+    return sid, criteria, dict(weights=weights, preferred_courses=preferred or None, top_k=top_k)
+
+
+def run_optimizer(data: SystemData) -> None:
+    """收集 F7 條件與可調權重，顯示排名、課表及錯誤，不儲存資料。"""
+    print("\n--- F7 最佳課表搜尋 ---")
+    options = _read_search_options(data)
+    if options is None:
+        return
+    sid, criteria, keywords = options
+    result = search_best_timetables(data, sid, criteria, **keywords)
     print(format_optimizer_report(result))
+
+
+def run_search_comparison(data: SystemData) -> None:
+    """以目前資料比較F8兩種搜尋，顯示結果但不存檔。"""
+    print("\n--- F8 搜尋演算法比較 ---")
+    options = _read_search_options(data)
+    if options is None:
+        return
+    sid, criteria, keywords = options
+    try:
+        seconds = float(input("每種演算法上限秒數（預設60）：").strip() or 60)
+    except ValueError:
+        print("[INVALID_VALUE] 秒數須為正數。")
+        return
+    print(format_search_report(compare_searches(data, sid, criteria, time_limit=seconds, **keywords)))
+
+
+def run_benchmark_cli(repetitions: int = 3, time_limit: float = 60,
+                       report_dir: str = "test-results/f8") -> int:
+    """執行獨立基準，儲存HTML/JSON並顯示實際完成狀態。"""
+    result = run_benchmarks(repetitions=repetitions, time_limit=time_limit)
+    print(format_search_report(result))
+    if result.data is None:
+        return 1
+    saved = save_search_reports(search_report_json(result), search_report_html(result), report_dir)
+    if saved.ok:
+        print(f"報告已儲存：{report_dir}/f8-report.html、f8-results.json")
+    else:
+        print("\n".join(f"[{e.code}] {e.message}" for e in saved.errors))
+    return 0 if result.ok and saved.ok else 1
+
+
+def search_benchmark_main() -> int:
+    """F8獨立基準命令列，參數錯誤或未完成時回傳非零結束碼。"""
+    import argparse
+    parser = argparse.ArgumentParser(description="F8 窮舉與回溯搜尋效能比較")
+    parser.add_argument("--repetitions", type=int, default=3, help="每組重複次數，1至20")
+    parser.add_argument("--time-limit", type=float, default=60, help="每種演算法的上限秒數")
+    parser.add_argument("--report-dir", default="test-results/f8", help="HTML與JSON報告資料夾")
+    args = parser.parse_args()
+    return run_benchmark_cli(args.repetitions, args.time_limit, args.report_dir)
 
 
 def show_initialization(result: Result) -> None:
@@ -122,6 +173,7 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
         print("\n--- v1 選課系統／F6 資料儲存 ---")
         print("1. 查詢課程  2. 加選  3. 退選  4. 報名活動  5. F5篩選")
         print("6. 資料摘要  7. 取消活動  8. 手動儲存  9. F7最佳課表搜尋  0. 離開")
+        print("10. F8搜尋演算法比較  11. F8效能實驗（8/12/16門）")
         try:
             choice = input("請選擇操作：").strip()
             if choice == "0":
@@ -135,6 +187,10 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
                 print(f"課程 {len(data.courses)}、學生 {len(data.students)}、教室 {len(data.classrooms)}、活動 {len(data.activities)}、選課紀錄 {len(data.enrollment_log)}")
             elif choice == "9":
                 run_optimizer(data)
+            elif choice == "10":
+                run_search_comparison(data)
+            elif choice == "11":
+                run_benchmark_cli()
             elif choice in actions or choice == "8":
                 if not writable:
                     print("[SAVE_FAILED] 載入資料不完整，拒絕修改與儲存。")
@@ -197,6 +253,8 @@ def run_legacy():
         print("10. 列出活動")
         print("11. 多條件課程篩選與可行性檢查 (F5)")
         print("12. 最佳課表搜尋 (F7)")
+        print("13. 搜尋演算法比較 (F8)")
+        print("14. 搜尋效能實驗 (F8，8/12/16門)")
         print("0. 離開系統")
 
         choice = input("請選擇操作: ").strip()
@@ -355,14 +413,17 @@ def run_legacy():
             from scheduler.cli import run_filter
             run_filter(courses, students, activities, classrooms)
 
-        elif choice == "12":
+        elif choice in ("12", "13"):
             from .adapters import system_data_from_records
             try:
                 data = system_data_from_records(courses, students, activities, classrooms)
             except (ValueError, TypeError, KeyError, AttributeError) as exc:
                 print(f"[INVALID_VALUE] 資料無法載入：{exc}")
                 continue
-            run_optimizer(data)
+            (run_optimizer if choice == "12" else run_search_comparison)(data)
+
+        elif choice == "14":
+            run_benchmark_cli()
 
         elif choice == "0":
             print("系統結束。")

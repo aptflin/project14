@@ -29,6 +29,7 @@ python -B -X utf8 run_tests.py
 | `tests/test_f6_storage_and_system.py` | F6 基本儲存、逐筆容錯、備份及參照檢查 |
 | `tests/test_f6_robustness.py` | F6 模型相容、I/O 故障、還原、自動儲存、歷程與跨模組整合 |
 | `tests/test_f7_optimizer.py` | F7 完整搜尋、硬性限制、評分、同分排序、活動日期及新舊 CLI |
+| `tests/test_f8_search.py` | F8 窮舉／回溯完整集合、計時節點、超時、8/12/16門資料與報告 |
 
 所有測試使用記憶體或暫存資料，不會覆寫專案現有的課程、學生與活動 JSON。F1 僅測試目前已實作 API，未將尚未提供的學生 CRUD 或課程修改功能視為已完成。
 
@@ -203,3 +204,17 @@ python -m unittest -v test_f3_system test_f4_system
 輸入必修、候選選修、學分範圍、禁止時段與偏好後，F7 會完整搜尋所有可行組合，預設顯示前 5 組排名、評分明細及 7 × 12 課表。可調整到校天數、空堂、早八、集中跨度、偏好課程比例與偏好星期的權重；同分依固定規則排序。已選課程及活動固定保留，搜尋不會自動加退選或存檔。
 
 四份 PDF 的 v1 尚未定案評分權重、同分排序及輸出組數，本次預設與服務介面詳見 [F7 說明](docs/f7.md)。驗收執行 `python -m pytest -v tests/test_f7_optimizer.py`；全套報告仍用 `python -B -X utf8 run_tests.py`。
+
+## F8 搜尋演算法比較
+
+直接執行效能實驗：
+
+```powershell
+python f8_system.py --repetitions 3 --time-limit 60
+```
+
+比較窮舉與回溯在8、12、16門候選課程下的節點、耗時與可行解數，逐一驗證完整課程集合一致。每組重複3次、交替演算法先後順序，摘要採已完成輪次中位數。報告位於 `test-results/f8/f8-report.html` 與 `f8-results.json`。上限為每種演算法60秒，逾時明確標記部分結果並回傳非零結束碼。
+
+使用目前學生資料：`python main.py --data-dir demo-data` 選 **10** 自訂比較、選 **11** 跑基準。舊入口 `python f1_system.py` 對應 **13**、**14**。比較只提供結果，不會修改選課或活動資料。
+
+驗收執行 `python -m pytest -v tests/test_f8_search.py`。基準資料的正確解數為26、130、378組。節點定義、計時範圍、超時限制、服務介面及實驗初稿詳見 [F8 說明](docs/f8.md)。

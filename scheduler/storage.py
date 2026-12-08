@@ -298,12 +298,12 @@ def _restore_files(committed: list, originals: dict) -> list[str]:
     return errors
 
 
-def _write_transaction(payloads: dict[Path, object]) -> SaveResult:
+def _write_transaction(payloads: dict[Path, object], *, raw_bytes: bool = False) -> SaveResult:
     stages, originals, committed = {}, {}, []
     rollback_errors = []
     try:
         # 全部序列化成功後才建檔，拒絕 NaN／Infinity 與不可序列化物件。
-        encoded = {path: json.dumps(value, ensure_ascii=False, indent=2,
+        encoded = payloads if raw_bytes else {path: json.dumps(value, ensure_ascii=False, indent=2,
                                    allow_nan=False).encode("utf-8")
                    for path, value in payloads.items()}
         for path, content in encoded.items():
@@ -412,3 +412,14 @@ def initialize_demo(data_dir: str) -> SaveResult:
     if any((folder / name).exists() for name in names):
         return SaveResult(False, errors=[ErrorItem("SAVE_FAILED", "資料夾已有資料檔，拒絕覆寫示範資料")])
     return save_all(create_sample_data(), data_dir)
+
+
+def save_search_reports(json_text: str, html_text: str, report_dir: str) -> SaveResult:
+    """原子儲存F8兩份報告，不更動正式資料；失敗回傳SAVE_FAILED並嘗試還原。"""
+    try:
+        folder = Path(report_dir)
+        payloads = {folder / "f8-results.json": json_text.encode("utf-8"),
+                    folder / "f8-report.html": html_text.encode("utf-8")}
+    except (TypeError, ValueError, AttributeError) as exc:
+        return SaveResult(False, errors=[ErrorItem("SAVE_FAILED", f"報告無法儲存：{exc}")])
+    return _write_transaction(payloads, raw_bytes=True)
