@@ -173,3 +173,52 @@ class OptimizerReport:
     schedules: list[ScheduleOption] = field(default_factory=list)
     feasible_count: int = 0
     visited_nodes: int = 0
+
+
+@dataclass
+class SearchContext:
+    """F7/F8 共用的驗證結果；只持有正規化後的獨立資料。"""
+    data: SystemData
+    report: OptimizerReport
+    baseline: list[Occupancy]
+
+
+@dataclass
+class AlgorithmRun:
+    algorithm: str
+    completed: bool = True
+    visited_nodes: int = 0
+    leaf_nodes: int = 0
+    pruned_branches: int = 0
+    elapsed_seconds: float = 0
+    solution_keys: set[tuple[str, ...]] = field(default_factory=set)
+    schedules: list[ScheduleOption] = field(default_factory=list)
+
+
+@dataclass
+class SearchComparison:
+    student_id: str
+    candidate_count: int
+    context: OptimizerReport
+    time_limit: float
+    preparation_seconds: float
+    execution_order: list[str]
+    exhaustive: AlgorithmRun
+    backtracking: AlgorithmRun
+    equivalent: bool | None = None
+    only_exhaustive: list[tuple[str, ...]] = field(default_factory=list)
+    only_backtracking: list[tuple[str, ...]] = field(default_factory=list)
+
+
+@dataclass
+class BenchmarkCase:
+    candidate_count: int
+    comparisons: list[SearchComparison] = field(default_factory=list)
+
+
+@dataclass
+class BenchmarkReport:
+    repetitions: int
+    time_limit: float
+    environment: dict[str, str]
+    cases: list[BenchmarkCase] = field(default_factory=list)
