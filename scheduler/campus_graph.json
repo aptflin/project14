@@ -1,0 +1,37 @@
+{
+  "description": "F9 校園地圖：節點為建築物，邊為雙向步行路線，minutes 為步行分鐘數。",
+  "buildings": [
+    {"building": "GATE", "name": "校門"},
+    {"building": "ADM", "name": "行政大樓"},
+    {"building": "LIB", "name": "圖書館"},
+    {"building": "EE", "name": "電機館"},
+    {"building": "SCI", "name": "科學館"},
+    {"building": "ENG", "name": "工程館"},
+    {"building": "HUM", "name": "人文館"},
+    {"building": "ART", "name": "藝術館"},
+    {"building": "STU", "name": "學生活動中心"},
+    {"building": "CAF", "name": "學生餐廳"},
+    {"building": "GYM", "name": "體育館"},
+    {"building": "DORM", "name": "宿舍"}
+  ],
+  "routes": [
+    {"from": "GATE", "to": "ADM", "minutes": 3},
+    {"from": "ADM", "to": "LIB", "minutes": 4},
+    {"from": "ADM", "to": "STU", "minutes": 5},
+    {"from": "LIB", "to": "EE", "minutes": 6},
+    {"from": "LIB", "to": "SCI", "minutes": 5},
+    {"from": "EE", "to": "SCI", "minutes": 4},
+    {"from": "EE", "to": "ENG", "minutes": 3},
+    {"from": "SCI", "to": "ENG", "minutes": 8},
+    {"from": "SCI", "to": "HUM", "minutes": 6},
+    {"from": "LIB", "to": "HUM", "minutes": 4},
+    {"from": "HUM", "to": "ART", "minutes": 5},
+    {"from": "ART", "to": "STU", "minutes": 4},
+    {"from": "STU", "to": "CAF", "minutes": 2},
+    {"from": "CAF", "to": "GYM", "minutes": 6},
+    {"from": "GYM", "to": "DORM", "minutes": 5},
+    {"from": "CAF", "to": "DORM", "minutes": 7},
+    {"from": "ENG", "to": "GYM", "minutes": 12},
+    {"from": "GATE", "to": "DORM", "minutes": 20}
+  ]
+}

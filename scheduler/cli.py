@@ -1,4 +1,4 @@
-"""F1–F8 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
+"""F1–F9 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
 import re
 
 from f5_system import filterCourses
@@ -15,6 +15,8 @@ from .models import ScoreWeights, SystemData
 from .search import compare_searches, run_benchmarks
 from .search_display import format_search_report, search_report_html, search_report_json
 from .storage import save_search_reports
+from .campus import load_campus_graph
+from .campus_display import format_route_report
 
 
 def _tokens(text: str) -> list[str]:
@@ -90,15 +92,39 @@ def _read_search_options(data: SystemData):
     return sid, criteria, dict(weights=weights, preferred_courses=preferred or None, top_k=top_k)
 
 
-def run_optimizer(data: SystemData) -> None:
-    """收集 F7 條件與可調權重，顯示排名、課表及錯誤，不儲存資料。"""
-    print("\n--- F7 最佳課表搜尋 ---")
+def run_optimizer(data: SystemData, check_travel: bool = False) -> None:
+    """收集 F7 條件與可調權重，顯示排名、課表及錯誤，不儲存資料。
+
+    check_travel=True 時載入 F9 校園地圖，排除下課時間來不及走到下一棟的課表。
+    """
+    print("\n--- F7 最佳課表搜尋" + ("（含 F9 移動時間）" if check_travel else "") + " ---")
+    graph = None
+    if check_travel:
+        loaded = load_campus_graph()
+        if not loaded.ok:
+            print("\n".join(f"[{e.code}] {e.message}" for e in loaded.errors))
+            return
+        graph = loaded.data
     options = _read_search_options(data)
     if options is None:
         return
     sid, criteria, keywords = options
-    result = search_best_timetables(data, sid, criteria, **keywords)
+    result = search_best_timetables(data, sid, criteria, campus_graph=graph, **keywords)
     print(format_optimizer_report(result))
+
+
+def run_route_query() -> None:
+    """F9：輸入兩棟建築（或教室代號），顯示 BFS 與 Dijkstra 路徑，不儲存資料。"""
+    loaded = load_campus_graph()
+    if not loaded.ok:
+        print("\n".join(f"[{e.code}] {e.message}" for e in loaded.errors))
+        return
+    graph = loaded.data
+    print("\n--- F9 校園路徑查詢 ---")
+    print("建築：" + "、".join(f"{code} {name}" for code, name in graph.buildings.items()))
+    start = input("出發建築（如 EE 或 EE-101）：").strip().split("-")[0]
+    goal = input("目的建築（如 GYM 或 GYM-101）：").strip().split("-")[0]
+    print(format_route_report(graph, start, goal))
 
 
 def run_search_comparison(data: SystemData) -> None:
@@ -174,6 +200,7 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
         print("1. 查詢課程  2. 加選  3. 退選  4. 報名活動  5. F5篩選")
         print("6. 資料摘要  7. 取消活動  8. 手動儲存  9. F7最佳課表搜尋  0. 離開")
         print("10. F8搜尋演算法比較  11. F8效能實驗（8/12/16門）")
+        print("12. F9校園路徑查詢  13. F7最佳課表搜尋（含F9移動時間）")
         try:
             choice = input("請選擇操作：").strip()
             if choice == "0":
@@ -191,6 +218,10 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
                 run_search_comparison(data)
             elif choice == "11":
                 run_benchmark_cli()
+            elif choice == "12":
+                run_route_query()
+            elif choice == "13":
+                run_optimizer(data, check_travel=True)
             elif choice in actions or choice == "8":
                 if not writable:
                     print("[SAVE_FAILED] 載入資料不完整，拒絕修改與儲存。")
@@ -255,6 +286,8 @@ def run_legacy():
         print("12. 最佳課表搜尋 (F7)")
         print("13. 搜尋演算法比較 (F8)")
         print("14. 搜尋效能實驗 (F8，8/12/16門)")
+        print("15. 校園路徑查詢 (F9)")
+        print("16. 最佳課表搜尋＋移動時間 (F7+F9)")
         print("0. 離開系統")
 
         choice = input("請選擇操作: ").strip()
@@ -424,6 +457,18 @@ def run_legacy():
 
         elif choice == "14":
             run_benchmark_cli()
+
+        elif choice == "15":
+            run_route_query()
+
+        elif choice == "16":
+            from .adapters import system_data_from_records
+            try:
+                data = system_data_from_records(courses, students, activities, classrooms)
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                print(f"[INVALID_VALUE] 資料無法載入：{exc}")
+                continue
+            run_optimizer(data, check_travel=True)
 
         elif choice == "0":
             print("系統結束。")
