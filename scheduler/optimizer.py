@@ -5,6 +5,7 @@ from itertools import combinations
 from math import isfinite
 
 from .adapters import normalise_data
+from .campus import travel_conflicts
 from .conflict import course_occupancy, find_time_conflicts, overlap_slots, student_occupancies
 from .course_filter import filter_courses
 from .models import (
@@ -105,7 +106,7 @@ def _enumerate_schedules(options, targets, current, minimum, maximum, report):
     yield from visit(0, [], current)
 
 
-def _search(data, report, baseline):
+def _search(data, report, baseline, campus_graph=None, classrooms=None):
     filtered = report.filter_report
     options = filtered.candidates
     targets = [course_occupancy(data.courses[option.code]) for option in options]
@@ -118,6 +119,9 @@ def _search(data, report, baseline):
         added = sorted(options[i].code for i in selected)
         codes = sorted(filtered.already_enrolled + added)
         occupancies = baseline + [targets[i] for i in selected]
+        if campus_graph is not None and travel_conflicts(occupancies, classrooms or {}, campus_graph):
+            report.travel_rejected += 1   # F9：下課時間來不及走到下一棟
+            continue
         score = _score(occupancies, codes, preferred, days, report.weights)
         option = ScheduleOption(codes, added, credits, score, occupancies)
         # 每個課程集合只產生一次；排序鍵含完整代號，故不需比較 option 物件。
@@ -182,7 +186,7 @@ def schedule_sort_key(option: ScheduleOption) -> tuple:
 def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria | dict,
                            *, weights: ScoreWeights | dict | None = None,
                            preferred_courses: list[str] | None = None,
-                           top_k: int | None = 5) -> Result:
+                           top_k: int | None = 5, campus_graph=None) -> Result:
     """完整搜尋並回傳 Result(data=OptimizerReport)，參數及錯誤見 prepare_search。
 
     學分包含已選課程；top_k只限制輸出。無解回傳NO_FEASIBLE_TIMETABLE。
@@ -194,8 +198,16 @@ def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria 
     if not prepared.ok:
         return Result(False, context.report if context else None, prepared.errors)
     report = context.report
-    _search(context.data, report, context.baseline)
+    if campus_graph is not None:
+        # F9：campus_graph 有給才檢查移動時間；已選課程本身走不到就直接回報
+        report.travel_checked = True
+        travel_errors = travel_conflicts(context.baseline, data.classrooms, campus_graph)
+        if travel_errors:
+            return Result(False, report, travel_errors)
+    _search(context.data, report, context.baseline, campus_graph, data.classrooms)
     if not report.feasible_count:
-        return Result(False, report, [ErrorItem(NO_FEASIBLE_TIMETABLE,
-                      "候選課程無法同時滿足不衝堂、必修及學分範圍，找不到可行課表")])
+        message = "候選課程無法同時滿足不衝堂、必修及學分範圍，找不到可行課表"
+        if report.travel_rejected:
+            message += f"（另有 {report.travel_rejected} 組因教室間移動時間不足被排除）"
+        return Result(False, report, [ErrorItem(NO_FEASIBLE_TIMETABLE, message)])
     return Result(True, report)

@@ -173,6 +173,9 @@ class OptimizerReport:
     schedules: list[ScheduleOption] = field(default_factory=list)
     feasible_count: int = 0
     visited_nodes: int = 0
+    # F9：是否檢查教室間移動時間，以及因此被排除的組數
+    travel_checked: bool = False
+    travel_rejected: int = 0
 
 
 @dataclass

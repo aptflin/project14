@@ -29,6 +29,8 @@ def format_optimizer_report(result: Result) -> str:
              "搜尋結果：" + ("成功" if result.ok else "不可行"),
              f"可行課表共 {report.feasible_count} 組；顯示 {len(report.schedules)} 組",
              "搜尋只提供建議；選課與活動資料保持原樣。"]
+    if report.travel_checked:
+        lines.append(f"移動時間檢查：已啟用，排除 {report.travel_rejected} 組下課時間來不及走到的課表")
     lines.extend(f"原因 {i} [{error.code}] {error.message}"
                  for i, error in enumerate(result.errors, 1))
     for option in report.filter_report.excluded:

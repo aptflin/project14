@@ -30,6 +30,7 @@ python -B -X utf8 run_tests.py
 | `tests/test_f6_robustness.py` | F6 模型相容、I/O 故障、還原、自動儲存、歷程與跨模組整合 |
 | `tests/test_f7_optimizer.py` | F7 完整搜尋、硬性限制、評分、同分排序、活動日期及新舊 CLI |
 | `tests/test_f8_search.py` | F8 窮舉／回溯完整集合、計時節點、超時、8/12/16門資料與報告 |
+| `tests/test_f9_campus.py` | F9 校園 Graph、BFS／Dijkstra 最短路徑、移動時間可行性及 F7 整合 |
 
 所有測試使用記憶體或暫存資料，不會覆寫專案現有的課程、學生與活動 JSON。F1 僅測試目前已實作 API，未將尚未提供的學生 CRUD 或課程修改功能視為已完成。
 
@@ -218,3 +219,17 @@ python f8_system.py --repetitions 3 --time-limit 60
 使用目前學生資料：`python main.py --data-dir demo-data` 選 **10** 自訂比較、選 **11** 跑基準。舊入口 `python f1_system.py` 對應 **13**、**14**。比較只提供結果，不會修改選課或活動資料。
 
 驗收執行 `python -m pytest -v tests/test_f8_search.py`。基準資料的正確解數為26、130、378組。節點定義、計時範圍、超時限制、服務介面及實驗初稿詳見 [F8 說明](docs/f8.md)。
+
+## F9 校園移動路徑規劃
+
+校園地圖在 `scheduler/campus_graph.json`：12 個建築物節點、18 條雙向步行路線（分鐘）。BFS 找經過路線最少的路徑，Dijkstra 找步行時間最短的路徑。
+
+```powershell
+python f9_system.py EE GYM
+python main.py --data-dir demo-data
+```
+
+- 新選單 **12**：校園路徑查詢；**13**：F7 最佳課表搜尋並排除「下課 10 分鐘走不到下一棟」的課表。
+- 舊入口 `python f1_system.py`：選單 **15**、**16**。
+
+驗收執行 `python -m pytest -v tests/test_f9_campus.py`。規則、Graph 資料與 TDD 紀錄詳見 [F9 說明](docs/f9.md)。
