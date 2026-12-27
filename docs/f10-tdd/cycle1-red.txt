@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_f10_events.py __________________
+ImportError while importing test module 'D:\台北科技大學博士班\115_python\小組\project14-main\github-project14\tests\test_f10_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\HUSER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_f10_events.py:6: in <module>
+    from scheduler.events import apply_replan, plan_event
+E   ModuleNotFoundError: No module named 'scheduler.events'
+=========================== short test summary info ===========================
+ERROR tests/test_f10_events.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s

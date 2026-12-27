@@ -1,4 +1,4 @@
-"""F1–F9 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
+"""F1–F10 命令列輸入輸出；既有選單呼叫本模組，不混入服務層。"""
 import re
 
 from f5_system import filterCourses
@@ -17,6 +17,8 @@ from .search_display import format_search_report, search_report_html, search_rep
 from .storage import save_search_reports
 from .campus import load_campus_graph
 from .campus_display import format_route_report
+from .events import apply_replan, plan_event
+from .events_display import format_replan_report
 
 
 def _tokens(text: str) -> list[str]:
@@ -173,6 +175,121 @@ def show_initialization(result: Result) -> None:
     print(result.data if result.ok else "\n".join(f"[{error.code}] {error.message}" for error in result.errors))
 
 
+def _read_mandatory_activity():
+    activity = dict(activity_id=input('活動代號（如 EV011）：').strip(), name=input('活動名稱：').strip(),
+                    date=input('日期（YYYY-MM-DD）：').strip(), start_time=input('開始時間（HH:MM）：').strip(),
+                    end_time=input('結束時間（HH:MM）：').strip(),
+                    recurrence=input('重複方式（once/weekly，預設 once）：').strip() or 'once',
+                    room_id=input('配置教室：').strip())
+    students = _tokens(input('必須參加的學號（逗號或空白分隔）：'))
+    activity['expected_attendees'] = int(input('活動人數上限（預設 20）：').strip() or 20)
+    activity['required_equipment'] = _tokens(input('需求設備（如 projector，留空不限）：'))
+    activity['organizer'] = input('主辦人（預設系辦）：').strip() or '系辦'
+    return dict(event_type='mandatory_activity', activity=activity, student_ids=students)
+
+
+def _read_dynamic_event():
+    print('1. 課程額滿需改選  2. 教師改時間  3. 教室停用  4. 新增必要活動')
+    choice = input('事件類型：').strip()
+    if choice == '1':
+        return dict(event_type='course_full', course_code=input('已額滿的課程代號：').strip(),
+                    student_ids=_tokens(input('尚未選上、需改選的學號：')))
+    if choice == '2':
+        return dict(event_type='course_time_change', course_code=input('改時間的課程代號：').strip(),
+                    slots=_tokens(input('新的所有時段（如 2-3,2-4）：')))
+    if choice == '3':
+        return dict(event_type='room_unavailable', room_id=input('停用教室：').strip(),
+                    slots=_tokens(input('停用時段（如 2-3；留空代表整間停用）：')))
+    if choice == '4':
+        return _read_mandatory_activity()
+    raise ValueError('事件類型須選擇 1–4')
+
+
+def _read_replan_criteria(data, event):
+    custom = input('自訂個別學生條件？（y/N；預設維持原學分、必修並搜尋所有課程）：').strip().lower()
+    if custom not in ('', 'n', 'y'):
+        raise ValueError('請輸入 y 或 n')
+    rules = {}
+    while custom == 'y':
+        sid = input('設定條件的學號（留空結束）：').strip().upper()
+        if not sid:
+            break
+        if sid not in data.students:
+            raise ValueError(f'學生 {sid} 不存在')
+        student = record_dict(data.students[sid])
+        minimum = sum(record_dict(data.courses[c])['credits'] for c in student['enrolled_courses'])
+        target = str(event.get('course_code', '')).strip().upper()
+        if event['event_type'] == 'course_full' and target in data.courses:
+            minimum += record_dict(data.courses[target])['credits']
+        desired = _tokens(input('可接受的替代選修（留空代表只有原課程）：'))
+        required = _tokens(input('額外必修課程（原已選必修自動保留）：'))
+        low = int(input(f'最低總學分（預設 {minimum}）：').strip() or minimum)
+        high = int(input(f'最高總學分（預設 {student["credit_limit"]}）：').strip() or student['credit_limit'])
+        blocked = _tokens(input('不可上課時段（如 2-3,5-a）：'))
+        days = [int(d) for d in _tokens(input('偏好星期（留空不限）：'))]
+        rules[sid] = FilterCriteria(desired, required, low, high, blocked, days)
+    return rules or None
+
+
+def run_events(data: SystemData, data_dir: str = 'data', writable: bool = True) -> None:
+    """F10：先預覽並選擇方案，確認後才透過 F6 一次儲存；取消或錯誤不寫檔。"""
+    print('\n--- F10 動態事件重新規劃 ---')
+    loaded = load_campus_graph()
+    if not loaded.ok:
+        print('\n'.join(f'[{e.code}] {e.message}' for e in loaded.errors))
+        return
+    try:
+        event = _read_dynamic_event()
+        rules = _read_replan_criteria(data, event)
+        result = plan_event(data, event, rules, campus_graph=loaded.data)
+        print(format_replan_report(result))
+        if not result.ok:
+            return
+        if not writable:
+            print('[SAVE_FAILED] 目前為唯讀模式，只提供預覽，拒絕修改與儲存。')
+            return
+        selection = input('確認套用方案編號（留空取消，不儲存）：').strip()
+        if not selection:
+            print('已取消；事件與選課資料未修改。')
+            return
+        operation = apply_replan(data, result.data, plan_index=int(selection) - 1)
+        saved = commit_operation(data, operation, data_dir)
+        print('事件、改選及選課歷程已儲存。' if saved.ok else '\n'.join(f'[{e.code}] {e.message}' for e in saved.errors))
+    except (ValueError, TypeError) as exc:
+        print(f'[INVALID_VALUE] {exc}')
+    except (EOFError, KeyboardInterrupt):
+        print('\n已取消；事件與選課資料未修改。')
+
+
+def events_main() -> int:
+    """F10 獨立入口；--demo 只使用記憶體示範，正式操作沿用 F6 五檔。"""
+    import argparse
+    from .event_demo import create_event_demo
+    from .storage import load_all
+    parser = argparse.ArgumentParser(description='F10 動態事件重新規劃')
+    types = ['course_full', 'course_time_change', 'room_unavailable', 'mandatory_activity']
+    parser.add_argument('--demo', choices=['all'] + types, help='獨立記憶體示範，不修改任何 JSON')
+    parser.add_argument('--data-dir', default='data', help='F6 五類 JSON 資料夾')
+    args = parser.parse_args()
+    if args.demo:
+        loaded = load_campus_graph()
+        if not loaded.ok:
+            print('\n'.join(f'[{e.code}] {e.message}' for e in loaded.errors))
+            return 1
+        success = True
+        for name in types if args.demo == 'all' else [args.demo]:
+            data, event, rules = create_event_demo(name)
+            result = plan_event(data, event, rules, campus_graph=loaded.data)
+            print(format_replan_report(result) + '\n')
+            success = success and result.ok
+        print('示範結束；未讀取或修改正式選課資料。')
+        return 0 if success else 1
+    data, report = load_all(args.data_dir)
+    show_load_report(report)
+    run_events(data, args.data_dir, writable=report.safe_to_save)
+    return 0
+
+
 def commit_operation(data, operation: Result, data_dir: str) -> Result:
     """只在五檔儲存成功後更新目前工作階段，失敗時保留原記憶體資料。"""
     if not operation.ok:
@@ -201,6 +318,7 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
         print("6. 資料摘要  7. 取消活動  8. 手動儲存  9. F7最佳課表搜尋  0. 離開")
         print("10. F8搜尋演算法比較  11. F8效能實驗（8/12/16門）")
         print("12. F9校園路徑查詢  13. F7最佳課表搜尋（含F9移動時間）")
+        print("14. F10動態事件重新規劃（先預覽，再確認儲存）")
         try:
             choice = input("請選擇操作：").strip()
             if choice == "0":
@@ -222,6 +340,8 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
                 run_route_query()
             elif choice == "13":
                 run_optimizer(data, check_travel=True)
+            elif choice == "14":
+                run_events(data, data_dir, writable=writable)
             elif choice in actions or choice == "8":
                 if not writable:
                     print("[SAVE_FAILED] 載入資料不完整，拒絕修改與儲存。")

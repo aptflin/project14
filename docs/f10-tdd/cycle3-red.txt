@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_illegal_event_slots_use_shared_invalid_slot_code ____________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+
+    @pytest.mark.error
+    def test_illegal_event_slots_use_shared_invalid_slot_code(event_data):
+        """T-F10-39 非法節次須回傳共通 INVALID_SLOT，不能混為一般欄位錯誤。"""
+        event = dict(event_type='course_time_change', course_code='EL101', slots=['2-z'])
+        result = plan_event(event_data, event)
+>       assert not result.ok and result.errors[0].code == 'INVALID_SLOT'
+E       assert (not False and 'INVALID_VALUE' == 'INVALID_SLOT'
+E        +  where False = Result(ok=False, data=None, errors=[ErrorItem(code='INVALID_VALUE', message="事件或資料不合法：時段 '2-z' 不合法：須為星期 1–7 與節次 1–9、a、b、c", slots=[], related_id=None)], warnings=[]).ok
+E
+E         - INVALID_SLOT
+E         + INVALID_VALUE)
+
+tests\test_f10_events.py:529: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_f10_events.py::test_illegal_event_slots_use_shared_invalid_slot_code
+1 failed, 57 deselected in 0.13s

@@ -225,3 +225,54 @@ class BenchmarkReport:
     time_limit: float
     environment: dict[str, str]
     cases: list[BenchmarkCase] = field(default_factory=list)
+
+
+@dataclass
+class DynamicEvent:
+    """F10 模擬事件；slots 空清單代表教室整間停用。"""
+    event_type: str
+    course_code: str | None = None
+    student_ids: list[str] = field(default_factory=list)
+    slots: list[str] = field(default_factory=list)
+    room_id: str | None = None
+    activity: Activity | dict | None = None
+
+
+@dataclass
+class StudentReplan:
+    student_id: str
+    original_courses: list[str]
+    criteria: FilterCriteria
+    issues: list[ErrorItem] = field(default_factory=list)
+    excluded: list[CourseOption] = field(default_factory=list)
+    errors: list[ErrorItem] = field(default_factory=list)
+
+
+@dataclass
+class ScheduleChange:
+    schedule: ScheduleOption
+    kept_courses: list[str]
+    dropped_courses: list[str]
+    added_courses: list[str]
+
+
+@dataclass
+class ReplanOption:
+    students: dict[str, ScheduleChange]
+    dropped_count: int = 0
+    change_count: int = 0
+
+
+@dataclass
+class ReplanReport:
+    event: DynamicEvent
+    affected_students: list[str]
+    source_data: SystemData = field(repr=False)
+    event_data: SystemData = field(repr=False)
+    students: dict[str, StudentReplan] = field(default_factory=dict)
+    plans: list[ReplanOption] = field(default_factory=list)
+    completed: bool = True
+    travel_checked: bool = False
+    feasible_count: int = 0
+    visited_nodes: int = 0
+    campus_graph: object = field(default=None, repr=False)

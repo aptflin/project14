@@ -1,0 +1,124 @@
+........................................FFFFF...F                        [100%]
+================================== FAILURES ===================================
+________ test_formatted_report_contains_all_changes_and_sorted_issues _________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+
+    @pytest.mark.normal
+    def test_formatted_report_contains_all_changes_and_sorted_issues(event_data):
+        """T-F10-25 報告列出事件、受影響學生、全部問題、保留與加退課差異。"""
+>       from scheduler.events_display import format_replan_report
+E       ModuleNotFoundError: No module named 'scheduler.events_display'
+
+tests\test_f10_events.py:321: ModuleNotFoundError
+________________________ test_cli_cancel_does_not_save ________________________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-29/test_cli_cancel_does_not_save0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026DCB756300>
+capsys = <_pytest.capture.CaptureFixture object at 0x0000026DCB756210>
+
+    @pytest.mark.boundary
+    def test_cli_cancel_does_not_save(event_data, tmp_path, monkeypatch, capsys):
+        """T-F10-26 預覽後取消，記憶體及五個資料檔皆不變。"""
+        from scheduler import cli
+        from scheduler.storage import save_all
+        assert save_all(event_data, tmp_path).ok
+        before = {p.name: p.read_bytes() for p in tmp_path.glob('*.json')}
+        original = deepcopy(event_data)
+        answers = iter(['2', 'EL101', '1-1', 'n', ''])
+        monkeypatch.setattr('builtins.input', lambda _: next(answers))
+>       cli.run_events(event_data, str(tmp_path))
+        ^^^^^^^^^^^^^^
+E       AttributeError: module 'scheduler.cli' has no attribute 'run_events'
+
+tests\test_f10_events.py:338: AttributeError
+___________ test_cli_confirm_saves_event_plan_and_history_together ____________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-29/test_cli_confirm_saves_event_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026DCB79BBF0>
+capsys = <_pytest.capture.CaptureFixture object at 0x0000026DCB79BD70>
+
+    @pytest.mark.normal
+    def test_cli_confirm_saves_event_plan_and_history_together(event_data, tmp_path, monkeypatch, capsys):
+        """T-F10-27 確認方案後，事件、改選及歷程寫入 F6 五檔並可重新載入。"""
+        from scheduler import cli
+        from scheduler.storage import load_all, save_all
+        assert save_all(event_data, tmp_path).ok
+        answers = iter(['2', 'EL101', '1-1', 'n', '1'])
+        monkeypatch.setattr('builtins.input', lambda _: next(answers))
+>       cli.run_events(event_data, str(tmp_path))
+        ^^^^^^^^^^^^^^
+E       AttributeError: module 'scheduler.cli' has no attribute 'run_events'
+
+tests\test_f10_events.py:352: AttributeError
+_____________ test_cli_storage_failure_preserves_memory_and_files _____________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-29/test_cli_storage_failure_prese0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026DCB79FB00>
+capsys = <_pytest.capture.CaptureFixture object at 0x0000026DCB79F9E0>
+
+    @pytest.mark.error
+    def test_cli_storage_failure_preserves_memory_and_files(event_data, tmp_path, monkeypatch, capsys):
+        """T-F10-28 儲存中途失敗時，事件、選課與五檔一起還原。"""
+        from pathlib import Path
+        from scheduler import cli, storage
+        assert storage.save_all(event_data, tmp_path).ok
+        before = {p.name: p.read_bytes() for p in tmp_path.glob('*.json')}
+        original_data = deepcopy(event_data)
+        original_replace = storage.os.replace
+        def fail_students(source, target):
+            if Path(target).name == 'students.json' and Path(source).name.startswith('.tmp_'):
+                raise OSError('模擬儲存失敗')
+            return original_replace(source, target)
+        monkeypatch.setattr(storage.os, 'replace', fail_students)
+        answers = iter(['2', 'EL101', '1-1', 'n', '1'])
+        monkeypatch.setattr('builtins.input', lambda _: next(answers))
+>       cli.run_events(event_data, str(tmp_path))
+        ^^^^^^^^^^^^^^
+E       AttributeError: module 'scheduler.cli' has no attribute 'run_events'
+
+tests\test_f10_events.py:378: AttributeError
+______________ test_readonly_cli_allows_preview_but_never_saves _______________
+
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-29/test_readonly_cli_allows_previ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026DCB79DC70>
+capsys = <_pytest.capture.CaptureFixture object at 0x0000026DCB79DDC0>
+
+    @pytest.mark.boundary
+    def test_readonly_cli_allows_preview_but_never_saves(event_data, tmp_path, monkeypatch, capsys):
+        """T-F10-29 載入異常的唯讀模式只可預覽，不詢問確認也不儲存。"""
+        from scheduler import cli
+        answers = iter(['2', 'EL101', '1-1', 'n'])
+        monkeypatch.setattr('builtins.input', lambda _: next(answers))
+>       cli.run_events(event_data, str(tmp_path), writable=False)
+        ^^^^^^^^^^^^^^
+E       AttributeError: module 'scheduler.cli' has no attribute 'run_events'
+
+tests\test_f10_events.py:390: AttributeError
+_________________________ test_main_menu_exposes_f10 __________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026DCB79ED50>
+event_data = SystemData(courses={'CS101': Course(code='CS101', name='必修程式設計', credits=3, type='required', teacher='王老師', capacity=1...estamp': '2026-12-01T00:00:00+00:00', 'student_id': 'S001', 'course_code': 'CS101', 'action': 'add', 'reason': '原紀錄'}])
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-29/test_main_menu_exposes_f100')
+
+    @pytest.mark.normal
+    def test_main_menu_exposes_f10(monkeypatch, event_data, tmp_path):
+        """T-F10-33 正式選單第 14 項可呼叫 F10，保留儲存保護狀態。"""
+        from scheduler import cli
+        seen = []
+>       monkeypatch.setattr(cli, 'run_events', lambda data, data_dir, writable=True: seen.append((data_dir, writable)))
+E       AttributeError: <module 'scheduler.cli' from 'D:\\台北科技大學博士班\\115_python\\小組\\project14-main\\github-project14\\scheduler\\cli.py'> has no attribute 'run_events'
+
+tests\test_f10_events.py:433: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_f10_events.py::test_formatted_report_contains_all_changes_and_sorted_issues
+FAILED tests/test_f10_events.py::test_cli_cancel_does_not_save - AttributeErr...
+FAILED tests/test_f10_events.py::test_cli_confirm_saves_event_plan_and_history_together
+FAILED tests/test_f10_events.py::test_cli_storage_failure_preserves_memory_and_files
+FAILED tests/test_f10_events.py::test_readonly_cli_allows_preview_but_never_saves
+FAILED tests/test_f10_events.py::test_main_menu_exposes_f10 - AttributeError:...
+6 failed, 43 passed in 0.29s
