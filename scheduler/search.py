@@ -7,7 +7,7 @@ from time import perf_counter
 from .conflict import course_occupancy, overlap_slots
 from .models import (
     AlgorithmRun, BenchmarkCase, BenchmarkReport, Course, FilterCriteria,
-    SearchComparison, ScoreWeights, Student, SystemData,
+    SearchComparison, ScoreWeights, SearchContext, Student, SystemData,
 )
 from .optimizer import build_schedule, prepare_search, schedule_sort_key
 from .result import ErrorItem, Result
@@ -97,6 +97,20 @@ def _run_algorithm(context, algorithm, time_limit, constraints):
     run.schedules = [option for _, option in sorted(ranked)]
     run.elapsed_seconds = perf_counter() - started
     return run
+
+
+def search_backtracking(context: SearchContext, time_limit: float = 60) -> Result:
+    """供 F10 重用 F8 回溯；context 由 F7 prepare_search 建立。
+
+    回傳 Result(data=AlgorithmRun)；秒數不合法為 INVALID_VALUE，
+    未完成為 SEARCH_TIMEOUT，部分結果不得視為完整搜尋結果。
+    """
+    errors = _limit_errors(time_limit)
+    if errors:
+        return Result(False, errors=errors)
+    run = _run_algorithm(context, 'backtracking', time_limit, _constraints(context))
+    errors = [] if run.completed else [ErrorItem('SEARCH_TIMEOUT', '回溯搜尋逾時，結果尚未完整')]
+    return Result(run.completed, run, errors)
 
 
 def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict,

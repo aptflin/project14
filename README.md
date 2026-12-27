@@ -31,6 +31,7 @@ python -B -X utf8 run_tests.py
 | `tests/test_f7_optimizer.py` | F7 完整搜尋、硬性限制、評分、同分排序、活動日期及新舊 CLI |
 | `tests/test_f8_search.py` | F8 窮舉／回溯完整集合、計時節點、超時、8/12/16門資料與報告 |
 | `tests/test_f9_campus.py` | F9 校園 Graph、BFS／Dijkstra 最短路徑、移動時間可行性及 F7 整合 |
+| `tests/test_f10_events.py` | F10 四類動態事件、最少變動、共同名額、無解／逾時、確認儲存與回復 |
 
 所有測試使用記憶體或暫存資料，不會覆寫專案現有的課程、學生與活動 JSON。F1 僅測試目前已實作 API，未將尚未提供的學生 CRUD 或課程修改功能視為已完成。
 
@@ -233,3 +234,24 @@ python main.py --data-dir demo-data
 - 舊入口 `python f1_system.py`：選單 **15**、**16**。
 
 驗收執行 `python -m pytest -v tests/test_f9_campus.py`。規則、Graph 資料與 TDD 紀錄詳見 [F9 說明](docs/f9.md)。
+
+## F10 動態事件重新規劃
+
+支援課程額滿需改選、教師改時間、教室停用及新增必須參加的活動。事件後重新檢查時間、必修、學分、教室、活動、容量與 F9 移動限制，提出可同時供受影響學生套用的替代方案；無解時列出原因。先以最少退課及加退選次數保留原安排，再以 F7 分數排序。
+
+```powershell
+# 不修改正式資料，直接展示四類事件
+python f10_system.py --demo all
+
+# 使用正式 F6 資料；先預覽，輸入方案編號才儲存
+python f10_system.py --data-dir data
+
+# 也可從原主程式選單選 14
+python main.py --data-dir data
+
+python -m pytest -v tests/test_f10_events.py
+```
+
+多人改選會共同檢查剩餘名額；額滿不會取消已選上的席位。必要課程與活動不會被自動省略。事件、所有改選及 `auto_drop`／`add` 歷程經 F6 一次儲存；取消、無解、逾時、來源資料變更或存檔失敗都不套用方案。
+
+新增 58 項 F10 測試，完整回歸 342 項通過。v1 尚未定稿的保留量化方式、事件格式、API 與使用步驟見 [F10 說明](docs/f10.md)，此次實際的 Red／Green／Refactor 紀錄見 [F10 TDD 紀錄](docs/f10-tdd/README.md)。
