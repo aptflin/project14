@@ -176,6 +176,8 @@ class OptimizerReport:
     # F9：是否檢查教室間移動時間，以及因此被排除的組數
     travel_checked: bool = False
     travel_rejected: int = 0
+    # F9：教室地點不明、沒有檢查到移動時間的項目，如「PE101（R101）」
+    travel_unchecked: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -184,6 +186,8 @@ class SearchContext:
     data: SystemData
     report: OptimizerReport
     baseline: list[Occupancy]
+    # F9：有值時，F8 搜尋會排除移動時間不足的組合
+    campus_graph: object = None
 
 
 @dataclass
@@ -193,6 +197,7 @@ class AlgorithmRun:
     visited_nodes: int = 0
     leaf_nodes: int = 0
     pruned_branches: int = 0
+    travel_rejected: int = 0  # F9：因移動時間不足被排除的組數
     elapsed_seconds: float = 0
     solution_keys: set[tuple[str, ...]] = field(default_factory=set)
     schedules: list[ScheduleOption] = field(default_factory=list)

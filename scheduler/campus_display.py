@@ -1,5 +1,10 @@
-"""F9 路徑查詢文字報告；只產生字串，不執行輸入輸出。"""
+"""F9 路徑查詢與移動時間提示文字；只產生字串，不執行輸入輸出。"""
 from .campus import CampusGraph, bfs_route, dijkstra_route
+
+
+def unchecked_notice(items: list) -> list:
+    """F7／F8 報告共用：有地點不明的項目時回傳一行提示，否則回傳空清單。"""
+    return ["教室地點不明，未檢查移動時間：" + "、".join(items)] if items else []
 
 
 def format_route_report(graph: CampusGraph, start: str, goal: str) -> str:

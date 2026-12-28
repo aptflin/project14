@@ -1,11 +1,12 @@
 """F7：以回溯完整搜尋可行課表；所有評分均不修改 SystemData。"""
 from bisect import insort
+from copy import deepcopy
 from dataclasses import asdict
 from itertools import combinations
 from math import isfinite
 
 from .adapters import normalise_data
-from .campus import travel_conflicts
+from .campus import travel_conflicts, unchecked_travel_items
 from .conflict import course_occupancy, find_time_conflicts, overlap_slots, student_occupancies
 from .course_filter import filter_courses
 from .models import (
@@ -166,6 +167,18 @@ def prepare_search(data: SystemData, sid: str, criteria: FilterCriteria | dict,
     return Result(not errors, SearchContext(normalized, report, baseline), errors)
 
 
+def enable_travel_check(context: SearchContext, classrooms: dict, campus_graph) -> list[ErrorItem]:
+    """F7/F8 共用：啟用 F9 移動時間檢查並記錄無法檢查的項目，回傳已選課程與活動本身就走不到的錯誤。"""
+    context.data.classrooms = deepcopy(classrooms)  # normalise_data 不保留教室，需補回 building 資料
+    context.campus_graph = campus_graph
+    context.report.travel_checked = True
+    candidates = [course_occupancy(context.data.courses[option.code])
+                  for option in context.report.filter_report.candidates]
+    context.report.travel_unchecked = unchecked_travel_items(
+        context.baseline + candidates, context.data.classrooms, campus_graph)
+    return travel_conflicts(context.baseline, context.data.classrooms, campus_graph)
+
+
 def build_schedule(context: SearchContext, selected: list[int], credits: int) -> ScheduleOption:
     """以候選索引及總學分建立 F7 評分結果；僅供已驗證可行的組合使用。"""
     report = context.report
@@ -199,9 +212,7 @@ def search_best_timetables(data: SystemData, sid: str, criteria: FilterCriteria 
         return Result(False, context.report if context else None, prepared.errors)
     report = context.report
     if campus_graph is not None:
-        # F9：campus_graph 有給才檢查移動時間；已選課程本身走不到就直接回報
-        report.travel_checked = True
-        travel_errors = travel_conflicts(context.baseline, data.classrooms, campus_graph)
+        travel_errors = enable_travel_check(context, data.classrooms, campus_graph)
         if travel_errors:
             return Result(False, report, travel_errors)
     _search(context.data, report, context.baseline, campus_graph, data.classrooms)

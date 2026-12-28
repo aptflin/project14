@@ -149,6 +149,12 @@ def building_of_room(classrooms: dict, room_id) -> str | None:
     return None
 
 
+def unchecked_travel_items(occupancies: list, classrooms: dict, graph: CampusGraph) -> list:
+    """列出無法判斷所在建築、因此不會檢查移動時間的課程與活動，依代號排序且不重複。"""
+    return sorted({f"{item.source_id}（{item.room_id or '未配置教室'}）" for item in occupancies
+                   if building_of_room(classrooms, item.room_id) not in graph.buildings})
+
+
 def travel_conflicts(occupancies: list, classrooms: dict, graph: CampusGraph) -> list:
     """檢查同一天前後相鄰的兩個占用，下課時間是否夠走到下一棟；回傳 TRAVEL_TIME_EXCEEDED。
 

@@ -94,19 +94,23 @@ def _read_search_options(data: SystemData):
     return sid, criteria, dict(weights=weights, preferred_courses=preferred or None, top_k=top_k)
 
 
+def _load_graph():
+    """讀取 F9 校園地圖；失敗時顯示錯誤並回傳 None。"""
+    loaded = load_campus_graph()
+    if not loaded.ok:
+        print("\n".join(f"[{e.code}] {e.message}" for e in loaded.errors))
+    return loaded.data
+
+
 def run_optimizer(data: SystemData, check_travel: bool = False) -> None:
     """收集 F7 條件與可調權重，顯示排名、課表及錯誤，不儲存資料。
 
     check_travel=True 時載入 F9 校園地圖，排除下課時間來不及走到下一棟的課表。
     """
     print("\n--- F7 最佳課表搜尋" + ("（含 F9 移動時間）" if check_travel else "") + " ---")
-    graph = None
-    if check_travel:
-        loaded = load_campus_graph()
-        if not loaded.ok:
-            print("\n".join(f"[{e.code}] {e.message}" for e in loaded.errors))
-            return
-        graph = loaded.data
+    graph = _load_graph() if check_travel else None
+    if check_travel and graph is None:
+        return
     options = _read_search_options(data)
     if options is None:
         return
@@ -117,11 +121,9 @@ def run_optimizer(data: SystemData, check_travel: bool = False) -> None:
 
 def run_route_query() -> None:
     """F9：輸入兩棟建築（或教室代號），顯示 BFS 與 Dijkstra 路徑，不儲存資料。"""
-    loaded = load_campus_graph()
-    if not loaded.ok:
-        print("\n".join(f"[{e.code}] {e.message}" for e in loaded.errors))
+    graph = _load_graph()
+    if graph is None:
         return
-    graph = loaded.data
     print("\n--- F9 校園路徑查詢 ---")
     print("建築：" + "、".join(f"{code} {name}" for code, name in graph.buildings.items()))
     start = input("出發建築（如 EE 或 EE-101）：").strip().split("-")[0]
@@ -129,9 +131,15 @@ def run_route_query() -> None:
     print(format_route_report(graph, start, goal))
 
 
-def run_search_comparison(data: SystemData) -> None:
-    """以目前資料比較F8兩種搜尋，顯示結果但不存檔。"""
-    print("\n--- F8 搜尋演算法比較 ---")
+def run_search_comparison(data: SystemData, check_travel: bool = False) -> None:
+    """以目前資料比較F8兩種搜尋，顯示結果但不存檔。
+
+    check_travel=True 時載入 F9 校園地圖，兩種搜尋都排除移動時間不足的組合。
+    """
+    print("\n--- F8 搜尋演算法比較" + ("（含 F9 移動時間）" if check_travel else "") + " ---")
+    graph = _load_graph() if check_travel else None
+    if check_travel and graph is None:
+        return
     options = _read_search_options(data)
     if options is None:
         return
@@ -141,7 +149,8 @@ def run_search_comparison(data: SystemData) -> None:
     except ValueError:
         print("[INVALID_VALUE] 秒數須為正數。")
         return
-    print(format_search_report(compare_searches(data, sid, criteria, time_limit=seconds, **keywords)))
+    print(format_search_report(compare_searches(
+        data, sid, criteria, time_limit=seconds, campus_graph=graph, **keywords)))
 
 
 def run_benchmark_cli(repetitions: int = 3, time_limit: float = 60,
@@ -319,6 +328,7 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
         print("10. F8搜尋演算法比較  11. F8效能實驗（8/12/16門）")
         print("12. F9校園路徑查詢  13. F7最佳課表搜尋（含F9移動時間）")
         print("14. F10動態事件重新規劃（先預覽，再確認儲存）")
+        print("15. F8搜尋演算法比較（含F9移動時間）")
         try:
             choice = input("請選擇操作：").strip()
             if choice == "0":
@@ -342,6 +352,8 @@ def run(data, data_dir: str = "data", writable: bool = True) -> None:
                 run_optimizer(data, check_travel=True)
             elif choice == "14":
                 run_events(data, data_dir, writable=writable)
+            elif choice == "15":
+                run_search_comparison(data, check_travel=True)
             elif choice in actions or choice == "8":
                 if not writable:
                     print("[SAVE_FAILED] 載入資料不完整，拒絕修改與儲存。")
@@ -408,6 +420,7 @@ def run_legacy():
         print("14. 搜尋效能實驗 (F8，8/12/16門)")
         print("15. 校園路徑查詢 (F9)")
         print("16. 最佳課表搜尋＋移動時間 (F7+F9)")
+        print("17. 搜尋演算法比較＋移動時間 (F8+F9)")
         print("0. 離開系統")
 
         choice = input("請選擇操作: ").strip()
@@ -589,6 +602,15 @@ def run_legacy():
                 print(f"[INVALID_VALUE] 資料無法載入：{exc}")
                 continue
             run_optimizer(data, check_travel=True)
+
+        elif choice == "17":
+            from .adapters import system_data_from_records
+            try:
+                data = system_data_from_records(courses, students, activities, classrooms)
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                print(f"[INVALID_VALUE] 資料無法載入：{exc}")
+                continue
+            run_search_comparison(data, check_travel=True)
 
         elif choice == "0":
             print("系統結束。")

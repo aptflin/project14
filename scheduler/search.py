@@ -4,12 +4,13 @@ from math import isfinite
 import platform
 from time import perf_counter
 
+from .campus import travel_conflicts
 from .conflict import course_occupancy, overlap_slots
 from .models import (
     AlgorithmRun, BenchmarkCase, BenchmarkReport, Course, FilterCriteria,
     SearchComparison, ScoreWeights, SearchContext, Student, SystemData,
 )
-from .optimizer import build_schedule, prepare_search, schedule_sort_key
+from .optimizer import build_schedule, enable_travel_check, prepare_search, schedule_sort_key
 from .result import ErrorItem, Result
 
 
@@ -43,6 +44,10 @@ def _record_solution(context, mask, credits, run, ranked):
     options = context.report.filter_report.candidates
     selected = [i for i in range(len(options)) if mask & (1 << i)]
     option = build_schedule(context, selected, credits)
+    if context.campus_graph is not None and travel_conflicts(
+            option.occupancies, context.data.classrooms, context.campus_graph):
+        run.travel_rejected += 1
+        return
     run.solution_keys.add(tuple(option.course_codes))
     key = (schedule_sort_key(option), option)
     limit = context.report.top_k
@@ -116,7 +121,8 @@ def search_backtracking(context: SearchContext, time_limit: float = 60) -> Resul
 def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict,
                      *, weights: ScoreWeights | dict | None = None,
                      preferred_courses: list[str] | None = None, top_k: int | None = 5,
-                     time_limit: float = 60, first_algorithm: str = "exhaustive") -> Result:
+                     time_limit: float = 60, first_algorithm: str = "exhaustive",
+                     campus_graph=None) -> Result:
     """比較窮舉與回溯，回傳 Result(data=SearchComparison)，不修改輸入。
 
     接收F7同樣條件；time_limit為每種演算法的秒數，預設60。
@@ -125,6 +131,8 @@ def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict
     只有兩者完整完成才比較全部solution_keys；逾時equivalent=None。
     錯誤為F7準備錯誤、INVALID_VALUE、SEARCH_TIMEOUT、SEARCH_RESULT_MISMATCH。
     兩者完成且同為空集合仍代表比較成功，不代表存在可行課表。
+    campus_graph有給時，兩種搜尋都在完整組合檢查F9移動時間，不改變節點數；
+    已選課程本身走不到則回報TRAVEL_TIME_EXCEEDED。未給時結果與原本相同。
     """
     errors = _limit_errors(time_limit)
     if first_algorithm not in ("exhaustive", "backtracking"):
@@ -136,6 +144,10 @@ def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict
     if errors:
         return Result(False, errors=errors)
     context = prepared.data
+    if campus_graph is not None:
+        travel_errors = enable_travel_check(context, data.classrooms, campus_graph)
+        if travel_errors:
+            return Result(False, errors=travel_errors)
     constraints = _constraints(context)
     preparation = perf_counter() - started
     order = [first_algorithm, "backtracking" if first_algorithm == "exhaustive" else "exhaustive"]

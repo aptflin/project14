@@ -1,4 +1,5 @@
 """F7 中文課表與評分報告；僅產生字串，不執行輸入輸出。"""
+from .campus_display import unchecked_notice
 from .models import ScheduleOption
 from .result import Result
 from .timeslot import DAYS, PERIODS, describe_slots
@@ -31,6 +32,7 @@ def format_optimizer_report(result: Result) -> str:
              "搜尋只提供建議；選課與活動資料保持原樣。"]
     if report.travel_checked:
         lines.append(f"移動時間檢查：已啟用，排除 {report.travel_rejected} 組下課時間來不及走到的課表")
+    lines.extend(unchecked_notice(report.travel_unchecked))
     lines.extend(f"原因 {i} [{error.code}] {error.message}"
                  for i, error in enumerate(result.errors, 1))
     for option in report.filter_report.excluded:
