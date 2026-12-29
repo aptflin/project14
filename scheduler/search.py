@@ -4,7 +4,7 @@ from math import isfinite
 import platform
 from time import perf_counter
 
-from .campus import travel_conflicts
+from .campus import travel_conflicts, travel_parameter_errors
 from .conflict import course_occupancy, overlap_slots
 from .models import (
     AlgorithmRun, BenchmarkCase, BenchmarkReport, Course, FilterCriteria,
@@ -75,6 +75,15 @@ def _children(index, mask, credits, context, conflicts, run):
     return children
 
 
+def _finish_run(run, ranked, started, time_limit):
+    """計時包含最後葉節點與排序；保守標記超時結果，不把部分排名當成最佳。"""
+    run.schedules = [option for _, option in sorted(ranked)]
+    run.elapsed_seconds = perf_counter() - started
+    if run.elapsed_seconds >= time_limit:
+        run.completed = False
+    return run
+
+
 def _run_algorithm(context, algorithm, time_limit, constraints):
     conflicts, suffix, required = constraints
     filtered = context.report.filter_report
@@ -99,9 +108,7 @@ def _run_algorithm(context, algorithm, time_limit, constraints):
                 _record_solution(context, mask, credits, run, ranked)
         else:
             stack.extend(_children(index, mask, credits, context, conflicts, run))
-    run.schedules = [option for _, option in sorted(ranked)]
-    run.elapsed_seconds = perf_counter() - started
-    return run
+    return _finish_run(run, ranked, started, time_limit)
 
 
 def search_backtracking(context: SearchContext, time_limit: float = 60) -> Result:
@@ -122,7 +129,7 @@ def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict
                      *, weights: ScoreWeights | dict | None = None,
                      preferred_courses: list[str] | None = None, top_k: int | None = 5,
                      time_limit: float = 60, first_algorithm: str = "exhaustive",
-                     campus_graph=None) -> Result:
+                     campus_graph=None, strict_travel: bool = False) -> Result:
     """比較窮舉與回溯，回傳 Result(data=SearchComparison)，不修改輸入。
 
     接收F7同樣條件；time_limit為每種演算法的秒數，預設60。
@@ -135,6 +142,7 @@ def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict
     已選課程本身走不到則回報TRAVEL_TIME_EXCEEDED。未給時結果與原本相同。
     """
     errors = _limit_errors(time_limit)
+    errors.extend(travel_parameter_errors(campus_graph, strict_travel))
     if first_algorithm not in ("exhaustive", "backtracking"):
         errors.append(ErrorItem("INVALID_VALUE", "起始演算法須為exhaustive或backtracking"))
     started = perf_counter()
@@ -145,7 +153,7 @@ def compare_searches(data: SystemData, sid: str, criteria: FilterCriteria | dict
         return Result(False, errors=errors)
     context = prepared.data
     if campus_graph is not None:
-        travel_errors = enable_travel_check(context, data.classrooms, campus_graph)
+        travel_errors = enable_travel_check(context, data.classrooms, campus_graph, strict_travel)
         if travel_errors:
             return Result(False, errors=travel_errors)
     constraints = _constraints(context)

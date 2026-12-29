@@ -178,6 +178,7 @@ class OptimizerReport:
     travel_rejected: int = 0
     # F9：教室地點不明、沒有檢查到移動時間的項目，如「PE101（R101）」
     travel_unchecked: list[str] = field(default_factory=list)
+    strict_travel: bool = False
 
 
 @dataclass

@@ -15,6 +15,8 @@ def _comparison_lines(report):
     lines = [f"學生：{report.student_id}；篩選後候選 {report.candidate_count} 門",
              f"共同準備 {report.preparation_seconds:.6f} 秒；每種搜尋上限 {report.time_limit:g} 秒",
              "執行順序：" + " → ".join(LABELS[name] for name in report.execution_order)]
+    if report.context.strict_travel:
+        lines.append('嚴格模式：所有輸入地點都須可確認。')
     if report.context.travel_checked:
         lines.append(f"移動時間檢查：已啟用，窮舉排除 {report.exhaustive.travel_rejected} 組、"
                      f"回溯排除 {report.backtracking.travel_rejected} 組")

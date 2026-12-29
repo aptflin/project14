@@ -1,0 +1,425 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+================================== FAILURES ===================================
+_ test_three_searches_match_independent_constraints_scores_and_order[weights0-False-False] _
+
+travel = False, required = False
+weights = ScoreWeights(days=5, gaps=2, early=3, span=1, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights0-False-True] _
+
+travel = True, required = False
+weights = ScoreWeights(days=5, gaps=2, early=3, span=1, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights0-True-False] _
+
+travel = False, required = True
+weights = ScoreWeights(days=5, gaps=2, early=3, span=1, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights0-True-True] _
+
+travel = True, required = True
+weights = ScoreWeights(days=5, gaps=2, early=3, span=1, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights1-False-False] _
+
+travel = False, required = False
+weights = ScoreWeights(days=40, gaps=0, early=0, span=0, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights1-False-True] _
+
+travel = True, required = False
+weights = ScoreWeights(days=40, gaps=0, early=0, span=0, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights1-True-False] _
+
+travel = False, required = True
+weights = ScoreWeights(days=40, gaps=0, early=0, span=0, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights1-True-True] _
+
+travel = True, required = True
+weights = ScoreWeights(days=40, gaps=0, early=0, span=0, preferred_courses=10, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights2-False-False] _
+
+travel = False, required = False
+weights = ScoreWeights(days=0, gaps=0, early=0, span=0, preferred_courses=100, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights2-False-True] _
+
+travel = True, required = False
+weights = ScoreWeights(days=0, gaps=0, early=0, span=0, preferred_courses=100, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights2-True-False] _
+
+travel = False, required = True
+weights = ScoreWeights(days=0, gaps=0, early=0, span=0, preferred_courses=100, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+_ test_three_searches_match_independent_constraints_scores_and_order[weights2-True-True] _
+
+travel = True, required = True
+weights = ScoreWeights(days=0, gaps=0, early=0, span=0, preferred_courses=100, preferred_days=5)
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('travel',[False,True])
+    @pytest.mark.parametrize('required',[False,True])
+    @pytest.mark.parametrize('weights',[ScoreWeights(),ScoreWeights(days=40,gaps=0,early=0,span=0),
+                                         ScoreWeights(days=0,gaps=0,early=0,span=0,preferred_courses=100)])
+    def test_three_searches_match_independent_constraints_scores_and_order(travel,required,weights):
+        """T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。"""
+        data=catalog();before=deepcopy(data)
+        criteria=FilterCriteria([f'EL{n}' for n in range(101,109)],['EL104'] if required else [],5,10,['3-a'],[1,2])
+        preferred=['EL102','EL104'];graph=load_campus_graph().data if travel else None
+        expected=oracle(data,criteria,weights,preferred,travel)
+        assert expected
+        kwargs=dict(weights=weights,preferred_courses=preferred,top_k=None,campus_graph=graph)
+        best=search_best_timetables(data,'S001',criteria,**kwargs)
+>       compared=compare_searches(data,'S001',criteria,**kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:86: TypeError
+______ test_date_sensitive_activities_agree_in_all_searches[2026-12-08] _______
+
+day = '2026-12-08'
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('day',['2026-12-08','2026-12-15'])
+    def test_date_sensitive_activities_agree_in_all_searches(day):
+        """T-I13-02 相同星期不同日期的活動不誤判移動；同日期走不到則三者一致拒絕。"""
+        data=catalog();data.activities={
+            'EV001':Activity('EV001','活動一','2026-12-08','08:10','09:00','once','EE-101',['S001']),
+            'EV002':Activity('EV002','活動二',day,'09:10','10:00','once','GYM-102',['S001'])}
+        rules=FilterCriteria([],[],3,3);graph=load_campus_graph().data
+        a=search_best_timetables(data,'S001',rules,campus_graph=graph)
+>       b=compare_searches(data,'S001',rules,campus_graph=graph)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:105: TypeError
+______ test_date_sensitive_activities_agree_in_all_searches[2026-12-15] _______
+
+day = '2026-12-15'
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('day',['2026-12-08','2026-12-15'])
+    def test_date_sensitive_activities_agree_in_all_searches(day):
+        """T-I13-02 相同星期不同日期的活動不誤判移動；同日期走不到則三者一致拒絕。"""
+        data=catalog();data.activities={
+            'EV001':Activity('EV001','活動一','2026-12-08','08:10','09:00','once','EE-101',['S001']),
+            'EV002':Activity('EV002','活動二',day,'09:10','10:00','once','GYM-102',['S001'])}
+        rules=FilterCriteria([],[],3,3);graph=load_campus_graph().data
+        a=search_best_timetables(data,'S001',rules,campus_graph=graph)
+>       b=compare_searches(data,'S001',rules,campus_graph=graph)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:105: TypeError
+_____ test_strict_travel_requires_known_locations[search_best_timetables] _____
+
+service = <function search_best_timetables at 0x0000024312D90E00>
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('service',[search_best_timetables,compare_searches])
+    def test_strict_travel_requires_known_locations(service):
+        """T-I13-03 嚴格整合模式不得把未知地點當作已完整驗證。"""
+        data=catalog();data.courses['EL101'].room_id='R101'
+        rules=FilterCriteria(['EL101'],[],5,5)
+>       result=service(data,'S001',rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: search_best_timetables() got an unexpected keyword argument 'strict_travel'
+
+tests\test_v13_integration.py:116: TypeError
+________ test_strict_travel_requires_known_locations[compare_searches] ________
+
+service = <function compare_searches at 0x0000024312D914E0>
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('service',[search_best_timetables,compare_searches])
+    def test_strict_travel_requires_known_locations(service):
+        """T-I13-03 嚴格整合模式不得把未知地點當作已完整驗證。"""
+        data=catalog();data.courses['EL101'].room_id='R101'
+        rules=FilterCriteria(['EL101'],[],5,5)
+>       result=service(data,'S001',rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:116: TypeError
+______ test_invalid_graph_object_returns_result[search_best_timetables] _______
+
+service = <function search_best_timetables at 0x0000024312D90E00>
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('service',[search_best_timetables,compare_searches])
+    def test_invalid_graph_object_returns_result(service):
+        """T-I13-04 Graph 參數型別錯誤應透過 Result 回報。"""
+        result=service(catalog(),'S001',FilterCriteria([],[],3,3),campus_graph={})
+>       assert not result.ok and result.errors[0].code=='INVALID_VALUE'
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=OptimizerReport(student_id='S001', student_name='整合學生', filter_report=FilterReport(student_id='S0...m_id='LIB-200')])], feasible_count=1, visited_nodes=1, travel_checked=True, travel_rejected=0), errors=[], warnings=[]).ok
+
+tests\test_v13_integration.py:125: AssertionError
+_________ test_invalid_graph_object_returns_result[compare_searches] __________
+
+service = <function compare_searches at 0x0000024312D914E0>
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('service',[search_best_timetables,compare_searches])
+    def test_invalid_graph_object_returns_result(service):
+        """T-I13-04 Graph 參數型別錯誤應透過 Result 回報。"""
+>       result=service(catalog(),'S001',FilterCriteria([],[],3,3),campus_graph={})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+
+tests\test_v13_integration.py:124: TypeError
+_______________ test_last_leaf_overrun_is_not_reported_complete _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024312DBEBA0>
+
+    @pytest.mark.boundary
+    def test_last_leaf_overrun_is_not_reported_complete(monkeypatch):
+        """T-I13-05 最後葉節點評分超時，也須標示未完成，不能錯報完整集合。"""
+        import scheduler.search as search
+        clock=[0.0];original=search._record_solution
+        def slow(*args):
+            clock[0]+=2.0
+            return original(*args)
+        monkeypatch.setattr(search,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(search,'_record_solution',slow)
+        data=SystemData(students={'S001':Student('S001','學生','資工一',24)})
+        result=search.compare_searches(data,'S001',FilterCriteria([],[],0,24),time_limit=1)
+>       assert not result.ok and result.data.equivalent is None
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=SearchComparison(student_id='S001', candidate_count=0, context=OptimizerReport(student_id='S001',...tio=0, total=0), occupancies=[])]), equivalent=True, only_exhaustive=[], only_backtracking=[]), errors=[], warnings=[]).ok
+
+tests\test_v13_integration.py:140: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights0-False-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights0-False-True]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights0-True-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights0-True-True]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights1-False-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights1-False-True]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights1-True-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights1-True-True]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights2-False-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights2-False-True]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights2-True-False]
+FAILED tests/test_v13_integration.py::test_three_searches_match_independent_constraints_scores_and_order[weights2-True-True]
+FAILED tests/test_v13_integration.py::test_date_sensitive_activities_agree_in_all_searches[2026-12-08]
+FAILED tests/test_v13_integration.py::test_date_sensitive_activities_agree_in_all_searches[2026-12-15]
+FAILED tests/test_v13_integration.py::test_strict_travel_requires_known_locations[search_best_timetables]
+FAILED tests/test_v13_integration.py::test_strict_travel_requires_known_locations[compare_searches]
+FAILED tests/test_v13_integration.py::test_invalid_graph_object_returns_result[search_best_timetables]
+FAILED tests/test_v13_integration.py::test_invalid_graph_object_returns_result[compare_searches]
+FAILED tests/test_v13_integration.py::test_last_leaf_overrun_is_not_reported_complete
+19 failed in 0.22s

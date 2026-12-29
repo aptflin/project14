@@ -256,3 +256,16 @@ python -m pytest -v tests/test_f10_events.py
 多人改選會共同檢查剩餘名額；額滿不會取消已選上的席位。必要課程與活動不會被自動省略。事件、所有改選及 `auto_drop`／`add` 歷程經 F6 一次儲存；取消、無解、逾時、來源資料變更或存檔失敗都不套用方案。
 
 新增 58 項 F10 測試，完整回歸 342 項通過。v1 尚未定稿的保留量化方式、事件格式、API 與使用步驟見 [F10 說明](docs/f10.md)，此次實際的 Red／Green／Refactor 紀錄見 [F10 TDD 紀錄](docs/f10-tdd/README.md)。
+
+## 第13週整合版 v1.3.0
+
+F7、F8 窮舉與回溯共用課程條件、偏好評分與 F9 移動限制。整合操作採嚴格地點檢查，資料不完整先回報；API 保留相容提示模式。地圖格式驗證及最後葉節點超時亦有回歸保護。
+
+```powershell
+python v13_system.py --version
+python v13_system.py --demo
+python v13_system.py --benchmark --repetitions 6 --time-limit 60
+python -B -X utf8 run_tests.py
+```
+
+實驗以8／12／16門、移動開關兩情境，各1輪暖身及6輪正式測量，驗證完整集合與排名，輸出JSON／HTML／CSV。操作、政策、真實TDD及獨立週次發行方式見 [v1.3整合說明](docs/v13.md)。

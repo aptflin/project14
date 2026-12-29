@@ -3,11 +3,13 @@ import argparse
 
 from scheduler.cli import run, show_initialization, show_load_report
 from scheduler.storage import initialize_demo, load_all
+from scheduler.version import __version__
 
 
 def main() -> int:
     """解析資料夾參數、載入 F6 資料與報告，啟動互動選單。"""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version',action='version',version=__version__)
     parser.add_argument("--data-dir", default="data", help="v1 五類 JSON 所在資料夾")
     parser.add_argument("--init-demo", action="store_true", help="只在沒有既有資料檔時建立示範資料")
     args = parser.parse_args()

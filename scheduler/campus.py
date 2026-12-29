@@ -29,8 +29,39 @@ class RoutePlan:
     hops: int
 
 
+def travel_parameter_errors(graph: CampusGraph | None, strict: bool) -> list[ErrorItem]:
+    """F7/F8 共用移動檢查參數；不合法回傳 INVALID_VALUE。"""
+    if type(strict) is not bool or (graph is not None and not isinstance(graph, CampusGraph)):
+        return [ErrorItem('INVALID_VALUE', '校園地圖須為 CampusGraph，嚴格檢查須為布林值')]
+    if strict and graph is None:
+        return [ErrorItem('INVALID_VALUE', '嚴格移動檢查必須提供校園地圖')]
+    return []
+
+
+def _graph_structure_errors(records: object) -> list[ErrorItem]:
+    """驗證 JSON 結構，避免在正式語意檢查前發生 AttributeError／TypeError。"""
+    if not isinstance(records, dict):
+        return [ErrorItem("INVALID_VALUE", "地圖最外層須為物件")]
+    for field in ("buildings", "routes"):
+        values = records.get(field, [])
+        if not isinstance(values, list) or any(not isinstance(item, dict) for item in values):
+            return [ErrorItem("INVALID_VALUE", f"{field} 須為物件清單")]
+    for item in records.get("buildings", []):
+        if not isinstance(item.get("building"), str):
+            return [ErrorItem("INVALID_VALUE", "建築代號須為字串")]
+        if "name" in item and (not isinstance(item["name"], str) or not item["name"].strip()):
+            return [ErrorItem("INVALID_VALUE", "建築名稱須為非空字串")]
+    for route in records.get("routes", []):
+        if any(not isinstance(route.get(field), str) for field in ("from", "to")):
+            return [ErrorItem("INVALID_VALUE", "路線端點須為字串")]
+    return []
+
+
 def build_campus_graph(records: dict) -> Result:
     """由 {"buildings": [...], "routes": [...]} 建立 Graph；不合法回傳 INVALID_VALUE。"""
+    errors = _graph_structure_errors(records)
+    if errors:
+        return Result(False, errors=errors)
     buildings = {}
     for item in records.get("buildings", []):
         code = str(item.get("building", "")).strip().upper()
