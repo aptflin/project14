@@ -165,6 +165,22 @@ def _stage_event(data, event):
     return event, staged, affected, errors, warnings
 
 
+def _finish_preview(report, errors, warnings, started, time_limit):
+    """統一四事件的最後計時與Result；部分方案不允許選用。"""
+    report.elapsed_seconds=perf_counter()-started
+    if report.elapsed_seconds>=time_limit or not report.completed:
+        report.completed=False
+        report.plans=[]
+        errors=[ErrorItem('SEARCH_TIMEOUT','重新規劃逾時，含最後方案與排序；不得宣稱完整或套用')]
+    return Result(not errors,report,sorted_errors(errors),warnings)
+
+
+def _original_required(data, affected):
+    """必修保護從事件副本的原選課推導，不信任可編輯的預覽條件。"""
+    return {sid:{code for code in data.students[sid].enrolled_courses
+                 if data.courses[code].type=='required'} for sid in affected}
+
+
 def plan_event(data: SystemData, event: DynamicEvent | dict,
                criteria_by_student: dict | None = None, *, top_k: int = 3,
                time_limit: float = 60, campus_graph: CampusGraph | None = None,
@@ -202,12 +218,7 @@ def plan_event(data: SystemData, event: DynamicEvent | dict,
         errors = search(report, criteria_by_student, top_k, started + time_limit)
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
         return _invalid_result(exc, '重新規劃條件不合法')
-    report.elapsed_seconds=perf_counter()-started
-    if report.elapsed_seconds>=time_limit or not report.completed:
-        report.completed=False
-        report.plans=[]
-        errors=[ErrorItem('SEARCH_TIMEOUT','重新規劃逾時，含最後方案與排序；不得宣稱完整或套用')]
-    return Result(not errors, report, sorted_errors(errors), warnings)
+    return _finish_preview(report,errors,warnings,started,time_limit)
 
 
 def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0) -> Result:
@@ -229,8 +240,7 @@ def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0)
             errors.extend(apply_room_changes(candidate,report.event,plan.room_changes))
         elif plan.room_changes:
             raise ValueError('本事件不接受額外教室變更')
-        protected={sid:{code for code in candidate.students[sid].enrolled_courses
-                        if candidate.courses[code].type=='required'} for sid in affected}
+        protected=_original_required(candidate,affected)
         changes = plan.students
         if set(changes) != set(affected):
             raise ValueError('方案須包含所有受影響學生')
