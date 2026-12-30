@@ -72,8 +72,8 @@ def test_final_joint_assembly_overrun_is_never_complete(kind,monkeypatch):
 def test_strict_f9_policy_rejects_unknown_original_required_location(kind):
     """V14-04 四事件不得把必修未知地點當作移動已完整通過。"""
     data,event,rules=create_event_demo(kind)
-    data.courses['CS101'].room_id='UNKNOWN-101'
-    data.classrooms['UNKNOWN-101']=dict(room_id='UNKNOWN-101',name='未知教室',building='UNKNOWN',
+    data.courses['CS101'].room_id='ZZ-101'
+    data.classrooms['ZZ-101']=dict(room_id='ZZ-101',name='未知教室',building='ZZ',
         capacity=30,equipment=['projector'],unavailable_slots=[],status='active')
     before=deepcopy(data)
     result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True)
@@ -137,16 +137,16 @@ def test_room_choice_is_jointly_checked_with_f9_not_first_empty_room():
     data.classrooms['EE-101']['unavailable_slots']=['2-3']
     del data.courses['EL102'];rules=None
     for r in ['LIB-101','GYM-101']:data.classrooms[r]['status']='disabled'
-    for room,building in [('A-301','GYM'),('Z-301','EE')]:
+    for room,building in [('ART-301','ART'),('EE-301','EE')]:
         data.classrooms[room]=dict(room_id=room,name=room,building=building,capacity=30,
             equipment=['projector'],unavailable_slots=[],status='active')
     result=plan_event(data,event,rules,relocate_rooms=True,strict_travel=True,
         campus_graph=load_campus_graph().data,top_k=20)
     assert result.ok and result.data.feasible_count==1
-    assert result.data.plans[0].room_changes[0].to_room_id=='Z-301'
+    assert result.data.plans[0].room_changes[0].to_room_id=='EE-301'
     assert result.data.plans[0].retention_ratio==1
     applied=apply_replan(data,result.data);assert applied.ok
-    assert applied.data.courses['EL101'].room_id=='Z-301'
+    assert applied.data.courses['EL101'].room_id=='EE-301'
 
 
 @pytest.mark.boundary

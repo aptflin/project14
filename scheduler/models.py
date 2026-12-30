@@ -263,10 +263,31 @@ class ScheduleChange:
 
 
 @dataclass
+class RoomChange:
+    source_type: str
+    source_id: str
+    from_room_id: str
+    to_room_id: str
+
+
+@dataclass
 class ReplanOption:
     students: dict[str, ScheduleChange]
     dropped_count: int = 0
     change_count: int = 0
+    room_changes: list[RoomChange] = field(default_factory=list)
+
+    @property
+    def kept_count(self) -> int:
+        return sum(len(c.kept_courses) for c in self.students.values())
+
+    @property
+    def original_count(self) -> int:
+        return sum(len(c.kept_courses) + len(c.dropped_courses) for c in self.students.values())
+
+    @property
+    def retention_ratio(self) -> float:
+        return self.kept_count / self.original_count if self.original_count else 1.0
 
 
 @dataclass
@@ -282,3 +303,6 @@ class ReplanReport:
     feasible_count: int = 0
     visited_nodes: int = 0
     campus_graph: object = field(default=None, repr=False)
+    strict_travel: bool = False
+    relocate_rooms: bool = False
+    elapsed_seconds: float = 0.0
