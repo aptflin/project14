@@ -1,0 +1,2068 @@
+{
+  "summary": {
+    "generated_at": "2026-12-29T13:55:47.270599+00:00",
+    "successful": true,
+    "tests": 342,
+    "passed": 342,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "seconds": 3.9377
+  },
+  "results": [
+    {
+      "test": "test_f1_system.CourseManagementTests.test_add_course_preserves_all_meetings",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_delete_enrolled_course_rejected_then_allowed_after_withdrawal",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_deleting_unknown_course_preserves_list",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_duplicate_course_does_not_change_existing_data",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_invalid_credits_capacity_slots_and_room_leave_list_empty",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_json_roundtrip_retains_chinese_and_enrollments",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0177
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_query_combines_filters_and_distinguishes_full_courses",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f1_system.CourseManagementTests.test_student_id_uniqueness",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_activity_checks_courses_other_activities_and_rooms",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_all_limits_and_room_conflicts_are_independent",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_cli_only_persists_successful_enrollment",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.4571
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_collects_every_student_conflict_sorted",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_credit_limit_alone_rejects_enrollment",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_failure_does_not_mutate_and_success_adds_once",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_full_course_rejected_without_any_time_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_invalid_schedule_and_unknown_room_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_join_activity_supports_existing_f1_students",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_missing_enrolled_record_fails_closed",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_period_normalization_and_night_sorting",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_room_audit_includes_all_three_pair_types",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_same_time_different_room_no_room_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f2_system.EnrollmentTests.test_unknown_identifiers",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_cancelled_activity_is_not_shown",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_course_meeting_several_times_fills_every_slot",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_display_marks_activities_conflicts_and_once_dates",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_empty_timetable_message",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_friday_to_monday_is_invalid",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_illegal_day_and_period_are_errors",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_matrix_is_monday_to_sunday_by_12_periods",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_min_length_longer_than_range_returns_empty_not_error",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_monday_to_wednesday_query_lists_each_day",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_query_by_period_accepts_uppercase",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_several_courses_on_same_day",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_start_period_after_end_period_is_error",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_summary_counts_periods_credits_and_gaps",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_three_consecutive_free_periods",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f3_system.TimetableTests.test_unknown_student_and_missing_course_are_reported",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_1330_to_1530_maps_to_periods_6_7_8",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_all_field_errors_listed_at_once",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_disabled_room_and_unavailable_slots",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_display_format",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_duplicate_id_is_case_insensitive",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_no_room_lists_every_unmet_condition",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_no_suitable_room_can_still_create_unassigned",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_query_by_date_type_room_status",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_registration_conflicts_with_enrolled_course",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_registration_limit_is_min_of_expected_and_room_capacity",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_suitable_rooms_smallest_first_and_course_room_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_ten_activities_full_registration_and_cancel",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0011
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_time_outside_0810_2000_or_reversed_is_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_two_once_activities_same_weekday_different_date_do_not_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_update_rechecks_room_and_registered_count",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0004
+    },
+    {
+      "test": "test_f4_system.ActivityTests.test_weekly_and_once_activity_same_slot_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "test_integration.FeatureIntegrationTests.test_add_enroll_then_build_timetable_and_free_blocks",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_integration.FeatureIntegrationTests.test_create_register_cancel_activity_updates_timetable",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_review_regressions.ReviewRegressionTests.test_cancelled_activity_releases_room_for_course_enrollment",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_review_regressions.ReviewRegressionTests.test_corrupt_activity_file_cannot_persist_enrollment",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.1534
+    },
+    {
+      "test": "test_review_regressions.ReviewRegressionTests.test_f2_cannot_join_cancelled_activity_or_mutate_student",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_review_regressions.ReviewRegressionTests.test_once_activities_on_different_dates_can_share_room_slot",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "test_review_regressions.ReviewRegressionTests.test_once_activities_on_different_dates_do_not_conflict_for_student",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "tests.test_f10_events.test_time_change_replaces_conflicting_elective_and_keeps_required",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f10_events.test_course_full_replans_applicant_without_ejecting_enrolled_student",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_room_disabled_excludes_courses_in_that_room",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_mandatory_activity_replaces_conflicting_elective",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f10_events.test_preview_and_apply_leave_original_data_and_history_unchanged",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_no_disruption_preserves_all_original_courses_even_when_score_prefers_replacement",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_conflicting_required_courses_have_explicit_no_solution_reason",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_shared_last_seat_is_allocated_once_using_joint_plans",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f10_events.test_individually_feasible_but_shared_capacity_impossible",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_partial_room_closure_only_affects_overlapping_slots",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_fixed_activity_in_disabled_room_reports_reason",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[None]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event6]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event7]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event8]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_events_are_atomic_errors[event9]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_search_options[kwargs0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_search_options[kwargs1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_search_options[kwargs2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_search_options[kwargs3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_search_options[kwargs4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f10_events.test_changed_source_rejects_stale_preview",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_plan_index[-1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_plan_index[999]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_plan_index[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_invalid_plan_index[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_case_insensitive_event_identifiers_and_rules",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_moving_course_into_occupied_room_is_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_mandatory_activity_capacity_cannot_exceed_room",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_already_enrolled_student_is_not_ejected_by_full_event",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_all_constraint_reasons_are_collected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_mandatory_activity_conflict_with_required_is_not_silently_dropped",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_different_dates_of_once_activities_do_not_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_f9_travel_constraint_changes_replacement",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.006
+    },
+    {
+      "test": "tests.test_f10_events.test_timeout_is_incomplete_and_cannot_be_applied",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_formatted_report_contains_all_changes_and_sorted_issues",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_cli_cancel_does_not_save",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.019
+    },
+    {
+      "test": "tests.test_f10_events.test_cli_confirm_saves_event_plan_and_history_together",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.036
+    },
+    {
+      "test": "tests.test_f10_events.test_cli_storage_failure_preserves_memory_and_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.031
+    },
+    {
+      "test": "tests.test_f10_events.test_readonly_cli_allows_preview_but_never_saves",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f10_events.test_tampered_plan_is_fully_rechecked",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_released_seats_are_available_to_other_affected_students",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f10_events.test_unknown_student_criteria_is_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_main_menu_exposes_f10",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f10_events.test_joint_solutions_match_independent_enumeration[capacities0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_joint_solutions_match_independent_enumeration[capacities1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f10_events.test_joint_solutions_match_independent_enumeration[capacities2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_joint_solutions_match_independent_enumeration[capacities3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_shared_capacity_rechecked_when_preview_is_tampered",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f10_events.test_capacity_exactly_full_and_zero_changes_are_valid",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f10_events.test_dictionary_records_and_all_event_types_roundtrip",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.051
+    },
+    {
+      "test": "tests.test_f10_events.test_all_four_demos_run_without_reading_or_writing_user_data",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.154
+    },
+    {
+      "test": "tests.test_f10_events.test_illegal_event_slots_use_shared_invalid_slot_code",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_relaxed_conditions_are_feasible",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_minimum_above_maximum",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_required_courses_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_full_required_course_is_excluded",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_insufficient_candidate_credits",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_all_infeasible_reasons_are_collected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_all_exclusion_reasons_for_same_course",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_missing_course_and_cancelled_course_have_reasons",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_credits_equal_limits_and_one_seat_left",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_already_enrolled_not_double_counted_or_self_conflicting",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_maximum_cannot_exceed_student_limit",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_cancelled_activity_does_not_exclude_course",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_once_activity_conflicts_with_weekly_course",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_adjacent_slot_does_not_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_empty_preferences_mean_unrestricted_and_night_slots_sort",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes6]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes7]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_invalid_criteria_returns_result_not_exception[changes8]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_unknown_student_and_invalid_input_both_reported",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f5_filter.test_no_mutation_no_output_and_case_insensitive",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_optional_conflicts_do_not_trigger_optimizer_search",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_current_plus_new_required_cannot_exceed_total_max",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_v1_wrapped_json_derives_activity_slots_and_participants",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_legacy_activity_enrollment_is_adapted",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_malformed_course_slot_and_missing_enrolled_reference",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_shared_overlap_obeys_once_and_weekly_dates",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f5_filter.test_report_includes_exclusion_reasons_and_soft_preference",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f5_filter.test_cli_option_11_uses_temp_data_and_does_not_save",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.152
+    },
+    {
+      "test": "tests.test_f6_robustness.test_result_contract_and_legacy_unpacking",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_model_dataclasses_roundtrip",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_loaded_storage_data_works_with_f5",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_successful_add_drop_persists_history",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.034
+    },
+    {
+      "test": "tests.test_f6_robustness.test_failed_business_operation_creates_no_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_save_failure_preserves_in_memory_session",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f6_robustness.test_replace_failure_rolls_back_all_five_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.028
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unserializable_record_does_not_modify_any_file",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unhashable_or_nested_bad_course_does_not_abort_load[type-value0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unhashable_or_nested_bad_course_does_not_abort_load[status-value1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unhashable_or_nested_bad_course_does_not_abort_load[name-None]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unhashable_or_nested_bad_course_does_not_abort_load[slots-value3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unhashable_or_nested_bad_course_does_not_abort_load[credits-value4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_classroom_type_is_reported[equipment-value0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_classroom_type_is_reported[status-value1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_classroom_type_is_reported[capacity-True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_activity_value_is_skipped[required_equipment-value0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_activity_value_is_skipped[activity_type-value1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_activity_value_is_skipped[status-value2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_activity_value_is_skipped[start_time-13:99]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_bad_activity_value_is_skipped[date-2026-2-3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unsupported_schema_is_read_only_and_original_unchanged[None]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unsupported_schema_is_read_only_and_original_unchanged[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unsupported_schema_is_read_only_and_original_unchanged[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unsupported_schema_is_read_only_and_original_unchanged[2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_unsupported_schema_is_read_only_and_original_unchanged[1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_read_permission_error_returns_report",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_corrupt_backup_failure_preserves_original",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_robustness.test_activity_participant_count_must_not_exceed_capacity",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_robustness.test_runtime_activity_cache_is_not_persisted",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_cli_autosaves_and_reloads",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.212
+    },
+    {
+      "test": "tests.test_f6_robustness.test_demo_initializer_never_overwrites_existing_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.015
+    },
+    {
+      "test": "tests.test_f6_robustness.test_nonfinite_json_is_backed_up",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f6_robustness.test_staging_failure_never_starts_replacement",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.018
+    },
+    {
+      "test": "tests.test_f6_robustness.test_initial_save_failure_removes_partially_created_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.011
+    },
+    {
+      "test": "tests.test_f6_robustness.test_readonly_cli_cannot_overwrite_after_corrupt_load",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.164
+    },
+    {
+      "test": "tests.test_f6_robustness.test_registration_cancellation_persists_participants_only",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.031
+    },
+    {
+      "test": "tests.test_f6_robustness.test_output_ids_and_slots_are_normalized_without_mutation",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.011
+    },
+    {
+      "test": "tests.test_f6_robustness.test_all_five_error_kinds_in_one_load",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_robustness.test_enrollment_history_is_append_only",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n01_save_and_reload_roundtrip",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n02_json_output_structure_and_utf8",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n03_load_multiple_valid_courses",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n04_normalize_lowercase_ids_and_slots",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n05_activity_with_null_room_id",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n06_enrollment_actions_all_types",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n07_overwrite_existing_files_cleanly",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.033
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n08_load_report_human_readable_output",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n09_student_with_empty_enrolled_courses",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n10_cancelled_course_and_activity_persist",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_n11_deduplicate_enrolled_courses_on_load",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b01_missing_all_files_starts_empty",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b02_empty_records_list_in_all_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b03_credits_min_1_and_max_6_accepted",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b04_student_credit_limit_min_1_and_max_30",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b05_course_capacity_equals_classroom_capacity",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b06_slot_extremes_1_1_and_7_c",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b07_activity_time_boundaries_0810_to_2000",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b08_name_length_1_and_50_chars",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b09_id_prefix_length_2_and_4_letters",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b10_single_corrupt_record_among_many_valid",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_b11_partial_missing_files_loads_existing_ones",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e01_corrupt_json_syntax_backed_up_and_continues",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e02_missing_required_field_skipped",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e03_wrong_field_types_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.015
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e04_invalid_slot_formats_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e05_duplicate_course_id_skipped",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.015
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e06_course_references_nonexistent_room",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e07_student_enrolled_nonexistent_or_cancelled_course_cleaned",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.013
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e08_activity_participant_nonexistent_student_cleaned",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e09_enrollment_log_missing_reference_skipped",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e10_course_capacity_exceeds_room_capacity_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_e11_save_all_handles_os_error_gracefully",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f6_storage_and_system.test_broken_courses_fixture_keeps_valid_record_and_reports_invalid_records",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_enumerates_every_feasible_schedule_and_ranks",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_top_k_does_not_stop_search_or_change_count",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_exact_solutions_match_independent_small_oracle",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_f5_possible_but_no_joint_solution",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_enrolled_required_is_fixed_and_not_counted_twice",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_collects_all_required_and_credit_failures",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_search_is_read_only",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_output_limit[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_output_limit[-1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_output_limit[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_output_limit[1.5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_output_limit[5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_adjustable_weights_can_prefer_course_ratio",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_tie_is_deterministic_independent_of_input_order",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_score_metrics_include_fixed_activity_and_night_periods",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_nonpreferred_days_are_soft_conditions",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_full_cancelled_forbidden_missing_and_activity_exclusions",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_cancelled_activity_does_not_block_candidate",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_fixed_schedule_violations_are_all_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_once_activities_same_weekday_different_dates_do_not_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights6]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_weights_are_results_not_exceptions[weights7]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_preferred_course_list[CS101]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_preferred_course_list[preferred1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_invalid_preferred_course_list[preferred2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_unknown_student_and_invalid_criteria",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_empty_and_exact_credit_boundaries",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_adapter_accepts_legacy_and_v1_records",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_adapter_returns_error_for_bad_records",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_report_contains_scores_grid_and_exclusion_reasons",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_v1_cli_search_is_available_in_read_only_mode",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_legacy_cli_search",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_cli_invalid_numeric_input_does_not_crash",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_varied_credits_and_multislot_catalog_match_oracle[7]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_varied_credits_and_multislot_catalog_match_oracle[19]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_varied_credits_and_multislot_catalog_match_oracle[41]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_maximum_cannot_exceed_student_limit",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_last_seat_and_multiple_days_of_same_course",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_f6_storage_round_trip_then_f7_search",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.015
+    },
+    {
+      "test": "tests.test_f7_optimizer.test_cli_accepts_dictionary_records_and_all_results",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_both_algorithms_enumerate_identical_complete_sets",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_conflicts_required_and_credit_pruning",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_empty_search_has_one_empty_solution",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_inputs_are_unchanged",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[-1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[60]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[nan]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_time_limits[inf]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_required_benchmark_sizes[8-26]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f8_search.test_required_benchmark_sizes[12-130]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.01
+    },
+    {
+      "test": "tests.test_f8_search.test_required_benchmark_sizes[16-378]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.079
+    },
+    {
+      "test": "tests.test_f8_search.test_benchmark_suite_has_three_sizes_and_repeats",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.239
+    },
+    {
+      "test": "tests.test_f8_search.test_timeout_is_incomplete_and_not_equivalent",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_one_incomplete_run_does_not_claim_equal_sets",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_equal_counts_different_sets_are_detected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_complete_sets_match_independent_oracle_and_f7[11]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.007
+    },
+    {
+      "test": "tests.test_f8_search.test_complete_sets_match_independent_oracle_and_f7[23]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.005
+    },
+    {
+      "test": "tests.test_f8_search.test_complete_sets_match_independent_oracle_and_f7[37]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.004
+    },
+    {
+      "test": "tests.test_f8_search.test_two_empty_complete_sets_mean_comparison_succeeded",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_constraints_exclude_full_cancelled_and_activity_conflict",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_all_validation_errors_are_collected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_repetitions[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_repetitions[21]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_repetitions[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_repetitions[1.5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_repetitions[3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_size[0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_size[7]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_size[10]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_size[True]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_invalid_benchmark_size[8]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f8_search.test_json_and_html_report_preserve_data_and_escape_text",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f8_search.test_benchmark_timeout_preserves_all_cases_and_marks_partial",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f8_search.test_reports_save_without_touching_formal_data",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.011
+    },
+    {
+      "test": "tests.test_f8_search.test_report_write_failure_rolls_back_both_files",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "tests.test_f8_search.test_v1_cli_comparison_is_read_only",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f8_search.test_legacy_adapter_and_cli",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_f8_search.test_standalone_benchmark_command",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.317
+    },
+    {
+      "test": "tests.test_f8_search.test_bad_cli_seconds_returns_to_menu",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_graph_file_has_enough_buildings_and_routes",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_dijkstra_finds_shortest_walking_time",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_bfs_fewest_routes_differs_from_dijkstra_shortest_time",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_all_pairs_match_independent_floyd_warshall",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.004
+    },
+    {
+      "test": "tests.test_f9_campus.test_same_building_and_case_insensitive",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_routes_are_two_way",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_unknown_building[bfs_route]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_unknown_building[dijkstra_route]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_unreachable_building[bfs_route]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_unreachable_building[dijkstra_route]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route0]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route1]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route2]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route3]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route4]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_invalid_graph_records[bad_route5]",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_duplicate_building_rejected",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_back_to_back_needs_15_minutes_but_break_is_10",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_short_walk_is_fine",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_one_free_period_gives_70_minutes",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_same_building_other_day_or_unknown_room_skipped",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_single_date_activities_follow_date_rule",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_building_of_room_prefers_classroom_record",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "test": "tests.test_f9_campus.test_f7_rejects_travel_infeasible_schedule_only_when_graph_given",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_f7_no_schedule_when_every_option_too_far",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_f7_reports_already_enrolled_travel_problem",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_f7_travel_check_does_not_change_data",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_route_report_shows_both_algorithms",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_f9_campus.test_route_report_shows_error",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.001
+    }
+  ]
+}

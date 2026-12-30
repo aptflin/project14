@@ -1,0 +1,66 @@
+本次本機來源（尚未推送GitHub）
+commit 74fbf09ed58024b08c7ec989153b2e06c44b27ac
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Tue Dec 29 22:06:06 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Tue Dec 29 22:06:06 2026 +0800
+
+    [v1.3] feat: integrate course search scoring and campus travel checks
+
+本週納入的兩個來源提交
+74fbf09ed58024b08c7ec989153b2e06c44b27ac
+Author: 朱韻如 <t108599007@ntut.edu.tw>
+Date: 2026-12-29T22:06:06+08:00
+Subject: [v1.3] feat: integrate course search scoring and campus travel checks
+
+4d95ac42c47c04dd18e1e533b5d79d14170e72ee
+Author: black94idd <kevin87945@gmail.com>
+Date: 2026-12-28T22:57:52+08:00
+Subject: [F9] feat: add travel-time check to F8 and unknown-room notice
+
+相較原主專案的檔案變更
+.github/workflows/tests.yml                   |   4 +-
+ README.md                                     |  20 +-
+ docs/f9-tdd/cycle4-green.txt                  |   2 +
+ docs/f9-tdd/cycle4-red.txt                    | 226 ++++++++++++++
+ docs/f9-tdd/cycle4-refactor.txt               |   2 +
+ docs/f9-tdd/cycle5-first-attempt.txt          |  12 +
+ docs/f9-tdd/cycle5-green.txt                  |   2 +
+ docs/f9-tdd/cycle5-red.txt                    |  34 +++
+ docs/f9-tdd/cycle5-refactor.txt               |   2 +
+ docs/f9-tdd/cycle5-regression-red.txt         |  20 ++
+ docs/f9-tdd/regression-cycle5.txt             |  73 +++++
+ docs/f9.md                                    |  35 ++-
+ docs/v13-tdd/README.md                        |  11 +
+ docs/v13-tdd/acceptance.txt                   |   2 +
+ docs/v13-tdd/first-green-attempt.txt          |   2 +
+ docs/v13-tdd/green.txt                        |   2 +
+ docs/v13-tdd/red.txt                          | 425 ++++++++++++++++++++++++++
+ docs/v13-tdd/refactor.txt                     |   4 +
+ docs/v13-tdd/regression.txt                   |  73 +++++
+ docs/v13-tdd/weight-fixture-first-attempt.txt |  21 ++
+ docs/v13.md                                   |  78 +++++
+ main.py                                       |   2 +
+ scheduler/campus.py                           |  37 +++
+ scheduler/campus_display.py                   |   7 +-
+ scheduler/cli.py                              |  98 ++++--
+ scheduler/integration_benchmark.py            | 125 ++++++++
+ scheduler/integration_display.py              |  49 +++
+ scheduler/models.py                           |   6 +
+ scheduler/optimizer.py                        |  31 +-
+ scheduler/optimizer_display.py                |   4 +
+ scheduler/search.py                           |  30 +-
+ scheduler/search_display.py                   |   7 +
+ scheduler/storage.py                          |   9 +
+ scheduler/version.py                          |   2 +
+ tests/test_f9_campus.py                       | 202 ++++++++++++
+ tests/test_f9_review_regressions.py           |  63 ++++
+ tests/test_v13_integration.py                 | 187 ++++++++++++
+ tools/export_v13.py                           |  88 ++++++
+ v13_system.py                                 |   6 +
+ 39 files changed, 1966 insertions(+), 37 deletions(-)
+
+保留的本機個人修改（未納入提交與發行快照）
+M courses.json
+ M students.json
+?? demo_i5_capacity.py

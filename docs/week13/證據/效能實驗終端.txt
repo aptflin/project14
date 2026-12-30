@@ -1,0 +1,19 @@
+project14 系統 v1.3：F7＋F8＋F9 整合實驗
+without_travel，8門，exhaustive：完成6/6，節點511.0，中位數0.769 ms，解數26，集合一致=True
+without_travel，8門，backtracking：完成6/6，節點68.0，中位數0.565 ms，解數26，集合一致=True
+without_travel，12門，exhaustive：完成6/6，節點8191.0，中位數6.922 ms，解數130，集合一致=True
+without_travel，12門，backtracking：完成6/6，節點488.0，中位數3.175 ms，解數130，集合一致=True
+without_travel，16門，exhaustive：完成6/6，節點131071.0，中位數66.333 ms，解數378，集合一致=True
+without_travel，16門，backtracking：完成6/6，節點2068.0，中位數9.950 ms，解數378，集合一致=True
+strict_travel，8門，exhaustive：完成6/6，節點511.0，中位數1.667 ms，解數13，集合一致=True
+strict_travel，8門，backtracking：完成6/6，節點68.0，中位數1.440 ms，解數13，集合一致=True
+strict_travel，12門，exhaustive：完成6/6，節點8191.0，中位數10.736 ms，解數73，集合一致=True
+strict_travel，12門，backtracking：完成6/6，節點488.0，中位數7.193 ms，解數73，集合一致=True
+strict_travel，16門，exhaustive：完成6/6，節點131071.0，中位數78.976 ms，解數231，集合一致=True
+strict_travel，16門，backtracking：完成6/6，節點2068.0，中位數22.263 ms，解數231，集合一致=True
+四方驗證 without_travel/8：獨立答案26組，集合=True，F7/F8排名=True
+四方驗證 without_travel/12：獨立答案130組，集合=True，F7/F8排名=True
+四方驗證 without_travel/16：獨立答案378組，集合=True，F7/F8排名=True
+四方驗證 strict_travel/8：獨立答案13組，集合=True，F7/F8排名=True
+四方驗證 strict_travel/12：獨立答案73組，集合=True，F7/F8排名=True
+四方驗證 strict_travel/16：獨立答案231組，集合=True，F7/F8排名=True

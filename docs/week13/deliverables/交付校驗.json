@@ -1,0 +1,49 @@
+{
+  "version": "1.3.0",
+  "code_source_commit": "74fbf09ed58024b08c7ec989153b2e06c44b27ac",
+  "publication_branch": "feature/week13-integration-v1.3",
+  "prepared_at_utc": "2026-12-30T12:37:12.924906+00:00",
+  "word_render_page_counts": {
+    "第13週_整合測試報告_v1.3.docx": 4,
+    "第13週_效能比較報告_v1.docx": 4,
+    "第13週_個人Iteration反思_108599007_朱韻如.docx": 1,
+    "第13週_負責模組改進紀錄_108599007_朱韻如.docx": 3
+  },
+  "rendering": "原三份Word雜湊與先前驗證一致；使用者改動頁首的整合報告重新以Microsoft Word匯出PDF並逐頁檢查。",
+  "documents": [
+    {
+      "file": "第13週_整合測試報告_v1.3.docx",
+      "bytes": 37935,
+      "sha256": "8eb39144b5d8f731fad761772d096eabf2aa3fdf5b363261701dbdae38c94e08"
+    },
+    {
+      "file": "第13週_效能比較報告_v1.docx",
+      "bytes": 55087,
+      "sha256": "944c512b6a0292d4ffa89c2c3e90a01737ec42d96ac767d8d3934f1add3619ce"
+    },
+    {
+      "file": "第13週_個人Iteration反思_108599007_朱韻如.docx",
+      "bytes": 39890,
+      "sha256": "2c0e4e066a3c15b6f214402595bc3691eb326c113370635ba7493eed60422b20"
+    },
+    {
+      "file": "第13週_負責模組改進紀錄_108599007_朱韻如.docx",
+      "bytes": 43429,
+      "sha256": "d0baa0c6ffbbda2cc8996756113b1f7369c497ce930386e596f909d47cb68016"
+    }
+  ],
+  "archives": [
+    {
+      "file": "第13週_108599007_朱韻如_繳交包_v1.3.zip",
+      "bytes": 884932,
+      "sha256": "db009b9f66d41eb732257c32a74440404a210ebea2a57f0ec1f73bf4641ede4b"
+    },
+    {
+      "file": "系統_v1.3_F7F8F9.zip",
+      "bytes": 184608,
+      "sha256": "6c01cba23653c1551393cde3ebe36814682a081a24306e353ff404f9163ee6f2"
+    }
+  ],
+  "original_local_files_unchanged": true,
+  "publication_status": "此為上傳前產生的內容校驗；是否發佈以GitHub分支與提交為準。"
+}
