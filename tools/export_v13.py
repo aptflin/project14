@@ -36,14 +36,16 @@ def transform(name, content):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out-dir',required=True)
+    parser.add_argument('--revision',default='74fbf09ed58024b08c7ec989153b2e06c44b27ac',
+                        help='歷史v1.3來源；預設固定已驗證的第13週提交，避免混入後續功能')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1];out=Path(args.out_dir).resolve()
     if out==root or root.is_relative_to(out) or (out.exists() and any(out.iterdir())):
         raise SystemExit('輸出目錄須為獨立且空的資料夾')
     out.mkdir(parents=True,exist_ok=True)
     git=lambda *args:subprocess.check_output(['git',*args],cwd=root)
-    sha=git('rev-parse','HEAD').decode().strip()
-    names=git('ls-tree','-r','--name-only','HEAD').decode('utf-8').splitlines()
+    sha=git('rev-parse',args.revision+'^{commit}').decode().strip()
+    names=[n for n in git('ls-tree','-r','-z','--name-only',sha).decode('utf-8').split('\0') if n]
     excluded=[];transformed=[]
     for name in names:
         if (name.startswith(('docs/f10','scheduler/event','test-results/','.test-deps/')) or

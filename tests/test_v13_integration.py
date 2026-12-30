@@ -179,7 +179,8 @@ def test_v13_entrypoint_version_and_demo_are_readonly(tmp_path):
     script=Path(__file__).resolve().parents[1]/'v13_system.py'
     version=subprocess.run([sys.executable,'-B','-X','utf8',str(script),'--version'],cwd=tmp_path,
                            capture_output=True,text=True,encoding='utf-8',timeout=15)
-    assert version.returncode==0 and version.stdout.strip()=='1.3.0'
+    from scheduler.version import __version__
+    assert version.returncode==0 and version.stdout.strip()==__version__
     result=subprocess.run([sys.executable,'-B','-X','utf8',str(script),'--demo'],cwd=tmp_path,
                           capture_output=True,text=True,encoding='utf-8',timeout=15)
     assert result.returncode==0,result.stderr

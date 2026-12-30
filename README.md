@@ -273,3 +273,8 @@ python -B -X utf8 run_tests.py
 ## 第13週交付報告與證據
 
 第13週 F7＋F8＋F9 整合版的四份 Word、獨立系統 ZIP、完整繳交包、回歸與效能原始資料，見 [第13週交付目錄](docs/week13/README.md)。
+
+## 第14週 F10 系統v1.4
+
+四類事件先行測試、教室與課表共同重新規劃、原課程保留率及最後階段逾時修正，見[v1.4功能與驗證](docs/v14.md)及[真實TDD紀錄](docs/v14-tdd/README.md)。
+執行`python v14_system.py --demo all`可展示四事件；正式主選單14預設啟用教室重配置與嚴格F9移動檢查。

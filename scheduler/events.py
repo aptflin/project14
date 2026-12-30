@@ -190,6 +190,8 @@ def plan_event(data: SystemData, event: DynamicEvent | dict,
     event 欄位見 DynamicEvent；criteria_by_student 是學號對 F5 條件的字典。
     預設最低學分維持事件前總學分，額滿申請者另加欲選課學分；保留原必修。
     top_k 只限制輸出組數；time_limit 為整次規劃的軟性秒數上限。
+    v1.4正式入口設定relocate_rooms=True、strict_travel=True；API預設保留舊呼叫相容性。
+    教室方案只改受停用影響資源的教室，不改上課時間；保留率以學生－原課程配對計算。
     回傳 Result(data=ReplanReport)；錯誤含 INVALID_VALUE、NOT_FOUND、
     既有衝突代碼、NO_FEASIBLE_TIMETABLE、SEARCH_TIMEOUT。逾時禁止套用。
     """
@@ -229,6 +231,9 @@ def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0)
     """
     if not isinstance(report, ReplanReport) or not report.completed:
         return Result(False, errors=[ErrorItem('INVALID_VALUE', '沒有已完成的重新規劃報告')])
+    parameter_errors=travel_parameter_errors(report.campus_graph,report.strict_travel)
+    if parameter_errors:
+        return Result(False,errors=parameter_errors)
     if data != report.source_data:
         return Result(False, errors=[ErrorItem('STALE_REPLAN', '預覽後資料已改變，請重新規劃')])
     if type(plan_index) is not int or not 0 <= plan_index < len(report.plans):
@@ -238,6 +243,11 @@ def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0)
         plan=report.plans[plan_index]
         if report.relocate_rooms and report.event.event_type=='room_unavailable':
             errors.extend(apply_room_changes(candidate,report.event,plan.room_changes))
+            if report.strict_travel:
+                moved={(c.source_type,c.source_id) for c in plan.room_changes}
+                items=[o for o in room_occupancies(candidate) if (o.source_type,o.source_id) in moved]
+                errors.extend(ErrorItem('UNKNOWN_BUILDING',f'無法確認重新配置地點：{name}') for name in
+                              unchecked_travel_items(items,candidate.classrooms,report.campus_graph))
         elif plan.room_changes:
             raise ValueError('本事件不接受額外教室變更')
         protected=_original_required(candidate,affected)

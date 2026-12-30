@@ -292,7 +292,8 @@ def run_events(data: SystemData, data_dir: str = 'data', writable: bool = True) 
     try:
         event = _read_dynamic_event()
         rules = _read_replan_criteria(data, event)
-        result = plan_event(data, event, rules, campus_graph=loaded.data)
+        result = plan_event(data, event, rules, campus_graph=loaded.data,
+                            strict_travel=True, relocate_rooms=True)
         print(format_replan_report(result))
         if not result.ok:
             return
@@ -318,6 +319,8 @@ def events_main() -> int:
     from .event_demo import create_event_demo
     from .storage import load_all
     parser = argparse.ArgumentParser(description='F10 動態事件重新規劃')
+    from .version import __version__
+    parser.add_argument('--version', action='version', version=__version__)
     types = ['course_full', 'course_time_change', 'room_unavailable', 'mandatory_activity']
     parser.add_argument('--demo', choices=['all'] + types, help='獨立記憶體示範，不修改任何 JSON')
     parser.add_argument('--data-dir', default='data', help='F6 五類 JSON 資料夾')
@@ -330,7 +333,8 @@ def events_main() -> int:
         success = True
         for name in types if args.demo == 'all' else [args.demo]:
             data, event, rules = create_event_demo(name)
-            result = plan_event(data, event, rules, campus_graph=loaded.data)
+            result = plan_event(data, event, rules, campus_graph=loaded.data,
+                                strict_travel=True, relocate_rooms=True)
             print(format_replan_report(result) + '\n')
             success = success and result.ok
         print('示範結束；未讀取或修改正式選課資料。')
