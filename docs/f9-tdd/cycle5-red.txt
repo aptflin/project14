@@ -1,0 +1,34 @@
+......................................FFFFF                              [100%]
+=================================== FAILURES ===================================
+_____________ test_f7_report_lists_courses_without_known_building ______________
+tests/test_f9_campus.py:413: in test_f7_report_lists_courses_without_known_building
+    assert "教室地點不明，未檢查移動時間：PE101（R101）" in format_optimizer_report(result)
+E   AssertionError: assert '教室地點不明，未檢查移動時間：PE101（R101）' in '學生：S001 學生\n學分範圍：5–5（包含已選學分）\n搜尋結果：成功\n可行課表共 2 組；顯示 2 組\n搜尋只提供建議；選課與活動資料保持原樣。\n移動時間檢查：已啟用，排除 0 組下課時間來不及走到的課表\n\n第 1 名... b | . | . | . | . | . | . | .\n   c | . | . | . | . | . | . | .\n  CS101 程式設計\u3000星期一第 1 節\n  SC101 物理\u3000星期一第 2 節'
+E    +  where '學生：S001 學生\n學分範圍：5–5（包含已選學分）\n搜尋結果：成功\n可行課表共 2 組；顯示 2 組\n搜尋只提供建議；選課與活動資料保持原樣。\n移動時間檢查：已啟用，排除 0 組下課時間來不及走到的課表\n\n第 1 名... b | . | . | . | . | . | . | .\n   c | . | . | . | . | . | . | .\n  CS101 程式設計\u3000星期一第 1 節\n  SC101 物理\u3000星期一第 2 節' = format_optimizer_report(Result(ok=True, data=OptimizerReport(student_id='S001', student_name='學生', filter_report=FilterReport(student_id='S001...m_id='SCI-201')])], feasible_count=2, visited_nodes=6, travel_checked=True, travel_rejected=0), errors=[], warnings=[]))
+_____________ test_f8_report_lists_courses_without_known_building ______________
+tests/test_f9_campus.py:421: in test_f8_report_lists_courses_without_known_building
+    assert "教室地點不明，未檢查移動時間：PE101（R101）" in format_search_report(result)
+E   AssertionError: assert '教室地點不明，未檢查移動時間：PE101（R101）' in 'F8 搜尋演算法比較\n學生：S001；篩選後候選 2 門\n共同準備 0.000135 秒；每種搜尋上限 60 秒\n執行順序：窮舉 → 回溯\n移動時間檢查：已啟用，窮舉排除 0 組、回溯排除 0 組\n窮舉：完成，節點 7，葉節...完成，節點 6，葉節點 2，剪枝 2，耗時 0.000047 秒，可行解 2\n  第1名：CS101、PE101；5學分；評分 -5.0000\n  第2名：CS101、SC101；5學分；評分 -5.0000\n完整可行解集合：一致'
+E    +  where 'F8 搜尋演算法比較\n學生：S001；篩選後候選 2 門\n共同準備 0.000135 秒；每種搜尋上限 60 秒\n執行順序：窮舉 → 回溯\n移動時間檢查：已啟用，窮舉排除 0 組、回溯排除 0 組\n窮舉：完成，節點 7，葉節...完成，節點 6，葉節點 2，剪枝 2，耗時 0.000047 秒，可行解 2\n  第1名：CS101、PE101；5學分；評分 -5.0000\n  第2名：CS101、SC101；5學分；評分 -5.0000\n完整可行解集合：一致' = format_search_report(Result(ok=True, data=SearchComparison(student_id='S001', candidate_count=2, context=OptimizerReport(student_id='S001',... date=None, room_id='SCI-201')])]), equivalent=True, only_exhaustive=[], only_backtracking=[]), errors=[], warnings=[]))
+______ test_unchecked_list_covers_enrolled_activity_and_unknown_building _______
+tests/test_f9_campus.py:434: in test_unchecked_list_covers_enrolled_activity_and_unknown_building
+    assert result.data.travel_unchecked == ["CS101（MARS-101）", "EV001（未配置教室）", "PE101（R101）"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'OptimizerReport' object has no attribute 'travel_unchecked'. Did you mean: 'travel_checked'?
+____________ test_no_unchecked_notice_when_all_known_or_not_enabled ____________
+tests/test_f9_campus.py:443: in test_no_unchecked_notice_when_all_known_or_not_enabled
+    assert known.data.travel_unchecked == disabled.data.travel_unchecked == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'OptimizerReport' object has no attribute 'travel_unchecked'. Did you mean: 'travel_checked'?
+____________ test_classroom_building_record_makes_course_checkable _____________
+tests/test_f9_campus.py:457: in test_classroom_building_record_makes_course_checkable
+    assert best.data.travel_unchecked == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'OptimizerReport' object has no attribute 'travel_unchecked'. Did you mean: 'travel_checked'?
+=========================== short test summary info ============================
+FAILED tests/test_f9_campus.py::test_f7_report_lists_courses_without_known_building
+FAILED tests/test_f9_campus.py::test_f8_report_lists_courses_without_known_building
+FAILED tests/test_f9_campus.py::test_unchecked_list_covers_enrolled_activity_and_unknown_building
+FAILED tests/test_f9_campus.py::test_no_unchecked_notice_when_all_known_or_not_enabled
+FAILED tests/test_f9_campus.py::test_classroom_building_record_makes_course_checkable
+5 failed, 38 passed in 0.14s

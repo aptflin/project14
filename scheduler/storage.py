@@ -423,3 +423,12 @@ def save_search_reports(json_text: str, html_text: str, report_dir: str) -> Save
     except (TypeError, ValueError, AttributeError) as exc:
         return SaveResult(False, errors=[ErrorItem("SAVE_FAILED", f"報告無法儲存：{exc}")])
     return _write_transaction(payloads, raw_bytes=True)
+
+
+def save_integration_reports(json_text: str, html_text: str, csv_text: str, report_dir: str) -> SaveResult:
+    """原子儲存v1.3實驗三檔；失敗回傳SAVE_FAILED並沿用交易回復。"""
+    folder=Path(report_dir)
+    payloads={folder/'v13-results.json':json_text.encode('utf-8'),
+              folder/'v13-report.html':html_text.encode('utf-8'),
+              folder/'v13-trials.csv':csv_text.encode('utf-8-sig')}
+    return _write_transaction(payloads,raw_bytes=True)

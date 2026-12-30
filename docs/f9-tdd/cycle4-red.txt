@@ -1,0 +1,226 @@
+.............................FFFFFFFFF                                   [100%]
+=================================== FAILURES ===================================
+_______ test_f8_rejects_travel_infeasible_schedule_only_when_graph_given _______
+tests/test_f9_campus.py:320: in test_f8_rejects_travel_infeasible_schedule_only_when_graph_given
+    new = compare_searches(travel_data(), "S001", criteria, campus_graph=graph)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+_______ test_f8_matches_f7_and_independent_enumeration_with_travel[0-25] _______
+tests/test_f9_campus.py:336: in test_f8_matches_f7_and_independent_enumeration_with_travel
+    compared = compare_searches(data, "S001", criteria, campus_graph=graph)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+_______ test_f8_matches_f7_and_independent_enumeration_with_travel[4-6] ________
+tests/test_f9_campus.py:336: in test_f8_matches_f7_and_independent_enumeration_with_travel
+    compared = compare_searches(data, "S001", criteria, campus_graph=graph)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+_______ test_f8_matches_f7_and_independent_enumeration_with_travel[8-8] ________
+tests/test_f9_campus.py:336: in test_f8_matches_f7_and_independent_enumeration_with_travel
+    compared = compare_searches(data, "S001", criteria, campus_graph=graph)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+________________ test_f8_all_options_too_far_is_equal_empty_set ________________
+tests/test_f9_campus.py:347: in test_f8_all_options_too_far_is_equal_empty_set
+    result = compare_searches(travel_data(), "S001", FilterCriteria(["PE101"], [], 5, 5), campus_graph=graph)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+_______________ test_f8_reports_already_enrolled_travel_problem ________________
+tests/test_f9_campus.py:358: in test_f8_reports_already_enrolled_travel_problem
+    result = compare_searches(data, "S001", FilterCriteria([], [], 0, 25), campus_graph=graph)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+______________________ test_f8_report_shows_travel_check _______________________
+tests/test_f9_campus.py:368: in test_f8_report_shows_travel_check
+    new = format_search_report(compare_searches(travel_data(), "S001", criteria, campus_graph=graph))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: compare_searches() got an unexpected keyword argument 'campus_graph'
+_________________ test_new_menu_compares_searches_with_travel __________________
+tests/test_f9_campus.py:382: in test_new_menu_compares_searches_with_travel
+    assert "移動時間檢查：已啟用" in output and "完整可行解集合：一致" in output
+E   AssertionError: assert ('移動時間檢查：已啟用' in '\n--- v1 選課系統／F6 資料儲存 ---\n1. 查詢課程  2. 加選  3. 退選  4. 報名活動  5. F5篩選\n6. 資料摘要  7. 取消活動  8. 手動儲存  9. F7最佳課表搜尋  0. 離開\n10...7最佳課表搜尋  0. 離開\n10. F8搜尋演算法比較  11. F8效能實驗（8/12/16門）\n12. F9校園路徑查詢  13. F7最佳課表搜尋（含F9移動時間）\n14. F10動態事件重新規劃（先預覽，再確認儲存）\n')
+________________ test_legacy_menu_compares_searches_with_travel ________________
+tests/test_f9_campus.py:395: in test_legacy_menu_compares_searches_with_travel
+    cli.run_legacy()
+scheduler/cli.py:428: in run_legacy
+    maxStudents = int(input("人數上限: "))
+                      ^^^^^^^^^^^^^^^
+tests/test_f9_campus.py:394: in <lambda>
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+                                                    ^^^^^^^^^^^^^
+E   StopIteration
+----------------------------- Captured stdout call -----------------------------
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+學生：5
+欲加選： 
+檢查結果：失敗
+限制：找不到學生：5
+限制：找不到課程：
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+無效的選項。
+
+--- 課程與學生資料管理 (F1)／多層次衝堂與選課檢查 (F2) ---
+1. 新增課程
+2. 刪除課程
+3. 查詢課程
+4. 列出所有學生
+5. 檢查加選（不儲存）
+6. 加選課程
+7. 檢查活動（不儲存）
+8. 參加活動
+9. 檢查所有教室衝堂
+10. 列出活動
+11. 多條件課程篩選與可行性檢查 (F5)
+12. 最佳課表搜尋 (F7)
+13. 搜尋演算法比較 (F8)
+14. 搜尋效能實驗 (F8，8/12/16門)
+15. 校園路徑查詢 (F9)
+16. 最佳課表搜尋＋移動時間 (F7+F9)
+0. 離開系統
+=========================== short test summary info ============================
+FAILED tests/test_f9_campus.py::test_f8_rejects_travel_infeasible_schedule_only_when_graph_given
+FAILED tests/test_f9_campus.py::test_f8_matches_f7_and_independent_enumeration_with_travel[0-25]
+FAILED tests/test_f9_campus.py::test_f8_matches_f7_and_independent_enumeration_with_travel[4-6]
+FAILED tests/test_f9_campus.py::test_f8_matches_f7_and_independent_enumeration_with_travel[8-8]
+FAILED tests/test_f9_campus.py::test_f8_all_options_too_far_is_equal_empty_set
+FAILED tests/test_f9_campus.py::test_f8_reports_already_enrolled_travel_problem
+FAILED tests/test_f9_campus.py::test_f8_report_shows_travel_check - TypeError...
+FAILED tests/test_f9_campus.py::test_new_menu_compares_searches_with_travel
+FAILED tests/test_f9_campus.py::test_legacy_menu_compares_searches_with_travel
+9 failed, 29 passed in 0.15s

@@ -1,0 +1,20 @@
+..........................................FF                             [100%]
+=================================== FAILURES ===================================
+____________ test_classroom_building_record_makes_course_checkable _____________
+tests/test_f9_campus.py:457: in test_classroom_building_record_makes_course_checkable
+    assert best.data.travel_unchecked == []
+E   AssertionError: assert ['PE101（R101）'] == []
+E     
+E     Left contains one more item: 'PE101（R101）'
+E     Use -v to get more diff
+_________ test_enrolled_travel_problem_uses_classroom_building_record __________
+tests/test_f9_campus.py:472: in test_enrolled_travel_problem_uses_classroom_building_record
+    assert [error.code for error in result.errors] == ["TRAVEL_TIME_EXCEEDED"]
+E   AssertionError: assert ['NO_FEASIBLE_TIMETABLE'] == ['TRAVEL_TIME_EXCEEDED']
+E     
+E     At index 0 diff: 'NO_FEASIBLE_TIMETABLE' != 'TRAVEL_TIME_EXCEEDED'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_f9_campus.py::test_classroom_building_record_makes_course_checkable
+FAILED tests/test_f9_campus.py::test_enrolled_travel_problem_uses_classroom_building_record
+2 failed, 42 passed in 0.12s

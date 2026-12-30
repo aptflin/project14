@@ -268,3 +268,205 @@ def test_route_report_shows_both_algorithms(graph):
 def test_route_report_shows_error(graph):
     """T-F9-22 查不到建築時顯示錯誤代碼，不拋出例外。"""
     assert "[UNKNOWN_BUILDING]" in format_route_report(graph, "EE", "MARS")
+
+
+# ---------- 循環 4：F8 兩種搜尋納入移動時間 ----------
+
+from itertools import combinations  # noqa: E402
+
+from scheduler import cli  # noqa: E402
+from scheduler.search import compare_searches  # noqa: E402
+from scheduler.search_display import format_search_report  # noqa: E402
+
+PERIOD_ORDER = "123456789abc"
+
+
+def mixed_campus_data():
+    """八門選修分布在七棟建築，含衝堂、連堂走不到與空一節可走到的組合。"""
+    rows = [("C1", "EE-101", ["1-1"]), ("C2", "GYM-101", ["1-2"]), ("C3", "SCI-201", ["1-2"]),
+            ("C4", "DORM-101", ["1-4"]), ("C5", "LIB-101", ["2-1", "2-2"]), ("C6", "GYM-102", ["2-3"]),
+            ("C7", "HUM-101", ["2-3"]), ("C8", "CAF-101", ["2-4"])]
+    return SystemData(
+        courses={code: Course(code, code, 2, "elective", "老師", 10, room, slots) for code, room, slots in rows},
+        students={"S001": Student("S001", "學生", "資工二", 25)},
+    )
+
+
+def independent_solutions(data, minimum, maximum):
+    """獨立比對用：不呼叫 F8／F9 服務，自行枚舉組合並以 Floyd–Warshall 檢查移動時間。"""
+    dist = floyd_warshall(json.loads(GRAPH_FILE.read_text(encoding="utf-8")))
+    found = set()
+    for size in range(len(data.courses) + 1):
+        for codes in combinations(sorted(data.courses), size):
+            chosen = [data.courses[code] for code in codes]
+            used = sorted((int(slot[0]), PERIOD_ORDER.index(slot[2]), course.room_id.split("-")[0])
+                          for course in chosen for slot in course.slots)
+            if len({item[:2] for item in used}) != len(used):
+                continue
+            if not minimum <= sum(course.credits for course in chosen) <= maximum:
+                continue
+            if any(a[0] == b[0] and dist[a[2]][b[2]] > 10 + 60 * (b[1] - a[1] - 1)
+                   for a, b in zip(used, used[1:])):
+                continue
+            found.add(codes)
+    return found
+
+
+@pytest.mark.normal
+def test_f8_rejects_travel_infeasible_schedule_only_when_graph_given(graph):
+    """T-F9-23 F8 給 campus_graph 時兩種搜尋都排除走不到的組合；沒給時結果不變。"""
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    old = compare_searches(travel_data(), "S001", criteria)
+    new = compare_searches(travel_data(), "S001", criteria, campus_graph=graph)
+    assert old.data.exhaustive.solution_keys == {("CS101", "PE101"), ("CS101", "SC101")}
+    assert old.data.exhaustive.travel_rejected == 0
+    for run in (new.data.exhaustive, new.data.backtracking):
+        assert run.solution_keys == {("CS101", "SC101")}
+        assert run.travel_rejected == 1
+    assert new.ok and new.data.equivalent
+
+
+@pytest.mark.normal
+@pytest.mark.parametrize("minimum,maximum", [(0, 25), (4, 6), (8, 8)])
+def test_f8_matches_f7_and_independent_enumeration_with_travel(graph, minimum, maximum):
+    """T-F9-24 含移動時間的窮舉、回溯、F7 與獨立枚舉四者解集合完全相同。"""
+    data = mixed_campus_data()
+    criteria = FilterCriteria(list(data.courses), [], minimum, maximum)
+    expected = independent_solutions(data, minimum, maximum)
+    compared = compare_searches(data, "S001", criteria, campus_graph=graph)
+    best = search_best_timetables(data, "S001", criteria, top_k=None, campus_graph=graph)
+    assert expected
+    assert compared.data.exhaustive.solution_keys == expected
+    assert compared.data.backtracking.solution_keys == expected
+    assert {tuple(option.course_codes) for option in best.data.schedules} == expected
+
+
+@pytest.mark.boundary
+def test_f8_all_options_too_far_is_equal_empty_set(graph):
+    """T-F9-25 唯一候選走不到時，兩種搜尋都得到空集合，仍算比較成功。"""
+    result = compare_searches(travel_data(), "S001", FilterCriteria(["PE101"], [], 5, 5), campus_graph=graph)
+    assert result.ok and result.data.equivalent
+    assert result.data.exhaustive.solution_keys == result.data.backtracking.solution_keys == set()
+    assert result.data.backtracking.travel_rejected == 1
+
+
+@pytest.mark.error
+def test_f8_reports_already_enrolled_travel_problem(graph):
+    """T-F9-26 已選課程彼此就走不到時，F8 與 F7 一樣直接回報 TRAVEL_TIME_EXCEEDED。"""
+    data = travel_data()
+    data.students["S001"].enrolled_courses = ["CS101", "PE101"]
+    result = compare_searches(data, "S001", FilterCriteria([], [], 0, 25), campus_graph=graph)
+    assert not result.ok
+    assert [error.code for error in result.errors] == ["TRAVEL_TIME_EXCEEDED"]
+
+
+@pytest.mark.normal
+def test_f8_report_shows_travel_check(graph):
+    """T-F9-27 F8 報告標示是否檢查移動時間及排除組數。"""
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    old = format_search_report(compare_searches(travel_data(), "S001", criteria))
+    new = format_search_report(compare_searches(travel_data(), "S001", criteria, campus_graph=graph))
+    assert "移動時間檢查" not in old
+    assert "移動時間檢查：已啟用，窮舉排除 1 組、回溯排除 1 組" in new
+
+
+@pytest.mark.normal
+def test_new_menu_compares_searches_with_travel(monkeypatch, capsys, tmp_path):
+    """T-F9-28 新選單第 15 項執行含移動時間的 F8 比較，唯讀且不改資料。"""
+    data = travel_data()
+    answers = iter(["15", "S001", "PE101 SC101", "", "5", "5", "", "", "", "1", "", "60", "0"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    monkeypatch.setattr(cli, "save_all", lambda *_: pytest.fail("F8 比較不應儲存資料"))
+    cli.run(data, str(tmp_path), writable=False)
+    output = capsys.readouterr().out
+    assert "移動時間檢查：已啟用" in output and "完整可行解集合：一致" in output
+    assert data == travel_data() and not list(tmp_path.iterdir())
+
+
+@pytest.mark.normal
+def test_legacy_menu_compares_searches_with_travel(monkeypatch, capsys):
+    """T-F9-29 舊選單第 17 項同樣可執行含移動時間的 F8 比較。"""
+    import f1_system
+    from scheduler.storage_bridge import legacy_views
+    views = legacy_views(travel_data())
+    monkeypatch.setattr(f1_system, "loadData", lambda path: views[path.removesuffix(".json")])
+    answers = iter(["17", "S001", "PE101 SC101", "", "5", "5", "", "", "", "1", "", "60", "0"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    cli.run_legacy()
+    assert "移動時間檢查：已啟用" in capsys.readouterr().out
+
+
+# ---------- 循環 5：明確列出無法判斷地點、沒有檢查移動時間的課程 ----------
+
+def unknown_room_data():
+    """CS101 在電機館；PE101 的教室 R101 沒有建築資訊；SC101 在科學館。"""
+    data = travel_data()
+    data.courses["PE101"].room_id = "R101"
+    return data
+
+
+@pytest.mark.boundary
+def test_f7_report_lists_courses_without_known_building(graph):
+    """T-F9-30 啟用移動時間檢查時，F7 報告列出教室地點不明、實際沒檢查到的課程。"""
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    result = search_best_timetables(unknown_room_data(), "S001", criteria, campus_graph=graph)
+    assert "教室地點不明，未檢查移動時間：PE101（R101）" in format_optimizer_report(result)
+
+
+@pytest.mark.boundary
+def test_f8_report_lists_courses_without_known_building(graph):
+    """T-F9-31 F8 比較報告同樣列出沒有檢查到移動時間的課程。"""
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    result = compare_searches(unknown_room_data(), "S001", criteria, campus_graph=graph)
+    assert "教室地點不明，未檢查移動時間：PE101（R101）" in format_search_report(result)
+
+
+@pytest.mark.boundary
+def test_unchecked_list_covers_enrolled_activity_and_unknown_building(graph):
+    """T-F9-32 已選課程、未配置教室的活動及地圖上沒有的建築都要列出，依代號排序不重複。"""
+    data = unknown_room_data()
+    data.courses["CS101"].room_id = "MARS-101"
+    data.activities["EV001"] = Activity("EV001", "社團", "2026-12-08", "08:10", "10:00",
+                                        "weekly", None, ["S001"])
+    result = search_best_timetables(data, "S001", FilterCriteria(["PE101", "SC101"], [], 0, 25),
+                                    campus_graph=graph)
+    assert result.ok
+    assert result.data.travel_unchecked == ["CS101（MARS-101）", "EV001（未配置教室）", "PE101（R101）"]
+
+
+@pytest.mark.normal
+def test_no_unchecked_notice_when_all_known_or_not_enabled(graph):
+    """T-F9-33 地點都已知，或沒有啟用移動時間檢查時，不顯示這項提示。"""
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    known = search_best_timetables(travel_data(), "S001", criteria, campus_graph=graph)
+    disabled = search_best_timetables(unknown_room_data(), "S001", criteria)
+    assert known.data.travel_unchecked == disabled.data.travel_unchecked == []
+    assert "未檢查移動時間" not in format_optimizer_report(known)
+    assert "未檢查移動時間" not in format_optimizer_report(disabled)
+
+
+@pytest.mark.normal
+def test_classroom_building_record_makes_course_checkable(graph):
+    """T-F9-34 教室資料補上 building 後就能檢查：R101 在體育館時 PE101 被排除，且不再列入提示。"""
+    data = unknown_room_data()
+    data.classrooms["R101"] = {"room_id": "R101", "name": "R101", "building": "GYM", "capacity": 40,
+                               "equipment": [], "unavailable_slots": [], "status": "active"}
+    criteria = FilterCriteria(["PE101", "SC101"], [], 5, 5)
+    best = search_best_timetables(data, "S001", criteria, campus_graph=graph)
+    compared = compare_searches(data, "S001", criteria, campus_graph=graph)
+    assert best.data.travel_unchecked == []
+    assert [option.added_courses for option in best.data.schedules] == [["SC101"]]
+    assert compared.data.backtracking.solution_keys == {("CS101", "SC101")}
+
+
+@pytest.mark.error
+def test_enrolled_travel_problem_uses_classroom_building_record(graph):
+    """T-F9-35 已選課程的建築只記在教室資料時，F7、F8 仍要回報 TRAVEL_TIME_EXCEEDED。"""
+    data = unknown_room_data()
+    data.classrooms["R101"] = {"room_id": "R101", "name": "R101", "building": "GYM", "capacity": 40,
+                               "equipment": [], "unavailable_slots": [], "status": "active"}
+    data.students["S001"].enrolled_courses = ["CS101", "PE101"]
+    criteria = FilterCriteria([], [], 0, 25)
+    for service in (search_best_timetables, compare_searches):
+        result = service(data, "S001", criteria, campus_graph=graph)
+        assert [error.code for error in result.errors] == ["TRAVEL_TIME_EXCEEDED"]

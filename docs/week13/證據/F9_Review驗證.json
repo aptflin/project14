@@ -1,0 +1,1879 @@
+{
+  "executed_at": "2026-12-29T22:24:49.209319+08:00",
+  "reviewer": "Codex (AI協作工具)，尚待朱韻如及其他組員人工覆核",
+  "scope": "既有F9 dijkstra_route、travel_conflicts；非本次新增核心",
+  "method": "144個有序起訖，與獨立Floyd-Warshall及路徑邊權總和比較；另以16門嚴格模式觀察路徑重算，不納入正式效能計時",
+  "buildings": 12,
+  "routes": 18,
+  "ordered_pairs": 144,
+  "all_dijkstra_distances_and_paths_passed": true,
+  "pairs": [
+    {
+      "from": "GATE",
+      "to": "GATE",
+      "minutes": 0,
+      "path": [
+        "GATE"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "GATE",
+      "to": "ADM",
+      "minutes": 3,
+      "path": [
+        "GATE",
+        "ADM"
+      ],
+      "oracle_minutes": 3
+    },
+    {
+      "from": "GATE",
+      "to": "LIB",
+      "minutes": 7,
+      "path": [
+        "GATE",
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "GATE",
+      "to": "EE",
+      "minutes": 13,
+      "path": [
+        "GATE",
+        "ADM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "GATE",
+      "to": "SCI",
+      "minutes": 12,
+      "path": [
+        "GATE",
+        "ADM",
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "GATE",
+      "to": "ENG",
+      "minutes": 16,
+      "path": [
+        "GATE",
+        "ADM",
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "GATE",
+      "to": "HUM",
+      "minutes": 11,
+      "path": [
+        "GATE",
+        "ADM",
+        "LIB",
+        "HUM"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "GATE",
+      "to": "ART",
+      "minutes": 12,
+      "path": [
+        "GATE",
+        "ADM",
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "GATE",
+      "to": "STU",
+      "minutes": 8,
+      "path": [
+        "GATE",
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "GATE",
+      "to": "CAF",
+      "minutes": 10,
+      "path": [
+        "GATE",
+        "ADM",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "GATE",
+      "to": "GYM",
+      "minutes": 16,
+      "path": [
+        "GATE",
+        "ADM",
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "GATE",
+      "to": "DORM",
+      "minutes": 17,
+      "path": [
+        "GATE",
+        "ADM",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "ADM",
+      "to": "GATE",
+      "minutes": 3,
+      "path": [
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 3
+    },
+    {
+      "from": "ADM",
+      "to": "ADM",
+      "minutes": 0,
+      "path": [
+        "ADM"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "ADM",
+      "to": "LIB",
+      "minutes": 4,
+      "path": [
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "ADM",
+      "to": "EE",
+      "minutes": 10,
+      "path": [
+        "ADM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "ADM",
+      "to": "SCI",
+      "minutes": 9,
+      "path": [
+        "ADM",
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "ADM",
+      "to": "ENG",
+      "minutes": 13,
+      "path": [
+        "ADM",
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "ADM",
+      "to": "HUM",
+      "minutes": 8,
+      "path": [
+        "ADM",
+        "LIB",
+        "HUM"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "ADM",
+      "to": "ART",
+      "minutes": 9,
+      "path": [
+        "ADM",
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "ADM",
+      "to": "STU",
+      "minutes": 5,
+      "path": [
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "ADM",
+      "to": "CAF",
+      "minutes": 7,
+      "path": [
+        "ADM",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "ADM",
+      "to": "GYM",
+      "minutes": 13,
+      "path": [
+        "ADM",
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "ADM",
+      "to": "DORM",
+      "minutes": 14,
+      "path": [
+        "ADM",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 14
+    },
+    {
+      "from": "LIB",
+      "to": "GATE",
+      "minutes": 7,
+      "path": [
+        "LIB",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "LIB",
+      "to": "ADM",
+      "minutes": 4,
+      "path": [
+        "LIB",
+        "ADM"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "LIB",
+      "to": "LIB",
+      "minutes": 0,
+      "path": [
+        "LIB"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "LIB",
+      "to": "EE",
+      "minutes": 6,
+      "path": [
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "LIB",
+      "to": "SCI",
+      "minutes": 5,
+      "path": [
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "LIB",
+      "to": "ENG",
+      "minutes": 9,
+      "path": [
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "LIB",
+      "to": "HUM",
+      "minutes": 4,
+      "path": [
+        "LIB",
+        "HUM"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "LIB",
+      "to": "ART",
+      "minutes": 9,
+      "path": [
+        "LIB",
+        "HUM",
+        "ART"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "LIB",
+      "to": "STU",
+      "minutes": 9,
+      "path": [
+        "LIB",
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "LIB",
+      "to": "CAF",
+      "minutes": 11,
+      "path": [
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "LIB",
+      "to": "GYM",
+      "minutes": 17,
+      "path": [
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "LIB",
+      "to": "DORM",
+      "minutes": 18,
+      "path": [
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "EE",
+      "to": "GATE",
+      "minutes": 13,
+      "path": [
+        "EE",
+        "LIB",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "EE",
+      "to": "ADM",
+      "minutes": 10,
+      "path": [
+        "EE",
+        "LIB",
+        "ADM"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "EE",
+      "to": "LIB",
+      "minutes": 6,
+      "path": [
+        "EE",
+        "LIB"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "EE",
+      "to": "EE",
+      "minutes": 0,
+      "path": [
+        "EE"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "EE",
+      "to": "SCI",
+      "minutes": 4,
+      "path": [
+        "EE",
+        "SCI"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "EE",
+      "to": "ENG",
+      "minutes": 3,
+      "path": [
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 3
+    },
+    {
+      "from": "EE",
+      "to": "HUM",
+      "minutes": 10,
+      "path": [
+        "EE",
+        "SCI",
+        "HUM"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "EE",
+      "to": "ART",
+      "minutes": 15,
+      "path": [
+        "EE",
+        "SCI",
+        "HUM",
+        "ART"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "EE",
+      "to": "STU",
+      "minutes": 15,
+      "path": [
+        "EE",
+        "LIB",
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "EE",
+      "to": "CAF",
+      "minutes": 17,
+      "path": [
+        "EE",
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "EE",
+      "to": "GYM",
+      "minutes": 15,
+      "path": [
+        "EE",
+        "ENG",
+        "GYM"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "EE",
+      "to": "DORM",
+      "minutes": 20,
+      "path": [
+        "EE",
+        "ENG",
+        "GYM",
+        "DORM"
+      ],
+      "oracle_minutes": 20
+    },
+    {
+      "from": "SCI",
+      "to": "GATE",
+      "minutes": 12,
+      "path": [
+        "SCI",
+        "LIB",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "SCI",
+      "to": "ADM",
+      "minutes": 9,
+      "path": [
+        "SCI",
+        "LIB",
+        "ADM"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "SCI",
+      "to": "LIB",
+      "minutes": 5,
+      "path": [
+        "SCI",
+        "LIB"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "SCI",
+      "to": "EE",
+      "minutes": 4,
+      "path": [
+        "SCI",
+        "EE"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "SCI",
+      "to": "SCI",
+      "minutes": 0,
+      "path": [
+        "SCI"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "SCI",
+      "to": "ENG",
+      "minutes": 7,
+      "path": [
+        "SCI",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "SCI",
+      "to": "HUM",
+      "minutes": 6,
+      "path": [
+        "SCI",
+        "HUM"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "SCI",
+      "to": "ART",
+      "minutes": 11,
+      "path": [
+        "SCI",
+        "HUM",
+        "ART"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "SCI",
+      "to": "STU",
+      "minutes": 14,
+      "path": [
+        "SCI",
+        "LIB",
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 14
+    },
+    {
+      "from": "SCI",
+      "to": "CAF",
+      "minutes": 16,
+      "path": [
+        "SCI",
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "SCI",
+      "to": "GYM",
+      "minutes": 19,
+      "path": [
+        "SCI",
+        "EE",
+        "ENG",
+        "GYM"
+      ],
+      "oracle_minutes": 19
+    },
+    {
+      "from": "SCI",
+      "to": "DORM",
+      "minutes": 23,
+      "path": [
+        "SCI",
+        "LIB",
+        "ADM",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 23
+    },
+    {
+      "from": "ENG",
+      "to": "GATE",
+      "minutes": 16,
+      "path": [
+        "ENG",
+        "EE",
+        "LIB",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "ENG",
+      "to": "ADM",
+      "minutes": 13,
+      "path": [
+        "ENG",
+        "EE",
+        "LIB",
+        "ADM"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "ENG",
+      "to": "LIB",
+      "minutes": 9,
+      "path": [
+        "ENG",
+        "EE",
+        "LIB"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "ENG",
+      "to": "EE",
+      "minutes": 3,
+      "path": [
+        "ENG",
+        "EE"
+      ],
+      "oracle_minutes": 3
+    },
+    {
+      "from": "ENG",
+      "to": "SCI",
+      "minutes": 7,
+      "path": [
+        "ENG",
+        "EE",
+        "SCI"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "ENG",
+      "to": "ENG",
+      "minutes": 0,
+      "path": [
+        "ENG"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "ENG",
+      "to": "HUM",
+      "minutes": 13,
+      "path": [
+        "ENG",
+        "EE",
+        "SCI",
+        "HUM"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "ENG",
+      "to": "ART",
+      "minutes": 18,
+      "path": [
+        "ENG",
+        "EE",
+        "SCI",
+        "HUM",
+        "ART"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "ENG",
+      "to": "STU",
+      "minutes": 18,
+      "path": [
+        "ENG",
+        "EE",
+        "LIB",
+        "ADM",
+        "STU"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "ENG",
+      "to": "CAF",
+      "minutes": 18,
+      "path": [
+        "ENG",
+        "GYM",
+        "CAF"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "ENG",
+      "to": "GYM",
+      "minutes": 12,
+      "path": [
+        "ENG",
+        "GYM"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "ENG",
+      "to": "DORM",
+      "minutes": 17,
+      "path": [
+        "ENG",
+        "GYM",
+        "DORM"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "HUM",
+      "to": "GATE",
+      "minutes": 11,
+      "path": [
+        "HUM",
+        "LIB",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "HUM",
+      "to": "ADM",
+      "minutes": 8,
+      "path": [
+        "HUM",
+        "LIB",
+        "ADM"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "HUM",
+      "to": "LIB",
+      "minutes": 4,
+      "path": [
+        "HUM",
+        "LIB"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "HUM",
+      "to": "EE",
+      "minutes": 10,
+      "path": [
+        "HUM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "HUM",
+      "to": "SCI",
+      "minutes": 6,
+      "path": [
+        "HUM",
+        "SCI"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "HUM",
+      "to": "ENG",
+      "minutes": 13,
+      "path": [
+        "HUM",
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "HUM",
+      "to": "HUM",
+      "minutes": 0,
+      "path": [
+        "HUM"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "HUM",
+      "to": "ART",
+      "minutes": 5,
+      "path": [
+        "HUM",
+        "ART"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "HUM",
+      "to": "STU",
+      "minutes": 9,
+      "path": [
+        "HUM",
+        "ART",
+        "STU"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "HUM",
+      "to": "CAF",
+      "minutes": 11,
+      "path": [
+        "HUM",
+        "ART",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "HUM",
+      "to": "GYM",
+      "minutes": 17,
+      "path": [
+        "HUM",
+        "ART",
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "HUM",
+      "to": "DORM",
+      "minutes": 18,
+      "path": [
+        "HUM",
+        "ART",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "ART",
+      "to": "GATE",
+      "minutes": 12,
+      "path": [
+        "ART",
+        "STU",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "ART",
+      "to": "ADM",
+      "minutes": 9,
+      "path": [
+        "ART",
+        "STU",
+        "ADM"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "ART",
+      "to": "LIB",
+      "minutes": 9,
+      "path": [
+        "ART",
+        "HUM",
+        "LIB"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "ART",
+      "to": "EE",
+      "minutes": 15,
+      "path": [
+        "ART",
+        "HUM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "ART",
+      "to": "SCI",
+      "minutes": 11,
+      "path": [
+        "ART",
+        "HUM",
+        "SCI"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "ART",
+      "to": "ENG",
+      "minutes": 18,
+      "path": [
+        "ART",
+        "HUM",
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "ART",
+      "to": "HUM",
+      "minutes": 5,
+      "path": [
+        "ART",
+        "HUM"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "ART",
+      "to": "ART",
+      "minutes": 0,
+      "path": [
+        "ART"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "ART",
+      "to": "STU",
+      "minutes": 4,
+      "path": [
+        "ART",
+        "STU"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "ART",
+      "to": "CAF",
+      "minutes": 6,
+      "path": [
+        "ART",
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "ART",
+      "to": "GYM",
+      "minutes": 12,
+      "path": [
+        "ART",
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "ART",
+      "to": "DORM",
+      "minutes": 13,
+      "path": [
+        "ART",
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "STU",
+      "to": "GATE",
+      "minutes": 8,
+      "path": [
+        "STU",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "STU",
+      "to": "ADM",
+      "minutes": 5,
+      "path": [
+        "STU",
+        "ADM"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "STU",
+      "to": "LIB",
+      "minutes": 9,
+      "path": [
+        "STU",
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "STU",
+      "to": "EE",
+      "minutes": 15,
+      "path": [
+        "STU",
+        "ADM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "STU",
+      "to": "SCI",
+      "minutes": 14,
+      "path": [
+        "STU",
+        "ADM",
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 14
+    },
+    {
+      "from": "STU",
+      "to": "ENG",
+      "minutes": 18,
+      "path": [
+        "STU",
+        "ADM",
+        "LIB",
+        "EE",
+        "ENG"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "STU",
+      "to": "HUM",
+      "minutes": 9,
+      "path": [
+        "STU",
+        "ART",
+        "HUM"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "STU",
+      "to": "ART",
+      "minutes": 4,
+      "path": [
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 4
+    },
+    {
+      "from": "STU",
+      "to": "STU",
+      "minutes": 0,
+      "path": [
+        "STU"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "STU",
+      "to": "CAF",
+      "minutes": 2,
+      "path": [
+        "STU",
+        "CAF"
+      ],
+      "oracle_minutes": 2
+    },
+    {
+      "from": "STU",
+      "to": "GYM",
+      "minutes": 8,
+      "path": [
+        "STU",
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "STU",
+      "to": "DORM",
+      "minutes": 9,
+      "path": [
+        "STU",
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "CAF",
+      "to": "GATE",
+      "minutes": 10,
+      "path": [
+        "CAF",
+        "STU",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 10
+    },
+    {
+      "from": "CAF",
+      "to": "ADM",
+      "minutes": 7,
+      "path": [
+        "CAF",
+        "STU",
+        "ADM"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "CAF",
+      "to": "LIB",
+      "minutes": 11,
+      "path": [
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "CAF",
+      "to": "EE",
+      "minutes": 17,
+      "path": [
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB",
+        "EE"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "CAF",
+      "to": "SCI",
+      "minutes": 16,
+      "path": [
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "CAF",
+      "to": "ENG",
+      "minutes": 18,
+      "path": [
+        "CAF",
+        "GYM",
+        "ENG"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "CAF",
+      "to": "HUM",
+      "minutes": 11,
+      "path": [
+        "CAF",
+        "STU",
+        "ART",
+        "HUM"
+      ],
+      "oracle_minutes": 11
+    },
+    {
+      "from": "CAF",
+      "to": "ART",
+      "minutes": 6,
+      "path": [
+        "CAF",
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "CAF",
+      "to": "STU",
+      "minutes": 2,
+      "path": [
+        "CAF",
+        "STU"
+      ],
+      "oracle_minutes": 2
+    },
+    {
+      "from": "CAF",
+      "to": "CAF",
+      "minutes": 0,
+      "path": [
+        "CAF"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "CAF",
+      "to": "GYM",
+      "minutes": 6,
+      "path": [
+        "CAF",
+        "GYM"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "CAF",
+      "to": "DORM",
+      "minutes": 7,
+      "path": [
+        "CAF",
+        "DORM"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "GYM",
+      "to": "GATE",
+      "minutes": 16,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 16
+    },
+    {
+      "from": "GYM",
+      "to": "ADM",
+      "minutes": 13,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU",
+        "ADM"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "GYM",
+      "to": "LIB",
+      "minutes": 17,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "GYM",
+      "to": "EE",
+      "minutes": 15,
+      "path": [
+        "GYM",
+        "ENG",
+        "EE"
+      ],
+      "oracle_minutes": 15
+    },
+    {
+      "from": "GYM",
+      "to": "SCI",
+      "minutes": 19,
+      "path": [
+        "GYM",
+        "ENG",
+        "EE",
+        "SCI"
+      ],
+      "oracle_minutes": 19
+    },
+    {
+      "from": "GYM",
+      "to": "ENG",
+      "minutes": 12,
+      "path": [
+        "GYM",
+        "ENG"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "GYM",
+      "to": "HUM",
+      "minutes": 17,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU",
+        "ART",
+        "HUM"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "GYM",
+      "to": "ART",
+      "minutes": 12,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 12
+    },
+    {
+      "from": "GYM",
+      "to": "STU",
+      "minutes": 8,
+      "path": [
+        "GYM",
+        "CAF",
+        "STU"
+      ],
+      "oracle_minutes": 8
+    },
+    {
+      "from": "GYM",
+      "to": "CAF",
+      "minutes": 6,
+      "path": [
+        "GYM",
+        "CAF"
+      ],
+      "oracle_minutes": 6
+    },
+    {
+      "from": "GYM",
+      "to": "GYM",
+      "minutes": 0,
+      "path": [
+        "GYM"
+      ],
+      "oracle_minutes": 0
+    },
+    {
+      "from": "GYM",
+      "to": "DORM",
+      "minutes": 5,
+      "path": [
+        "GYM",
+        "DORM"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "DORM",
+      "to": "GATE",
+      "minutes": 17,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ADM",
+        "GATE"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "DORM",
+      "to": "ADM",
+      "minutes": 14,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ADM"
+      ],
+      "oracle_minutes": 14
+    },
+    {
+      "from": "DORM",
+      "to": "LIB",
+      "minutes": 18,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "DORM",
+      "to": "EE",
+      "minutes": 20,
+      "path": [
+        "DORM",
+        "GYM",
+        "ENG",
+        "EE"
+      ],
+      "oracle_minutes": 20
+    },
+    {
+      "from": "DORM",
+      "to": "SCI",
+      "minutes": 23,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ADM",
+        "LIB",
+        "SCI"
+      ],
+      "oracle_minutes": 23
+    },
+    {
+      "from": "DORM",
+      "to": "ENG",
+      "minutes": 17,
+      "path": [
+        "DORM",
+        "GYM",
+        "ENG"
+      ],
+      "oracle_minutes": 17
+    },
+    {
+      "from": "DORM",
+      "to": "HUM",
+      "minutes": 18,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ART",
+        "HUM"
+      ],
+      "oracle_minutes": 18
+    },
+    {
+      "from": "DORM",
+      "to": "ART",
+      "minutes": 13,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU",
+        "ART"
+      ],
+      "oracle_minutes": 13
+    },
+    {
+      "from": "DORM",
+      "to": "STU",
+      "minutes": 9,
+      "path": [
+        "DORM",
+        "CAF",
+        "STU"
+      ],
+      "oracle_minutes": 9
+    },
+    {
+      "from": "DORM",
+      "to": "CAF",
+      "minutes": 7,
+      "path": [
+        "DORM",
+        "CAF"
+      ],
+      "oracle_minutes": 7
+    },
+    {
+      "from": "DORM",
+      "to": "GYM",
+      "minutes": 5,
+      "path": [
+        "DORM",
+        "GYM"
+      ],
+      "oracle_minutes": 5
+    },
+    {
+      "from": "DORM",
+      "to": "DORM",
+      "minutes": 0,
+      "path": [
+        "DORM"
+      ],
+      "oracle_minutes": 0
+    }
+  ],
+  "weighted_pairs_where_bfs_has_larger_cost": [
+    {
+      "from": "GATE",
+      "to": "ENG",
+      "bfs_minutes": 37,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "GATE",
+      "to": "CAF",
+      "bfs_minutes": 27,
+      "dijkstra_minutes": 10
+    },
+    {
+      "from": "GATE",
+      "to": "GYM",
+      "bfs_minutes": 25,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "GATE",
+      "to": "DORM",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "ADM",
+      "to": "GYM",
+      "bfs_minutes": 28,
+      "dijkstra_minutes": 13
+    },
+    {
+      "from": "ADM",
+      "to": "DORM",
+      "bfs_minutes": 23,
+      "dijkstra_minutes": 14
+    },
+    {
+      "from": "LIB",
+      "to": "GYM",
+      "bfs_minutes": 21,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "LIB",
+      "to": "DORM",
+      "bfs_minutes": 27,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "EE",
+      "to": "CAF",
+      "bfs_minutes": 21,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "SCI",
+      "to": "ENG",
+      "bfs_minutes": 8,
+      "dijkstra_minutes": 7
+    },
+    {
+      "from": "SCI",
+      "to": "STU",
+      "bfs_minutes": 15,
+      "dijkstra_minutes": 14
+    },
+    {
+      "from": "SCI",
+      "to": "CAF",
+      "bfs_minutes": 26,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "SCI",
+      "to": "GYM",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 19
+    },
+    {
+      "from": "SCI",
+      "to": "DORM",
+      "bfs_minutes": 25,
+      "dijkstra_minutes": 23
+    },
+    {
+      "from": "ENG",
+      "to": "GATE",
+      "bfs_minutes": 37,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "ENG",
+      "to": "SCI",
+      "bfs_minutes": 8,
+      "dijkstra_minutes": 7
+    },
+    {
+      "from": "ENG",
+      "to": "HUM",
+      "bfs_minutes": 14,
+      "dijkstra_minutes": 13
+    },
+    {
+      "from": "ENG",
+      "to": "ART",
+      "bfs_minutes": 19,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "ENG",
+      "to": "STU",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "HUM",
+      "to": "ENG",
+      "bfs_minutes": 14,
+      "dijkstra_minutes": 13
+    },
+    {
+      "from": "HUM",
+      "to": "GYM",
+      "bfs_minutes": 26,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "ART",
+      "to": "ENG",
+      "bfs_minutes": 19,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "STU",
+      "to": "ENG",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "CAF",
+      "to": "GATE",
+      "bfs_minutes": 27,
+      "dijkstra_minutes": 10
+    },
+    {
+      "from": "CAF",
+      "to": "EE",
+      "bfs_minutes": 21,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "CAF",
+      "to": "SCI",
+      "bfs_minutes": 26,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "GYM",
+      "to": "GATE",
+      "bfs_minutes": 25,
+      "dijkstra_minutes": 16
+    },
+    {
+      "from": "GYM",
+      "to": "LIB",
+      "bfs_minutes": 21,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "GYM",
+      "to": "SCI",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 19
+    },
+    {
+      "from": "GYM",
+      "to": "HUM",
+      "bfs_minutes": 26,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "DORM",
+      "to": "GATE",
+      "bfs_minutes": 20,
+      "dijkstra_minutes": 17
+    },
+    {
+      "from": "DORM",
+      "to": "ADM",
+      "bfs_minutes": 23,
+      "dijkstra_minutes": 14
+    },
+    {
+      "from": "DORM",
+      "to": "LIB",
+      "bfs_minutes": 27,
+      "dijkstra_minutes": 18
+    },
+    {
+      "from": "DORM",
+      "to": "SCI",
+      "bfs_minutes": 25,
+      "dijkstra_minutes": 23
+    }
+  ],
+  "instrumented_comparison": {
+    "candidates": 16,
+    "solutions_per_algorithm": 231,
+    "dijkstra_calls": 1006,
+    "distinct_ordered_pairs": 6,
+    "calls_by_pair": [
+      {
+        "from": "EE",
+        "to": "GYM",
+        "calls": 292
+      },
+      {
+        "from": "EE",
+        "to": "SCI",
+        "calls": 412
+      },
+      {
+        "from": "GYM",
+        "to": "EE",
+        "calls": 44
+      },
+      {
+        "from": "GYM",
+        "to": "SCI",
+        "calls": 80
+      },
+      {
+        "from": "SCI",
+        "to": "EE",
+        "calls": 62
+      },
+      {
+        "from": "SCI",
+        "to": "GYM",
+        "calls": 116
+      }
+    ],
+    "same_solutions": true,
+    "included_in_formal_timing": false
+  },
+  "finding": {
+    "id": "W13-CR01",
+    "severity": "改善建議，非本次驗收阻擋項",
+    "problem": "固定地圖與起訖在同一次搜尋中重複執行Dijkstra，可考慮查詢內快取。",
+    "recommendation": "以地圖版本和有向起訖為鍵，避免跨地圖沿用；優化前後核對完整解集合與排名，再重跑相同效能方法。",
+    "status": "待改進，未修改正式演算法；未虛列作者接受或其他組員人工簽核"
+  }
+}

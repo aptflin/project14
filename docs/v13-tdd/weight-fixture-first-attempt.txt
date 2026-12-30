@@ -1,0 +1,21 @@
+......................F.                                                 [100%]
+================================== FAILURES ===================================
+_______ test_weight_changes_recommendation_without_changing_feasibility _______
+
+    @pytest.mark.normal
+    def test_weight_changes_recommendation_without_changing_feasibility():
+        """T-I13-07 偏好權重影響推薦排序，不得改變硬限制下的可行集合。"""
+        data=catalog();rules=FilterCriteria([f'EL{n}' for n in range(101,109)],[],5,10,['3-a'],[1,2])
+        kw=dict(top_k=None,preferred_courses=['EL102','EL104'],campus_graph=load_campus_graph().data)
+        a=search_best_timetables(data,'S001',rules,**kw)
+        b=search_best_timetables(data,'S001',rules,weights=ScoreWeights(0,0,0,0,100,0),**kw)
+        assert {tuple(s.course_codes) for s in a.data.schedules}=={tuple(s.course_codes) for s in b.data.schedules}
+>       assert a.data.schedules[0].course_codes!=b.data.schedules[0].course_codes
+E       AssertionError: assert ['CS101', 'EL102', 'EL104'] != ['CS101', 'EL102', 'EL104']
+E        +  where ['CS101', 'EL102', 'EL104'] = ScheduleOption(course_codes=['CS101', 'EL102', 'EL104'], added_courses=['EL102', 'EL104'], total_credits=8, score=Sche...pancy(source_type='course', source_id='EL104', name='EL104', slots=frozenset({(2, 2)}), date=None, room_id='LIB-105')]).course_codes
+E        +  and   ['CS101', 'EL102', 'EL104'] = ScheduleOption(course_codes=['CS101', 'EL102', 'EL104'], added_courses=['EL102', 'EL104'], total_credits=8, score=Sche...pancy(source_type='course', source_id='EL104', name='EL104', slots=frozenset({(2, 2)}), date=None, room_id='LIB-105')]).course_codes
+
+tests\test_v13_integration.py:170: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_v13_integration.py::test_weight_changes_recommendation_without_changing_feasibility
+1 failed, 23 passed in 0.65s

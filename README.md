@@ -30,7 +30,7 @@ python -B -X utf8 run_tests.py
 | `tests/test_f6_robustness.py` | F6 模型相容、I/O 故障、還原、自動儲存、歷程與跨模組整合 |
 | `tests/test_f7_optimizer.py` | F7 完整搜尋、硬性限制、評分、同分排序、活動日期及新舊 CLI |
 | `tests/test_f8_search.py` | F8 窮舉／回溯完整集合、計時節點、超時、8/12/16門資料與報告 |
-| `tests/test_f9_campus.py` | F9 校園 Graph、BFS／Dijkstra 最短路徑、移動時間可行性及 F7 整合 |
+| `tests/test_f9_campus.py` | F9 校園 Graph、BFS／Dijkstra 最短路徑、移動時間可行性、F7／F8 整合及地點不明提示 |
 | `tests/test_f10_events.py` | F10 四類動態事件、最少變動、共同名額、無解／逾時、確認儲存與回復 |
 
 所有測試使用記憶體或暫存資料，不會覆寫專案現有的課程、學生與活動 JSON。F1 僅測試目前已實作 API，未將尚未提供的學生 CRUD 或課程修改功能視為已完成。
@@ -230,8 +230,9 @@ python f9_system.py EE GYM
 python main.py --data-dir demo-data
 ```
 
-- 新選單 **12**：校園路徑查詢；**13**：F7 最佳課表搜尋並排除「下課 10 分鐘走不到下一棟」的課表。
-- 舊入口 `python f1_system.py`：選單 **15**、**16**。
+- 新選單 **12**：校園路徑查詢；**13**：F7 最佳課表搜尋並排除「下課 10 分鐘走不到下一棟」的課表；**15**：F8 兩種搜尋比較並套用相同的移動時間檢查。
+- 舊入口 `python f1_system.py`：選單 **15**、**16**、**17**。
+- 教室地點不明（如 `R101`）時無法檢查，報告會列出「教室地點不明，未檢查移動時間」的課程；在教室資料補上 `building` 即可檢查。
 
 驗收執行 `python -m pytest -v tests/test_f9_campus.py`。規則、Graph 資料與 TDD 紀錄詳見 [F9 說明](docs/f9.md)。
 
@@ -255,3 +256,20 @@ python -m pytest -v tests/test_f10_events.py
 多人改選會共同檢查剩餘名額；額滿不會取消已選上的席位。必要課程與活動不會被自動省略。事件、所有改選及 `auto_drop`／`add` 歷程經 F6 一次儲存；取消、無解、逾時、來源資料變更或存檔失敗都不套用方案。
 
 新增 58 項 F10 測試，完整回歸 342 項通過。v1 尚未定稿的保留量化方式、事件格式、API 與使用步驟見 [F10 說明](docs/f10.md)，此次實際的 Red／Green／Refactor 紀錄見 [F10 TDD 紀錄](docs/f10-tdd/README.md)。
+
+## 第13週整合版 v1.3.0
+
+F7、F8 窮舉與回溯共用課程條件、偏好評分與 F9 移動限制。整合操作採嚴格地點檢查，資料不完整先回報；API 保留相容提示模式。地圖格式驗證及最後葉節點超時亦有回歸保護。
+
+```powershell
+python v13_system.py --version
+python v13_system.py --demo
+python v13_system.py --benchmark --repetitions 6 --time-limit 60
+python -B -X utf8 run_tests.py
+```
+
+實驗以8／12／16門、移動開關兩情境，各1輪暖身及6輪正式測量，驗證完整集合與排名，輸出JSON／HTML／CSV。操作、政策、真實TDD及獨立週次發行方式見 [v1.3整合說明](docs/v13.md)。
+
+## 第13週交付報告與證據
+
+第13週 F7＋F8＋F9 整合版的四份 Word、獨立系統 ZIP、完整繳交包、回歸與效能原始資料，見 [第13週交付目錄](docs/week13/README.md)。
