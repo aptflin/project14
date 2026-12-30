@@ -16,3 +16,5 @@
 原版回傳ok=True、completed=True；Green補最後收尾檢查；Refactor抽成_finish_preview；四事件全部仍通過。
 保留原始失敗、修正及重構輸出，不把既有四事件基本成功案例改寫成全新Red。
 擴充驗收的3項Red是後續真實發現的缺口，與第一輪完整Red→Green→Refactor分開記錄。
+
+完整回歸regression.txt：446項通過（60 unittest＋386 pytest），F10其中97項。
