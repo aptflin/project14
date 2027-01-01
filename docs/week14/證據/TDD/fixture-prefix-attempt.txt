@@ -1,0 +1,27 @@
+....................F................................................... [ 90%]
+........                                                                 [100%]
+================================== FAILURES ===================================
+______ test_room_choice_is_jointly_checked_with_f9_not_first_empty_room _______
+
+    @pytest.mark.normal
+    def test_room_choice_is_jointly_checked_with_f9_not_first_empty_room():
+        """V14-07 第一間空教室走不到時，必須繼續搜尋可保留必修的近教室。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        data.courses['CS101'].slots=['2-2'];data.courses['EL101'].type='required'
+        data.classrooms['EE-101']['unavailable_slots']=['2-3']
+        del data.courses['EL102'];rules=None
+        for r in ['LIB-101','GYM-101']:data.classrooms[r]['status']='disabled'
+        for room,building in [('AA-301','GYM'),('ZZ-301','EE')]:
+            data.classrooms[room]=dict(room_id=room,name=room,building=building,capacity=30,
+                equipment=['projector'],unavailable_slots=[],status='active')
+        result=plan_event(data,event,rules,relocate_rooms=True,strict_travel=True,
+            campus_graph=load_campus_graph().data,top_k=20)
+>       assert result.ok and result.data.feasible_count==1
+E       AssertionError: assert (False)
+E        +  where False = Result(ok=False, data=None, errors=[ErrorItem(code='INVALID_VALUE', message='事件或資料不合法：[RECORD_INVALID] AA-301 所屬建築 GYM 與代號前綴不符', slots=[], related_id=None)], warnings=[]).ok
+
+tests\test_f10_v14.py:145: AssertionError
+- generated xml file: D:\台北科技大學博士班\115_python\小組\project14-main\output\week14_F10_v1.4\證據\green.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_f10_v14.py::test_room_choice_is_jointly_checked_with_f9_not_first_empty_room
+1 failed, 79 passed in 0.66s

@@ -278,3 +278,5 @@ python -B -X utf8 run_tests.py
 
 四類事件先行測試、教室與課表共同重新規劃、原課程保留率及最後階段逾時修正，見[v1.4功能與驗證](docs/v14.md)及[真實TDD紀錄](docs/v14-tdd/README.md)。
 執行`python v14_system.py --demo all`可展示四事件；正式主選單14預設啟用教室重配置與嚴格F9移動檢查。
+
+[v1.4純程式下載與測試證據](docs/week14/README.md)包含純程式ZIP、HTML／JSON回歸結果與TDD文字紀錄；此次新增上傳不含Word文件。

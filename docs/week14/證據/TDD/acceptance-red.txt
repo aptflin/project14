@@ -1,0 +1,90 @@
+.........F.....FF                                                        [100%]
+================================== FAILURES ===================================
+_ test_room_assignments_are_revalidated_before_apply[unknown_without_students] _
+
+tamper = 'unknown_without_students'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('tamper',['missing','closed','small','occupied','unknown_without_students'])
+    def test_room_assignments_are_revalidated_before_apply(tamper):
+        """V14-A03 確認時重查教室缺項、停用、容量、衝堂與無學生時的未知地點。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        for name,building,capacity in [('EE-301','EE',5),('LIB-301','LIB',30),('ZZ-101','ZZ',30)]:
+            data.classrooms[name]=dict(room_id=name,name=name,building=building,capacity=capacity,
+                equipment=['projector'],unavailable_slots=[],status='active')
+        data.courses['EL103']=Course('EL103','占用替代教室',3,'elective','教師',10,'LIB-301',['2-3'])
+        if tamper=='unknown_without_students':data.students['S001'].enrolled_courses=['CS101']
+        result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True,relocate_rooms=True)
+        assert result.ok
+        if tamper=='missing':result.data.plans[0].room_changes=[]
+        else:
+            result.data.plans[0].room_changes[0].to_room_id={
+                'closed':'SCI-201','small':'EE-301','occupied':'LIB-301','unknown_without_students':'ZZ-101'}[tamper]
+        applied=apply_replan(data,result.data)
+>       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...'projector'], 'unavailable_slots': [], 'status': 'active'}}, activities={}, enrollment_log=[]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14_acceptance.py:116: AssertionError
+__________ test_v14_version_and_four_demos_work_from_other_directory __________
+
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-54/test_v14_version_and_four_demo0')
+
+    @pytest.mark.boundary
+    def test_v14_version_and_four_demos_work_from_other_directory(tmp_path):
+        """V14-A06 v1.4正式入口顯示四事件、保留率與教室配置，且不建立正式資料。"""
+        script=Path(__file__).resolve().parents[1]/'v14_system.py'
+        v=subprocess.run([sys.executable,'-B','-X','utf8',str(script),'--version'],cwd=tmp_path,capture_output=True,text=True,encoding='utf8',timeout=15)
+>       assert v.returncode==0 and v.stdout.strip()=='1.4.0'
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['C:\\Users\\HUSER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python....士班\\\\115_python\\\\小組\\\\project14-main\\\\github-project14\\\\v14_system.py': [Errno 2] No such file or directory\n").returncode
+
+tests\test_f10_v14_acceptance.py:158: AssertionError
+_______________ test_main_cli_uses_v14_room_and_strict_policies _______________
+
+tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-54/test_main_cli_uses_v14_room_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000211A1A609E0>
+
+    @pytest.mark.boundary
+    def test_main_cli_uses_v14_room_and_strict_policies(tmp_path,monkeypatch):
+        """V14-A07 主選單F10入口預設採v1.4的重新配置與嚴格移動模式。"""
+        from scheduler import cli
+        data,event,rules=create_event_demo('room_unavailable');seen={};original=cli.plan_event
+        def observe(*args,**kwargs):seen.update(kwargs);return original(*args,**kwargs)
+        monkeypatch.setattr(cli,'plan_event',observe)
+        monkeypatch.setattr(cli,'_read_dynamic_event',lambda:event)
+        monkeypatch.setattr(cli,'_read_replan_criteria',lambda *_:rules)
+        monkeypatch.setattr('builtins.input',lambda _:'')
+        cli.run_events(data,str(tmp_path))
+>       assert seen.get('relocate_rooms') is True and seen.get('strict_travel') is True
+E       AssertionError: assert (None is True)
+E        +  where None = <built-in method get of dict object at 0x00000211A23DD0C0>('relocate_rooms')
+E        +    where <built-in method get of dict object at 0x00000211A23DD0C0> = {'campus_graph': CampusGraph(buildings={'GATE': '校門', 'ADM': '行政大樓', 'LIB': '圖書館', 'EE': '電機館', 'SCI': '科學館', 'ENG': '...: {'STU': 2, 'GYM': 6, 'DORM': 7}, 'GYM': {'CAF': 6, 'DORM': 5, 'ENG': 12}, 'DORM': {'GYM': 5, 'CAF': 7, 'GATE': 20}})}.get
+
+tests\test_f10_v14_acceptance.py:176: AssertionError
+---------------------------- Captured stdout call -----------------------------
+
+--- F10 動態事件重新規劃 ---
+F10 動態事件重新規劃
+事件：教室停用
+受影響學生：S001
+移動時間檢查：已套用 F9
+搜尋狀態：完整完成
+
+學生：S001；原課程：CS101、EL101
+問題 1：[ROOM_UNAVAILABLE] EL101 使用的教室 SCI-201 已停用
+排除 EL101：[ROOM_UNAVAILABLE] EL101 使用的教室 SCI-201 已停用
+
+共同可行方案：1 組；顯示 1 組
+方案 1：退選 1 門，加退選合計 2 次
+  S001 保留：CS101
+       退選：EL101
+       加選：EL102
+       總學分：6；F7 分數：-5
+已取消；事件與選課資料未修改。
+- generated xml file: D:\台北科技大學博士班\115_python\小組\project14-main\output\week14_F10_v1.4\證據\acceptance-red.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_f10_v14_acceptance.py::test_room_assignments_are_revalidated_before_apply[unknown_without_students]
+FAILED tests/test_f10_v14_acceptance.py::test_v14_version_and_four_demos_work_from_other_directory
+FAILED tests/test_f10_v14_acceptance.py::test_main_cli_uses_v14_room_and_strict_policies
+3 failed, 14 passed in 0.44s

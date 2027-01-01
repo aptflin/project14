@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="22" skipped="0" tests="22" time="0.239" timestamp="2026-12-30T22:09:44.690597+08:00" hostname="20H22102"><testcase classname="tests.test_f10_v14" name="test_four_events_publish_real_retention_and_atomic_result[course_full]" time="0.002"><failure message="AttributeError: 'ReplanOption' object has no attribute 'kept_count'">kind = 'course_full'
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_four_events_publish_real_retention_and_atomic_result(kind):
+        """V14-01 四事件須可量化保留比例；教室停用優先搬教室保留課程。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        kwargs={'relocate_rooms':True} if kind=='room_unavailable' else {}
+        result=plan_event(data,event,rules,**kwargs)
+        assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        plan=result.data.plans[0];change=plan.students[sid]
+        expected_kept=['CS101','EL101'] if kind=='room_unavailable' else ['CS101']
+        assert change.kept_courses==expected_kept
+&gt;       assert plan.kept_count==len(expected_kept)
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'ReplanOption' object has no attribute 'kept_count'
+
+tests\test_f10_v14.py:26: AttributeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_four_events_publish_real_retention_and_atomic_result[course_time_change]" time="0.001"><failure message="AttributeError: 'ReplanOption' object has no attribute 'kept_count'">kind = 'course_time_change'
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_four_events_publish_real_retention_and_atomic_result(kind):
+        """V14-01 四事件須可量化保留比例；教室停用優先搬教室保留課程。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        kwargs={'relocate_rooms':True} if kind=='room_unavailable' else {}
+        result=plan_event(data,event,rules,**kwargs)
+        assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        plan=result.data.plans[0];change=plan.students[sid]
+        expected_kept=['CS101','EL101'] if kind=='room_unavailable' else ['CS101']
+        assert change.kept_courses==expected_kept
+&gt;       assert plan.kept_count==len(expected_kept)
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'ReplanOption' object has no attribute 'kept_count'
+
+tests\test_f10_v14.py:26: AttributeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_four_events_publish_real_retention_and_atomic_result[room_unavailable]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">kind = 'room_unavailable'
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_four_events_publish_real_retention_and_atomic_result(kind):
+        """V14-01 四事件須可量化保留比例；教室停用優先搬教室保留課程。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        kwargs={'relocate_rooms':True} if kind=='room_unavailable' else {}
+&gt;       result=plan_event(data,event,rules,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:20: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_four_events_publish_real_retention_and_atomic_result[mandatory_activity]" time="0.003"><failure message="AttributeError: 'ReplanOption' object has no attribute 'kept_count'">kind = 'mandatory_activity'
+
+    @pytest.mark.normal
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_four_events_publish_real_retention_and_atomic_result(kind):
+        """V14-01 四事件須可量化保留比例；教室停用優先搬教室保留課程。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        kwargs={'relocate_rooms':True} if kind=='room_unavailable' else {}
+        result=plan_event(data,event,rules,**kwargs)
+        assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        plan=result.data.plans[0];change=plan.students[sid]
+        expected_kept=['CS101','EL101'] if kind=='room_unavailable' else ['CS101']
+        assert change.kept_courses==expected_kept
+&gt;       assert plan.kept_count==len(expected_kept)
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'ReplanOption' object has no attribute 'kept_count'
+
+tests\test_f10_v14.py:26: AttributeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_original_required_cannot_be_bypassed_by_editing_preview_rules[course_full]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...dent_id': 'S002', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 course_full 重新規劃'}]), errors=[], warnings=[]).ok">kind = 'course_full'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_original_required_cannot_be_bypassed_by_editing_preview_rules(kind):
+        """V14-02 四事件確認時，不能靠刪除預覽條件繞過原已選必修。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        result=plan_event(data,event,rules);assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        result.data.students[sid].criteria.required_courses=[]
+        result.data.students[sid].criteria.min_credits=0
+        result.data.plans[0].students[sid].schedule.course_codes=['EL102']
+        applied=apply_replan(data,result.data)
+&gt;       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...dent_id': 'S002', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 course_full 重新規劃'}]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:46: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_original_required_cannot_be_bypassed_by_editing_preview_rules[course_time_change]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 course_time_change 重新規劃'}]), errors=[], warnings=[]).ok">kind = 'course_time_change'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_original_required_cannot_be_bypassed_by_editing_preview_rules(kind):
+        """V14-02 四事件確認時，不能靠刪除預覽條件繞過原已選必修。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        result=plan_event(data,event,rules);assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        result.data.students[sid].criteria.required_courses=[]
+        result.data.students[sid].criteria.min_credits=0
+        result.data.plans[0].students[sid].schedule.course_codes=['EL102']
+        applied=apply_replan(data,result.data)
+&gt;       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 course_time_change 重新規劃'}]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:46: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_original_required_cannot_be_bypassed_by_editing_preview_rules[room_unavailable]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...id': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 room_unavailable 重新規劃'}]), errors=[], warnings=[]).ok">kind = 'room_unavailable'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_original_required_cannot_be_bypassed_by_editing_preview_rules(kind):
+        """V14-02 四事件確認時，不能靠刪除預覽條件繞過原已選必修。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        result=plan_event(data,event,rules);assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        result.data.students[sid].criteria.required_courses=[]
+        result.data.students[sid].criteria.min_credits=0
+        result.data.plans[0].students[sid].schedule.course_codes=['EL102']
+        applied=apply_replan(data,result.data)
+&gt;       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...id': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 room_unavailable 重新規劃'}]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:46: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_original_required_cannot_be_bypassed_by_editing_preview_rules[mandatory_activity]" time="0.002"><failure message="AssertionError: assert not True&#10; +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 mandatory_activity 重新規劃'}]), errors=[], warnings=[]).ok">kind = 'mandatory_activity'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_original_required_cannot_be_bypassed_by_editing_preview_rules(kind):
+        """V14-02 四事件確認時，不能靠刪除預覽條件繞過原已選必修。"""
+        data,event,rules=create_event_demo(kind);before=deepcopy(data)
+        result=plan_event(data,event,rules);assert result.ok
+        sid='S002' if kind=='course_full' else 'S001'
+        result.data.students[sid].criteria.required_courses=[]
+        result.data.students[sid].criteria.min_credits=0
+        result.data.plans[0].students[sid].schedule.course_codes=['EL102']
+        applied=apply_replan(data,result.data)
+&gt;       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...': 'S001', 'course_code': 'EL102', 'action': 'add', 'reason': 'F10 mandatory_activity 重新規劃'}]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:46: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_final_joint_assembly_overrun_is_never_complete[course_full]" time="0.001"><failure message="AssertionError: assert (not True)&#10; +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='course_full', course_code='EL101', student_ids=['S002...=0, change_count=1)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok">kind = 'course_full'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000018A98B6BFE0&gt;
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_final_joint_assembly_overrun_is_never_complete(kind,monkeypatch):
+        """V14-03 四事件的最後共同方案組裝超時，也不能宣稱完成或允許套用。"""
+        import scheduler.events as events
+        import scheduler.replanning as replanning
+        clock=[0.0];original=replanning._joint_plans
+        def slow(*args,**kwargs):
+            errors=original(*args,**kwargs);clock[0]=2.0;return errors
+        monkeypatch.setattr(events,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'_joint_plans',slow)
+        data,event,rules=create_event_demo(kind)
+        result=plan_event(data,event,rules,time_limit=1)
+&gt;       assert not result.ok and not result.data.completed
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='course_full', course_code='EL101', student_ids=['S002...=0, change_count=1)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:65: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_final_joint_assembly_overrun_is_never_complete[course_time_change]" time="0.001"><failure message="AssertionError: assert (not True)&#10; +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='course_time_change', course_code='EL101', student_ids...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=7), errors=[], warnings=[]).ok">kind = 'course_time_change'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000018A98BAC410&gt;
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_final_joint_assembly_overrun_is_never_complete(kind,monkeypatch):
+        """V14-03 四事件的最後共同方案組裝超時，也不能宣稱完成或允許套用。"""
+        import scheduler.events as events
+        import scheduler.replanning as replanning
+        clock=[0.0];original=replanning._joint_plans
+        def slow(*args,**kwargs):
+            errors=original(*args,**kwargs);clock[0]=2.0;return errors
+        monkeypatch.setattr(events,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'_joint_plans',slow)
+        data,event,rules=create_event_demo(kind)
+        result=plan_event(data,event,rules,time_limit=1)
+&gt;       assert not result.ok and not result.data.completed
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='course_time_change', course_code='EL101', student_ids...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=7), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:65: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_final_joint_assembly_overrun_is_never_complete[room_unavailable]" time="0.001"><failure message="AssertionError: assert (not True)&#10; +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='room_unavailable', course_code=None, student_ids=[], ...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok">kind = 'room_unavailable'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000018A98BAEA80&gt;
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_final_joint_assembly_overrun_is_never_complete(kind,monkeypatch):
+        """V14-03 四事件的最後共同方案組裝超時，也不能宣稱完成或允許套用。"""
+        import scheduler.events as events
+        import scheduler.replanning as replanning
+        clock=[0.0];original=replanning._joint_plans
+        def slow(*args,**kwargs):
+            errors=original(*args,**kwargs);clock[0]=2.0;return errors
+        monkeypatch.setattr(events,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'_joint_plans',slow)
+        data,event,rules=create_event_demo(kind)
+        result=plan_event(data,event,rules,time_limit=1)
+&gt;       assert not result.ok and not result.data.completed
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='room_unavailable', course_code=None, student_ids=[], ...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:65: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_final_joint_assembly_overrun_is_never_complete[mandatory_activity]" time="0.001"><failure message="AssertionError: assert (not True)&#10; +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='mandatory_activity', course_code=None, student_ids=['...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok">kind = 'mandatory_activity'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000018A98BB3DD0&gt;
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_final_joint_assembly_overrun_is_never_complete(kind,monkeypatch):
+        """V14-03 四事件的最後共同方案組裝超時，也不能宣稱完成或允許套用。"""
+        import scheduler.events as events
+        import scheduler.replanning as replanning
+        clock=[0.0];original=replanning._joint_plans
+        def slow(*args,**kwargs):
+            errors=original(*args,**kwargs);clock[0]=2.0;return errors
+        monkeypatch.setattr(events,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'perf_counter',lambda:clock[0])
+        monkeypatch.setattr(replanning,'_joint_plans',slow)
+        data,event,rules=create_event_demo(kind)
+        result=plan_event(data,event,rules,time_limit=1)
+&gt;       assert not result.ok and not result.data.completed
+E       AssertionError: assert (not True)
+E        +  where True = Result(ok=True, data=ReplanReport(event=DynamicEvent(event_type='mandatory_activity', course_code=None, student_ids=['...=1, change_count=2)], completed=True, travel_checked=False, feasible_count=1, visited_nodes=6), errors=[], warnings=[]).ok
+
+tests\test_f10_v14.py:65: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_strict_f9_policy_rejects_unknown_original_required_location[course_full]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'strict_travel'">kind = 'course_full'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_strict_f9_policy_rejects_unknown_original_required_location(kind):
+        """V14-04 四事件不得把必修未知地點當作移動已完整通過。"""
+        data,event,rules=create_event_demo(kind)
+        data.courses['CS101'].room_id='UNKNOWN-101'
+        data.classrooms['UNKNOWN-101']=dict(room_id='UNKNOWN-101',name='未知教室',building='UNKNOWN',
+            capacity=30,equipment=['projector'],unavailable_slots=[],status='active')
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'strict_travel'
+
+tests\test_f10_v14.py:79: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_strict_f9_policy_rejects_unknown_original_required_location[course_time_change]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'strict_travel'">kind = 'course_time_change'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_strict_f9_policy_rejects_unknown_original_required_location(kind):
+        """V14-04 四事件不得把必修未知地點當作移動已完整通過。"""
+        data,event,rules=create_event_demo(kind)
+        data.courses['CS101'].room_id='UNKNOWN-101'
+        data.classrooms['UNKNOWN-101']=dict(room_id='UNKNOWN-101',name='未知教室',building='UNKNOWN',
+            capacity=30,equipment=['projector'],unavailable_slots=[],status='active')
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'strict_travel'
+
+tests\test_f10_v14.py:79: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_strict_f9_policy_rejects_unknown_original_required_location[room_unavailable]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'strict_travel'">kind = 'room_unavailable'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_strict_f9_policy_rejects_unknown_original_required_location(kind):
+        """V14-04 四事件不得把必修未知地點當作移動已完整通過。"""
+        data,event,rules=create_event_demo(kind)
+        data.courses['CS101'].room_id='UNKNOWN-101'
+        data.classrooms['UNKNOWN-101']=dict(room_id='UNKNOWN-101',name='未知教室',building='UNKNOWN',
+            capacity=30,equipment=['projector'],unavailable_slots=[],status='active')
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'strict_travel'
+
+tests\test_f10_v14.py:79: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_strict_f9_policy_rejects_unknown_original_required_location[mandatory_activity]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'strict_travel'">kind = 'mandatory_activity'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('kind',EVENTS)
+    def test_strict_f9_policy_rejects_unknown_original_required_location(kind):
+        """V14-04 四事件不得把必修未知地點當作移動已完整通過。"""
+        data,event,rules=create_event_demo(kind)
+        data.courses['CS101'].room_id='UNKNOWN-101'
+        data.classrooms['UNKNOWN-101']=dict(room_id='UNKNOWN-101',name='未知教室',building='UNKNOWN',
+            capacity=30,equipment=['projector'],unavailable_slots=[],status='active')
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'strict_travel'
+
+tests\test_f10_v14.py:79: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_closure_relocates_required_course_without_enrollment_history" time="0.000"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">@pytest.mark.normal
+    def test_room_closure_relocates_required_course_without_enrollment_history():
+        """V14-05 必修所在教室停用，若有合法空教室應保留整張課表與選課歷程。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        data.courses['EL101'].type='required';before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,relocate_rooms=True,top_k=20)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:89: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_reallocation_covers_activities_capacity_and_equipment[30-equipment0-True-None]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">capacity = 30, equipment = ['projector'], ok = True, code = None
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('capacity,equipment,ok,code',[
+        (30,['projector'],True,None),(15,['projector'],False,'ROOM_CAPACITY_INSUFFICIENT'),
+        (30,[],False,'EQUIPMENT_MISSING'),
+    ])
+    def test_room_reallocation_covers_activities_capacity_and_equipment(capacity,equipment,ok,code):
+        """V14-06 課程與活動一起換教室；活動仍須符合預計人數與設備。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        del data.courses['EL102'];rules=None
+        for room in ['LIB-101','GYM-101']:data.classrooms[room]['status']='disabled'
+        data.classrooms['EE-101']['capacity']=capacity;data.classrooms['EE-101']['equipment']=equipment
+        data.activities['EV002']=Activity('EV002','已報名活動','2026-12-08','11:10','12:00',
+            'once','SCI-201',['S001'],expected_attendees=20,required_equipment=['projector'])
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,relocate_rooms=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:117: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_reallocation_covers_activities_capacity_and_equipment[15-equipment1-False-ROOM_CAPACITY_INSUFFICIENT]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">capacity = 15, equipment = ['projector'], ok = False
+code = 'ROOM_CAPACITY_INSUFFICIENT'
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('capacity,equipment,ok,code',[
+        (30,['projector'],True,None),(15,['projector'],False,'ROOM_CAPACITY_INSUFFICIENT'),
+        (30,[],False,'EQUIPMENT_MISSING'),
+    ])
+    def test_room_reallocation_covers_activities_capacity_and_equipment(capacity,equipment,ok,code):
+        """V14-06 課程與活動一起換教室；活動仍須符合預計人數與設備。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        del data.courses['EL102'];rules=None
+        for room in ['LIB-101','GYM-101']:data.classrooms[room]['status']='disabled'
+        data.classrooms['EE-101']['capacity']=capacity;data.classrooms['EE-101']['equipment']=equipment
+        data.activities['EV002']=Activity('EV002','已報名活動','2026-12-08','11:10','12:00',
+            'once','SCI-201',['S001'],expected_attendees=20,required_equipment=['projector'])
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,relocate_rooms=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:117: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_reallocation_covers_activities_capacity_and_equipment[30-equipment2-False-EQUIPMENT_MISSING]" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">capacity = 30, equipment = [], ok = False, code = 'EQUIPMENT_MISSING'
+
+    @pytest.mark.boundary
+    @pytest.mark.parametrize('capacity,equipment,ok,code',[
+        (30,['projector'],True,None),(15,['projector'],False,'ROOM_CAPACITY_INSUFFICIENT'),
+        (30,[],False,'EQUIPMENT_MISSING'),
+    ])
+    def test_room_reallocation_covers_activities_capacity_and_equipment(capacity,equipment,ok,code):
+        """V14-06 課程與活動一起換教室；活動仍須符合預計人數與設備。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        del data.courses['EL102'];rules=None
+        for room in ['LIB-101','GYM-101']:data.classrooms[room]['status']='disabled'
+        data.classrooms['EE-101']['capacity']=capacity;data.classrooms['EE-101']['equipment']=equipment
+        data.activities['EV002']=Activity('EV002','已報名活動','2026-12-08','11:10','12:00',
+            'once','SCI-201',['S001'],expected_attendees=20,required_equipment=['projector'])
+        before=deepcopy(data)
+&gt;       result=plan_event(data,event,rules,relocate_rooms=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:117: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_choice_is_jointly_checked_with_f9_not_first_empty_room" time="0.001"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">@pytest.mark.normal
+    def test_room_choice_is_jointly_checked_with_f9_not_first_empty_room():
+        """V14-07 第一間空教室走不到時，必須繼續搜尋可保留必修的近教室。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        data.courses['CS101'].slots=['2-2'];data.courses['EL101'].type='required'
+        data.classrooms['EE-101']['unavailable_slots']=['2-3']
+        del data.courses['EL102'];rules=None
+        for r in ['LIB-101','GYM-101']:data.classrooms[r]['status']='disabled'
+        for room,building in [('A-301','GYM'),('Z-301','EE')]:
+            data.classrooms[room]=dict(room_id=room,name=room,building=building,capacity=30,
+                equipment=['projector'],unavailable_slots=[],status='active')
+&gt;       result=plan_event(data,event,rules,relocate_rooms=True,strict_travel=True,
+            campus_graph=load_campus_graph().data,top_k=20)
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:143: TypeError</failure></testcase><testcase classname="tests.test_f10_v14" name="test_room_is_reallocated_even_without_affected_students" time="0.000"><failure message="TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'">@pytest.mark.boundary
+    def test_room_is_reallocated_even_without_affected_students():
+        """V14-08 沒學生選修仍有教室排課，停用後不能忽略資源重新配置。"""
+        data,event,_=create_event_demo('room_unavailable')
+        data.students['S001'].enrolled_courses=['CS101']
+&gt;       result=plan_event(data,event,relocate_rooms=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: plan_event() got an unexpected keyword argument 'relocate_rooms'
+
+tests\test_f10_v14.py:157: TypeError</failure></testcase></testsuite></testsuites>

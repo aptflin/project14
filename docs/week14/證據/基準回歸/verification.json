@@ -1,0 +1,127 @@
+{
+  "successful": true,
+  "command_exit_code": 0,
+  "branch": "main",
+  "commit": "90bb7230c3fdffab127e3af7b949709a16eec395",
+  "summary": {
+    "generated_at": "2026-12-30T13:55:47.205620+00:00",
+    "successful": true,
+    "tests": 407,
+    "passed": 407,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "seconds": 5.1119
+  },
+  "focus_modules": [
+    {
+      "module": "tests.test_f7_optimizer",
+      "tests": 46,
+      "passed": 46,
+      "other_results": []
+    },
+    {
+      "module": "tests.test_f8_search",
+      "tests": 41,
+      "passed": 41,
+      "other_results": []
+    },
+    {
+      "module": "tests.test_f9_campus",
+      "tests": 44,
+      "passed": 44,
+      "other_results": []
+    },
+    {
+      "module": "tests.test_f9_review_regressions",
+      "tests": 26,
+      "passed": 26,
+      "other_results": []
+    },
+    {
+      "module": "tests.test_v13_integration",
+      "tests": 24,
+      "passed": 24,
+      "other_results": []
+    }
+  ],
+  "all_modules": {
+    "test_f1_system": 8,
+    "test_f2_system": 14,
+    "test_f3_system": 15,
+    "test_f4_system": 16,
+    "test_integration": 2,
+    "test_review_regressions": 5,
+    "tests.test_f10_events": 58,
+    "tests.test_f5_filter": 34,
+    "tests.test_f6_robustness": 40,
+    "tests.test_f6_storage_and_system": 34,
+    "tests.test_f7_optimizer": 46,
+    "tests.test_f8_search": 41,
+    "tests.test_f9_campus": 44,
+    "tests.test_f9_review_regressions": 26,
+    "tests.test_v13_integration": 24
+  },
+  "integration_cases": [
+    {
+      "test_function": "test_three_searches_match_independent_constraints_scores_and_order",
+      "description": "T-I13-01 限制、活動、學分、名額、偏好與移動套用後，完整集合及排名吻合獨立答案。",
+      "instances": 12,
+      "passed": 12
+    },
+    {
+      "test_function": "test_date_sensitive_activities_agree_in_all_searches",
+      "description": "T-I13-02 相同星期不同日期的活動不誤判移動；同日期走不到則三者一致拒絕。",
+      "instances": 2,
+      "passed": 2
+    },
+    {
+      "test_function": "test_strict_travel_requires_known_locations",
+      "description": "T-I13-03 嚴格整合模式不得把未知地點當作已完整驗證。",
+      "instances": 2,
+      "passed": 2
+    },
+    {
+      "test_function": "test_invalid_graph_object_returns_result",
+      "description": "T-I13-04 Graph 參數型別錯誤應透過 Result 回報。",
+      "instances": 2,
+      "passed": 2
+    },
+    {
+      "test_function": "test_last_leaf_overrun_is_not_reported_complete",
+      "description": "T-I13-05 最後葉節點評分超時，也須標示未完成，不能錯報完整集合。",
+      "instances": 1,
+      "passed": 1
+    },
+    {
+      "test_function": "test_integration_benchmark_matches_independent_answer_and_real_travel",
+      "description": "T-I13-06 實驗資料確有8/12/16個候選，移動限制有效且三方解集合相同。",
+      "instances": 3,
+      "passed": 3
+    },
+    {
+      "test_function": "test_weight_changes_recommendation_without_changing_feasibility",
+      "description": "T-I13-07 偏好權重影響推薦排序，不得改變硬限制下的可行集合。",
+      "instances": 1,
+      "passed": 1
+    },
+    {
+      "test_function": "test_v13_entrypoint_version_and_demo_are_readonly",
+      "description": "T-I13-08 從其他目錄啟動整合示範，顯示三方整合結果且不產生資料檔。",
+      "instances": 1,
+      "passed": 1
+    }
+  ],
+  "project_and_data_unchanged": true,
+  "data_sha256_after": {
+    "activities.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "classrooms.json": "d05b9e243d5cb9eb5b13da8a3d00084a4df9592eb971ab11f946d309b242075f",
+    "courses.json": "198a76ab62c0f2da97cec2757298581cdc13a9e2977b48e729f69a54381a23fe",
+    "demo_i5_capacity.py": "8a837b28808b1cbfaf81de5c15e2687822123e82ea70bd690f3722978674be67",
+    "students.json": "f694bd42bc18adf26a747c38e4d6fa3c187074fb8fb115a5eec029df5ccef3c3"
+  },
+  "git_status_after": "M courses.json\n M students.json\n?? demo_i5_capacity.py",
+  "report_directory": "D:\\台北科技大學博士班\\115_python\\小組\\project14-main\\output\\main_完整自動化測試_90bb723_20261230T135541523537Z"
+}

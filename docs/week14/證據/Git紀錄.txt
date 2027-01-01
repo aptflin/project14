@@ -1,0 +1,51 @@
+commit 29a25bf373c6d43e5029f1dba252830ab0ef92a9
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:09:45 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:09:45 2026 +0800
+
+    [v1.4][Red] test F10 room relocation retention and event boundaries first
+
+commit 4fa6e84128552125f5198797b74af4e008fbb3cf
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:12:50 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:12:50 2026 +0800
+
+    [v1.4][Green] implement room and timetable replanning with retention safeguards
+
+commit af2f785ac276191ff43a186cc876366b94be0cf0
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:13:39 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:13:39 2026 +0800
+
+    [v1.4][Refactor] centralize preview deadlines and original-required protection
+
+commit 7b93b107a9d2d24f2d7d62bf061d06874ff87067
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:17:07 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:17:07 2026 +0800
+
+    [v1.4][Red] verify independent plans CLI and unoccupied-room confirmation
+
+commit 7b48f945a6599b99c558ea7ab91d82973f8bcff1
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:20:31 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:20:31 2026 +0800
+
+    [v1.4][Green] finish four-event CLI strict confirmation and release tooling
+
+commit 64895d1b1c6d7deb990f314bfb37229f129a60c8
+Author:     朱韻如 <t108599007@ntut.edu.tw>
+AuthorDate: Wed Dec 30 22:21:19 2026 +0800
+Commit:     朱韻如 <t108599007@ntut.edu.tw>
+CommitDate: Wed Dec 30 22:21:19 2026 +0800
+
+    [v1.4] record complete 446-test regression for release
+
+M courses.json
+ M students.json
+?? demo_i5_capacity.py

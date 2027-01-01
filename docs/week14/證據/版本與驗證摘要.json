@@ -1,0 +1,294 @@
+{
+  "version": "1.4.0",
+  "source_commit": "64895d1b1c6d7deb990f314bfb37229f129a60c8",
+  "source_regression_commit": "7b48f94",
+  "branch": "feature/f10-v1.4-tdd",
+  "base_commit": "90bb7230c3fdffab127e3af7b949709a16eec395",
+  "date": "2026年12月30日",
+  "time_zone": "Asia/Taipei",
+  "source_regression": {
+    "generated_at": "2026-12-30T14:20:37.476101+00:00",
+    "successful": true,
+    "tests": 446,
+    "passed": 446,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "seconds": 5.7478
+  },
+  "release_regression": {
+    "generated_at": "2026-12-30T14:22:21.763814+00:00",
+    "successful": true,
+    "tests": 446,
+    "passed": 446,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "seconds": 5.6949
+  },
+  "modules": {
+    "test_f1_system": 8,
+    "test_f2_system": 14,
+    "test_f3_system": 15,
+    "test_f4_system": 16,
+    "test_integration": 2,
+    "test_review_regressions": 5,
+    "tests.test_f10_events": 58,
+    "tests.test_f10_v14": 22,
+    "tests.test_f10_v14_acceptance": 17,
+    "tests.test_f5_filter": 34,
+    "tests.test_f6_robustness": 40,
+    "tests.test_f6_storage_and_system": 34,
+    "tests.test_f7_optimizer": 46,
+    "tests.test_f8_search": 41,
+    "tests.test_f9_campus": 44,
+    "tests.test_f9_review_regressions": 26,
+    "tests.test_v13_integration": 24
+  },
+  "f10_tests": 97,
+  "new_tests": 39,
+  "initial_red": 22,
+  "green": 80,
+  "related_refactor": 237,
+  "acceptance_first": {
+    "failed": 3,
+    "passed": 14
+  },
+  "acceptance_green": 121,
+  "historical_v13_manifest_files_identical": 99,
+  "release_files_verified": 131,
+  "git_commits": [
+    {
+      "sha": "29a25bf373c6d43e5029f1dba252830ab0ef92a9",
+      "author": "朱韻如",
+      "title": "[v1.4][Red] test F10 room relocation retention and event boundaries first"
+    },
+    {
+      "sha": "4fa6e84128552125f5198797b74af4e008fbb3cf",
+      "author": "朱韻如",
+      "title": "[v1.4][Green] implement room and timetable replanning with retention safeguards"
+    },
+    {
+      "sha": "af2f785ac276191ff43a186cc876366b94be0cf0",
+      "author": "朱韻如",
+      "title": "[v1.4][Refactor] centralize preview deadlines and original-required protection"
+    },
+    {
+      "sha": "7b93b107a9d2d24f2d7d62bf061d06874ff87067",
+      "author": "朱韻如",
+      "title": "[v1.4][Red] verify independent plans CLI and unoccupied-room confirmation"
+    },
+    {
+      "sha": "7b48f945a6599b99c558ea7ab91d82973f8bcff1",
+      "author": "朱韻如",
+      "title": "[v1.4][Green] finish four-event CLI strict confirmation and release tooling"
+    },
+    {
+      "sha": "64895d1b1c6d7deb990f314bfb37229f129a60c8",
+      "author": "朱韻如",
+      "title": "[v1.4] record complete 446-test regression for release"
+    }
+  ],
+  "github_uploaded": false,
+  "human_review_signoff": "尚未取得，AI工具執行與學生人工簽核分開記錄",
+  "data_preserved": true,
+  "demo_cases": [
+    {
+      "event_type": "course_full",
+      "affected_students": [
+        "S002"
+      ],
+      "feasible_count": 1,
+      "kept_count": 1,
+      "original_count": 1,
+      "retention_ratio": 1.0,
+      "dropped_count": 0,
+      "change_count": 1,
+      "room_changes": [],
+      "students": {
+        "S002": {
+          "before": [
+            "CS101"
+          ],
+          "after": [
+            "CS101",
+            "EL102"
+          ],
+          "kept": [
+            "CS101"
+          ],
+          "dropped": [],
+          "added": [
+            "EL102"
+          ],
+          "credits": 6
+        }
+      },
+      "new_log_records": [
+        {
+          "timestamp": "2026-12-30T14:22:22.107989+00:00",
+          "student_id": "S002",
+          "course_code": "EL102",
+          "action": "add",
+          "reason": "F10 course_full 重新規劃"
+        }
+      ],
+      "required_activity_ids": [],
+      "original_unchanged": true
+    },
+    {
+      "event_type": "course_time_change",
+      "affected_students": [
+        "S001"
+      ],
+      "feasible_count": 1,
+      "kept_count": 1,
+      "original_count": 2,
+      "retention_ratio": 0.5,
+      "dropped_count": 1,
+      "change_count": 2,
+      "room_changes": [],
+      "students": {
+        "S001": {
+          "before": [
+            "CS101",
+            "EL101"
+          ],
+          "after": [
+            "CS101",
+            "EL102"
+          ],
+          "kept": [
+            "CS101"
+          ],
+          "dropped": [
+            "EL101"
+          ],
+          "added": [
+            "EL102"
+          ],
+          "credits": 6
+        }
+      },
+      "new_log_records": [
+        {
+          "timestamp": "2026-12-30T14:22:22.113583+00:00",
+          "student_id": "S001",
+          "course_code": "EL101",
+          "action": "auto_drop",
+          "reason": "F10 course_time_change 重新規劃"
+        },
+        {
+          "timestamp": "2026-12-30T14:22:22.113583+00:00",
+          "student_id": "S001",
+          "course_code": "EL102",
+          "action": "add",
+          "reason": "F10 course_time_change 重新規劃"
+        }
+      ],
+      "required_activity_ids": [],
+      "original_unchanged": true
+    },
+    {
+      "event_type": "room_unavailable",
+      "affected_students": [
+        "S001"
+      ],
+      "feasible_count": 6,
+      "kept_count": 2,
+      "original_count": 2,
+      "retention_ratio": 1.0,
+      "dropped_count": 0,
+      "change_count": 0,
+      "room_changes": [
+        {
+          "source_type": "course",
+          "source_id": "EL101",
+          "from_room_id": "SCI-201",
+          "to_room_id": "EE-101"
+        }
+      ],
+      "students": {
+        "S001": {
+          "before": [
+            "CS101",
+            "EL101"
+          ],
+          "after": [
+            "CS101",
+            "EL101"
+          ],
+          "kept": [
+            "CS101",
+            "EL101"
+          ],
+          "dropped": [],
+          "added": [],
+          "credits": 6
+        }
+      },
+      "new_log_records": [],
+      "required_activity_ids": [],
+      "original_unchanged": true
+    },
+    {
+      "event_type": "mandatory_activity",
+      "affected_students": [
+        "S001"
+      ],
+      "feasible_count": 1,
+      "kept_count": 1,
+      "original_count": 2,
+      "retention_ratio": 0.5,
+      "dropped_count": 1,
+      "change_count": 2,
+      "room_changes": [],
+      "students": {
+        "S001": {
+          "before": [
+            "CS101",
+            "EL101"
+          ],
+          "after": [
+            "CS101",
+            "EL102"
+          ],
+          "kept": [
+            "CS101"
+          ],
+          "dropped": [
+            "EL101"
+          ],
+          "added": [
+            "EL102"
+          ],
+          "credits": 6
+        }
+      },
+      "new_log_records": [
+        {
+          "timestamp": "2026-12-30T14:22:22.113583+00:00",
+          "student_id": "S001",
+          "course_code": "EL101",
+          "action": "auto_drop",
+          "reason": "F10 mandatory_activity 重新規劃"
+        },
+        {
+          "timestamp": "2026-12-30T14:22:22.113583+00:00",
+          "student_id": "S001",
+          "course_code": "EL102",
+          "action": "add",
+          "reason": "F10 mandatory_activity 重新規劃"
+        }
+      ],
+      "required_activity_ids": [
+        "EV001"
+      ],
+      "original_unchanged": true
+    }
+  ]
+}
