@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-30T13:55:41.863676+00:00",
+  "repository": "D:\\台北科技大學博士班\\115_python\\小組\\project14-main\\github-project14",
+  "branch": "main",
+  "commit": "90bb7230c3fdffab127e3af7b949709a16eec395",
+  "python": "3.12.16",
+  "pytest": "8.4.2",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "command": [
+    "C:\\Users\\HUSER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "run_tests.py",
+    "--report-dir",
+    "D:\\台北科技大學博士班\\115_python\\小組\\project14-main\\output\\main_完整自動化測試_90bb723_20261230T135541523537Z"
+  ],
+  "git_status_before": "M courses.json\n M students.json\n?? demo_i5_capacity.py",
+  "data_sha256_before": {
+    "activities.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "classrooms.json": "d05b9e243d5cb9eb5b13da8a3d00084a4df9592eb971ab11f946d309b242075f",
+    "courses.json": "198a76ab62c0f2da97cec2757298581cdc13a9e2977b48e729f69a54381a23fe",
+    "demo_i5_capacity.py": "8a837b28808b1cbfaf81de5c15e2687822123e82ea70bd690f3722978674be67",
+    "students.json": "f694bd42bc18adf26a747c38e4d6fa3c187074fb8fb115a5eec029df5ccef3c3"
+  }
+}

@@ -1,0 +1,195 @@
+[
+  {
+    "event_type": "course_full",
+    "affected_students": [
+      "S002"
+    ],
+    "feasible_count": 1,
+    "kept_count": 1,
+    "original_count": 1,
+    "retention_ratio": 1.0,
+    "dropped_count": 0,
+    "change_count": 1,
+    "room_changes": [],
+    "students": {
+      "S002": {
+        "before": [
+          "CS101"
+        ],
+        "after": [
+          "CS101",
+          "EL102"
+        ],
+        "kept": [
+          "CS101"
+        ],
+        "dropped": [],
+        "added": [
+          "EL102"
+        ],
+        "credits": 6
+      }
+    },
+    "new_log_records": [
+      {
+        "timestamp": "2026-12-30T14:22:22.107989+00:00",
+        "student_id": "S002",
+        "course_code": "EL102",
+        "action": "add",
+        "reason": "F10 course_full 重新規劃"
+      }
+    ],
+    "required_activity_ids": [],
+    "original_unchanged": true
+  },
+  {
+    "event_type": "course_time_change",
+    "affected_students": [
+      "S001"
+    ],
+    "feasible_count": 1,
+    "kept_count": 1,
+    "original_count": 2,
+    "retention_ratio": 0.5,
+    "dropped_count": 1,
+    "change_count": 2,
+    "room_changes": [],
+    "students": {
+      "S001": {
+        "before": [
+          "CS101",
+          "EL101"
+        ],
+        "after": [
+          "CS101",
+          "EL102"
+        ],
+        "kept": [
+          "CS101"
+        ],
+        "dropped": [
+          "EL101"
+        ],
+        "added": [
+          "EL102"
+        ],
+        "credits": 6
+      }
+    },
+    "new_log_records": [
+      {
+        "timestamp": "2026-12-30T14:22:22.113583+00:00",
+        "student_id": "S001",
+        "course_code": "EL101",
+        "action": "auto_drop",
+        "reason": "F10 course_time_change 重新規劃"
+      },
+      {
+        "timestamp": "2026-12-30T14:22:22.113583+00:00",
+        "student_id": "S001",
+        "course_code": "EL102",
+        "action": "add",
+        "reason": "F10 course_time_change 重新規劃"
+      }
+    ],
+    "required_activity_ids": [],
+    "original_unchanged": true
+  },
+  {
+    "event_type": "room_unavailable",
+    "affected_students": [
+      "S001"
+    ],
+    "feasible_count": 6,
+    "kept_count": 2,
+    "original_count": 2,
+    "retention_ratio": 1.0,
+    "dropped_count": 0,
+    "change_count": 0,
+    "room_changes": [
+      {
+        "source_type": "course",
+        "source_id": "EL101",
+        "from_room_id": "SCI-201",
+        "to_room_id": "EE-101"
+      }
+    ],
+    "students": {
+      "S001": {
+        "before": [
+          "CS101",
+          "EL101"
+        ],
+        "after": [
+          "CS101",
+          "EL101"
+        ],
+        "kept": [
+          "CS101",
+          "EL101"
+        ],
+        "dropped": [],
+        "added": [],
+        "credits": 6
+      }
+    },
+    "new_log_records": [],
+    "required_activity_ids": [],
+    "original_unchanged": true
+  },
+  {
+    "event_type": "mandatory_activity",
+    "affected_students": [
+      "S001"
+    ],
+    "feasible_count": 1,
+    "kept_count": 1,
+    "original_count": 2,
+    "retention_ratio": 0.5,
+    "dropped_count": 1,
+    "change_count": 2,
+    "room_changes": [],
+    "students": {
+      "S001": {
+        "before": [
+          "CS101",
+          "EL101"
+        ],
+        "after": [
+          "CS101",
+          "EL102"
+        ],
+        "kept": [
+          "CS101"
+        ],
+        "dropped": [
+          "EL101"
+        ],
+        "added": [
+          "EL102"
+        ],
+        "credits": 6
+      }
+    },
+    "new_log_records": [
+      {
+        "timestamp": "2026-12-30T14:22:22.113583+00:00",
+        "student_id": "S001",
+        "course_code": "EL101",
+        "action": "auto_drop",
+        "reason": "F10 mandatory_activity 重新規劃"
+      },
+      {
+        "timestamp": "2026-12-30T14:22:22.113583+00:00",
+        "student_id": "S001",
+        "course_code": "EL102",
+        "action": "add",
+        "reason": "F10 mandatory_activity 重新規劃"
+      }
+    ],
+    "required_activity_ids": [
+      "EV001"
+    ],
+    "original_unchanged": true
+  }
+]

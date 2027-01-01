@@ -4,13 +4,15 @@ from collections import Counter
 from copy import deepcopy
 from time import perf_counter
 
-from .campus import travel_conflicts
+from .campus import travel_conflicts, unchecked_travel_items
+from .conflict import course_occupancy
 from .course_filter import _criteria
 from .event_rules import resource_errors, room_occupancies, schedule_errors, sorted_errors
 from .models import FilterCriteria, ReplanOption, ReplanReport, ScheduleChange, StudentReplan
 from .optimizer import prepare_search, schedule_sort_key
 from .result import ErrorItem
 from .search import search_backtracking
+from .room_reallocation import room_allocations
 
 
 def _student_rules(report, supplied):
@@ -51,7 +53,7 @@ def _collect_issues(report):
         student.issues = sorted_errors(student.issues)
 
 
-def _resource_filter(data, prepared, student, graph):
+def _resource_filter(data, prepared, student, graph, strict=False):
     context = prepared.data
     errors = list(prepared.errors)
     if context is None:
@@ -79,13 +81,17 @@ def _resource_filter(data, prepared, student, graph):
         errors.extend(resource_errors(data, item, all_items))
     if graph is not None:
         errors.extend(travel_conflicts(context.baseline, data.classrooms, graph))
+        if strict:
+            items=context.baseline+[course_occupancy(data.courses[o.code]) for o in valid]
+            errors.extend(ErrorItem('UNKNOWN_BUILDING',f'無法確認地點：{name}；請補齊building再重新規劃')
+                          for name in unchecked_travel_items(items,data.classrooms,graph))
     return sorted_errors(errors)
 
 
 def _student_options(data, report, sid, deadline):
     student = report.students[sid]
     prepared = prepare_search(data, sid, student.criteria, top_k=None)
-    student.errors = _resource_filter(data, prepared, student, report.campus_graph)
+    student.errors = _resource_filter(data, prepared, student, report.campus_graph, report.strict_travel)
     if student.errors:
         return []
     remaining = deadline - perf_counter()
@@ -120,8 +126,10 @@ def _student_options(data, report, sid, deadline):
 
 def _plan_key(plan):
     return (plan.dropped_count, plan.change_count,
+            len(plan.room_changes),
             -sum(c.schedule.score.total for c in plan.students.values()),
-            tuple((sid, schedule_sort_key(c.schedule)) for sid, c in sorted(plan.students.items())))
+            tuple((sid, schedule_sort_key(c.schedule)) for sid, c in sorted(plan.students.items())),
+            tuple((c.source_type,c.source_id,c.to_room_id) for c in plan.room_changes))
 
 
 def _joint_plans(report, options, data, top_k, deadline):
@@ -181,3 +189,43 @@ def search_replans(report: ReplanReport, supplied: dict | None,
         errors.extend(e for s in report.students.values() for o in s.excluded for e in o.reasons)
         errors.append(ErrorItem('NO_FEASIBLE_TIMETABLE', '沒有可同時滿足所有受影響學生必要條件的替代方案'))
     return sorted_errors(errors)
+
+
+def search_relocated_replans(report, supplied, top_k, deadline):
+    """全域比較教室配置與學生方案；先最少退課，再最少加退、換教室與偏好。"""
+    _student_rules(report,supplied)
+    _collect_issues(report)
+    initial_students=deepcopy(report.students)
+    failures=[];ranked=[];best_students=None
+    for staged,changes in room_allocations(report,failures,deadline,perf_counter):
+        variant=ReplanReport(report.event,report.affected_students,report.source_data,staged,
+            campus_graph=report.campus_graph,travel_checked=report.travel_checked,
+            strict_travel=report.strict_travel,relocate_rooms=True)
+        errors=search_replans(variant,supplied,top_k,deadline)
+        report.visited_nodes+=variant.visited_nodes
+        if not variant.completed:
+            report.completed=False
+            break
+        if errors:
+            failures.extend(errors)
+            continue
+        report.feasible_count+=variant.feasible_count
+        for plan in variant.plans:
+            plan.room_changes=deepcopy(changes)
+            key=_plan_key(plan)
+            if not ranked or key<ranked[0][0]:
+                best_students=deepcopy(variant.students)
+            insort(ranked,(key,plan))
+            if len(ranked)>top_k:ranked.pop()
+    report.plans=[p for _,p in ranked]
+    if best_students is not None:
+        for sid,student in best_students.items():student.issues=initial_students[sid].issues
+        report.students=best_students
+    if not report.completed:
+        return [ErrorItem('SEARCH_TIMEOUT','教室與課表共同規劃逾時，不能宣稱最佳或套用')]
+    if not report.plans:
+        failures.extend(e for s in initial_students.values() for e in s.issues)
+        failures.append(ErrorItem('ROOM_UNAVAILABLE','找不到可共同成立的教室配置與課表'))
+        failures.append(ErrorItem('NO_FEASIBLE_TIMETABLE','無法重新安排所有受停用影響的課程與活動教室'))
+        return sorted_errors(failures)
+    return []

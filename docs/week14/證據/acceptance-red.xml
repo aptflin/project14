@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="17" time="0.407" timestamp="2026-12-30T22:16:09.568783+08:00" hostname="20H22102"><testcase classname="tests.test_f10_v14_acceptance" name="test_complete_solutions_and_minimum_change_match_independent_oracle[course_full]" time="0.003" /><testcase classname="tests.test_f10_v14_acceptance" name="test_complete_solutions_and_minimum_change_match_independent_oracle[course_time_change]" time="0.002" /><testcase classname="tests.test_f10_v14_acceptance" name="test_complete_solutions_and_minimum_change_match_independent_oracle[room_unavailable]" time="0.004" /><testcase classname="tests.test_f10_v14_acceptance" name="test_complete_solutions_and_minimum_change_match_independent_oracle[mandatory_activity]" time="0.004" /><testcase classname="tests.test_f10_v14_acceptance" name="test_partial_closure_does_not_move_unaffected_resources" time="0.001" /><testcase classname="tests.test_f10_v14_acceptance" name="test_room_assignments_are_revalidated_before_apply[missing]" time="0.003" /><testcase classname="tests.test_f10_v14_acceptance" name="test_room_assignments_are_revalidated_before_apply[closed]" time="0.003" /><testcase classname="tests.test_f10_v14_acceptance" name="test_room_assignments_are_revalidated_before_apply[small]" time="0.004" /><testcase classname="tests.test_f10_v14_acceptance" name="test_room_assignments_are_revalidated_before_apply[occupied]" time="0.004" /><testcase classname="tests.test_f10_v14_acceptance" name="test_room_assignments_are_revalidated_before_apply[unknown_without_students]" time="0.002"><failure message="AssertionError: assert not True&#10; +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...'projector'], 'unavailable_slots': [], 'status': 'active'}}, activities={}, enrollment_log=[]), errors=[], warnings=[]).ok">tamper = 'unknown_without_students'
+
+    @pytest.mark.error
+    @pytest.mark.parametrize('tamper',['missing','closed','small','occupied','unknown_without_students'])
+    def test_room_assignments_are_revalidated_before_apply(tamper):
+        """V14-A03 確認時重查教室缺項、停用、容量、衝堂與無學生時的未知地點。"""
+        data,event,rules=create_event_demo('room_unavailable')
+        for name,building,capacity in [('EE-301','EE',5),('LIB-301','LIB',30),('ZZ-101','ZZ',30)]:
+            data.classrooms[name]=dict(room_id=name,name=name,building=building,capacity=capacity,
+                equipment=['projector'],unavailable_slots=[],status='active')
+        data.courses['EL103']=Course('EL103','占用替代教室',3,'elective','教師',10,'LIB-301',['2-3'])
+        if tamper=='unknown_without_students':data.students['S001'].enrolled_courses=['CS101']
+        result=plan_event(data,event,rules,campus_graph=load_campus_graph().data,strict_travel=True,relocate_rooms=True)
+        assert result.ok
+        if tamper=='missing':result.data.plans[0].room_changes=[]
+        else:
+            result.data.plans[0].room_changes[0].to_room_id={
+                'closed':'SCI-201','small':'EE-301','occupied':'LIB-301','unknown_without_students':'ZZ-101'}[tamper]
+        applied=apply_replan(data,result.data)
+&gt;       assert not applied.ok
+E       AssertionError: assert not True
+E        +  where True = Result(ok=True, data=SystemData(courses={'CS101': Course(code='CS101', name='程式設計必修', credits=3, type='required', teac...'projector'], 'unavailable_slots': [], 'status': 'active'}}, activities={}, enrollment_log=[]), errors=[], warnings=[]).ok
+
+tests\test_f10_v14_acceptance.py:116: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14_acceptance" name="test_v14_all_event_changes_roundtrip_via_f6[course_full]" time="0.067" /><testcase classname="tests.test_f10_v14_acceptance" name="test_v14_all_event_changes_roundtrip_via_f6[course_time_change]" time="0.033" /><testcase classname="tests.test_f10_v14_acceptance" name="test_v14_all_event_changes_roundtrip_via_f6[room_unavailable]" time="0.035" /><testcase classname="tests.test_f10_v14_acceptance" name="test_v14_all_event_changes_roundtrip_via_f6[mandatory_activity]" time="0.033" /><testcase classname="tests.test_f10_v14_acceptance" name="test_relocation_save_failure_rolls_back_classrooms_and_courses" time="0.035" /><testcase classname="tests.test_f10_v14_acceptance" name="test_v14_version_and_four_demos_work_from_other_directory" time="0.035"><failure message="assert (2 == 0)&#10; +  where 2 = CompletedProcess(args=['C:\\Users\\HUSER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python....士班\\\\115_python\\\\小組\\\\project14-main\\\\github-project14\\\\v14_system.py': [Errno 2] No such file or directory\n&quot;).returncode">tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-54/test_v14_version_and_four_demo0')
+
+    @pytest.mark.boundary
+    def test_v14_version_and_four_demos_work_from_other_directory(tmp_path):
+        """V14-A06 v1.4正式入口顯示四事件、保留率與教室配置，且不建立正式資料。"""
+        script=Path(__file__).resolve().parents[1]/'v14_system.py'
+        v=subprocess.run([sys.executable,'-B','-X','utf8',str(script),'--version'],cwd=tmp_path,capture_output=True,text=True,encoding='utf8',timeout=15)
+&gt;       assert v.returncode==0 and v.stdout.strip()=='1.4.0'
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['C:\\Users\\HUSER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python....士班\\\\115_python\\\\小組\\\\project14-main\\\\github-project14\\\\v14_system.py': [Errno 2] No such file or directory\n").returncode
+
+tests\test_f10_v14_acceptance.py:158: AssertionError</failure></testcase><testcase classname="tests.test_f10_v14_acceptance" name="test_main_cli_uses_v14_room_and_strict_policies" time="0.003"><failure message="AssertionError: assert (None is True)&#10; +  where None = &lt;built-in method get of dict object at 0x00000211A23DD0C0&gt;('relocate_rooms')&#10; +    where &lt;built-in method get of dict object at 0x00000211A23DD0C0&gt; = {'campus_graph': CampusGraph(buildings={'GATE': '校門', 'ADM': '行政大樓', 'LIB': '圖書館', 'EE': '電機館', 'SCI': '科學館', 'ENG': '...: {'STU': 2, 'GYM': 6, 'DORM': 7}, 'GYM': {'CAF': 6, 'DORM': 5, 'ENG': 12}, 'DORM': {'GYM': 5, 'CAF': 7, 'GATE': 20}})}.get">tmp_path = WindowsPath('C:/Windows/Temp/pytest-of-HUSER/pytest-54/test_main_cli_uses_v14_room_an0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000211A1A609E0&gt;
+
+    @pytest.mark.boundary
+    def test_main_cli_uses_v14_room_and_strict_policies(tmp_path,monkeypatch):
+        """V14-A07 主選單F10入口預設採v1.4的重新配置與嚴格移動模式。"""
+        from scheduler import cli
+        data,event,rules=create_event_demo('room_unavailable');seen={};original=cli.plan_event
+        def observe(*args,**kwargs):seen.update(kwargs);return original(*args,**kwargs)
+        monkeypatch.setattr(cli,'plan_event',observe)
+        monkeypatch.setattr(cli,'_read_dynamic_event',lambda:event)
+        monkeypatch.setattr(cli,'_read_replan_criteria',lambda *_:rules)
+        monkeypatch.setattr('builtins.input',lambda _:'')
+        cli.run_events(data,str(tmp_path))
+&gt;       assert seen.get('relocate_rooms') is True and seen.get('strict_travel') is True
+E       AssertionError: assert (None is True)
+E        +  where None = &lt;built-in method get of dict object at 0x00000211A23DD0C0&gt;('relocate_rooms')
+E        +    where &lt;built-in method get of dict object at 0x00000211A23DD0C0&gt; = {'campus_graph': CampusGraph(buildings={'GATE': '校門', 'ADM': '行政大樓', 'LIB': '圖書館', 'EE': '電機館', 'SCI': '科學館', 'ENG': '...: {'STU': 2, 'GYM': 6, 'DORM': 7}, 'GYM': {'CAF': 6, 'DORM': 5, 'ENG': 12}, 'DORM': {'GYM': 5, 'CAF': 7, 'GATE': 20}})}.get
+
+tests\test_f10_v14_acceptance.py:176: AssertionError</failure></testcase></testsuite></testsuites>

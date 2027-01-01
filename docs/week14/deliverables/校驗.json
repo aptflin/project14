@@ -1,0 +1,17 @@
+{
+  "version": "1.4.0",
+  "code_source_commit": "64895d1b1c6d7deb990f314bfb37229f129a60c8",
+  "publication_branch": "feature/f10-v1.4-tdd",
+  "prepared_at_utc": "2027-01-01T03:29:42.935612+00:00",
+  "artifacts": [
+    {
+      "file": "系統_v1.4_F10.zip",
+      "bytes": 252197,
+      "sha256": "c2072684072f0681599c0800fac77fb0ad1fce976d85f88df6f7b9f6805d8afd",
+      "members": 132,
+      "word_files_in_archive": 0
+    }
+  ],
+  "scope": "程式、測試、TDD文字紀錄及HTML/JSON證據；本次不含Word與含Word的繳交壓縮檔。",
+  "historical_files": "第13週已存在於origin/main的檔案維持原歷史，不屬於本次新增上傳。"
+}

@@ -516,7 +516,9 @@ def test_all_four_demos_run_without_reading_or_writing_user_data(tmp_path):
     run = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(script), '--demo', 'all'],
                          cwd=tmp_path, capture_output=True, encoding='utf-8', timeout=15)
     assert run.returncode == 0, run.stderr
-    assert run.stdout.count('共同可行方案：1 組') == 4
+    # v1.4會列出多個合法教室配置；驗證四事件都有結果，不固定每事件只能有一解。
+    assert run.stdout.count('共同可行方案：') == 4
+    assert '教室重新配置 1 項' in run.stdout
     assert '未讀取或修改正式選課資料' in run.stdout
     assert not list(tmp_path.iterdir())
 

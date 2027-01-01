@@ -6,11 +6,12 @@ from math import isfinite
 from time import perf_counter
 
 from .adapters import system_data_from_records
-from .campus import CampusGraph
+from .campus import CampusGraph, travel_parameter_errors, unchecked_travel_items
 from .conflict import course_occupancy, student_occupancies
 from .event_rules import activity_occupancy, resource_errors, room_occupancies, schedule_errors, sorted_errors
 from .models import Activity, DynamicEvent, ReplanReport, SystemData
-from .replanning import search_replans
+from .replanning import search_replans, search_relocated_replans
+from .room_reallocation import apply_room_changes
 from .result import ErrorItem, Result
 from .storage_bridge import record_dict
 from .timeslot import format_slot, parse_slot
@@ -164,19 +165,43 @@ def _stage_event(data, event):
     return event, staged, affected, errors, warnings
 
 
+def _finish_preview(report, errors, warnings, started, time_limit):
+    """統一四事件的最後計時與Result；部分方案不允許選用。"""
+    report.elapsed_seconds=perf_counter()-started
+    if report.elapsed_seconds>=time_limit or not report.completed:
+        report.completed=False
+        report.plans=[]
+        errors=[ErrorItem('SEARCH_TIMEOUT','重新規劃逾時，含最後方案與排序；不得宣稱完整或套用')]
+    return Result(not errors,report,sorted_errors(errors),warnings)
+
+
+def _original_required(data, affected):
+    """必修保護從事件副本的原選課推導，不信任可編輯的預覽條件。"""
+    return {sid:{code for code in data.students[sid].enrolled_courses
+                 if data.courses[code].type=='required'} for sid in affected}
+
+
 def plan_event(data: SystemData, event: DynamicEvent | dict,
                criteria_by_student: dict | None = None, *, top_k: int = 3,
-               time_limit: float = 60, campus_graph: CampusGraph | None = None) -> Result:
+               time_limit: float = 60, campus_graph: CampusGraph | None = None,
+               relocate_rooms: bool = False, strict_travel: bool = False) -> Result:
     """預覽四類事件及共同可行的替代方案；原資料完全不變。
 
     event 欄位見 DynamicEvent；criteria_by_student 是學號對 F5 條件的字典。
     預設最低學分維持事件前總學分，額滿申請者另加欲選課學分；保留原必修。
     top_k 只限制輸出組數；time_limit 為整次規劃的軟性秒數上限。
+    v1.4正式入口設定relocate_rooms=True、strict_travel=True；API預設保留舊呼叫相容性。
+    教室方案只改受停用影響資源的教室，不改上課時間；保留率以學生－原課程配對計算。
     回傳 Result(data=ReplanReport)；錯誤含 INVALID_VALUE、NOT_FOUND、
     既有衝突代碼、NO_FEASIBLE_TIMETABLE、SEARCH_TIMEOUT。逾時禁止套用。
     """
     started = perf_counter()
+    parameter_errors=travel_parameter_errors(campus_graph,strict_travel)
+    if parameter_errors:
+        return Result(False,errors=parameter_errors)
     try:
+        if type(relocate_rooms) is not bool:
+            raise ValueError('relocate_rooms須為布林值')
         if type(top_k) is not int or top_k < 1:
             raise ValueError('輸出組數須為正整數')
         if type(time_limit) not in (int, float) or not isfinite(time_limit) or time_limit <= 0:
@@ -187,12 +212,15 @@ def plan_event(data: SystemData, event: DynamicEvent | dict,
     if errors:
         return Result(False, errors=sorted_errors(errors))
     report = ReplanReport(event, affected, deepcopy(data), staged,
-                          travel_checked=campus_graph is not None, campus_graph=deepcopy(campus_graph))
+                          travel_checked=campus_graph is not None, campus_graph=deepcopy(campus_graph),
+                          relocate_rooms=relocate_rooms,strict_travel=strict_travel)
     try:
-        errors = search_replans(report, criteria_by_student, top_k, started + time_limit)
+        search=(search_relocated_replans if relocate_rooms and event.event_type=='room_unavailable'
+                else search_replans)
+        errors = search(report, criteria_by_student, top_k, started + time_limit)
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
         return _invalid_result(exc, '重新規劃條件不合法')
-    return Result(not errors, report, sorted_errors(errors), warnings)
+    return _finish_preview(report,errors,warnings,started,time_limit)
 
 
 def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0) -> Result:
@@ -203,13 +231,27 @@ def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0)
     """
     if not isinstance(report, ReplanReport) or not report.completed:
         return Result(False, errors=[ErrorItem('INVALID_VALUE', '沒有已完成的重新規劃報告')])
+    parameter_errors=travel_parameter_errors(report.campus_graph,report.strict_travel)
+    if parameter_errors:
+        return Result(False,errors=parameter_errors)
     if data != report.source_data:
         return Result(False, errors=[ErrorItem('STALE_REPLAN', '預覽後資料已改變，請重新規劃')])
     if type(plan_index) is not int or not 0 <= plan_index < len(report.plans):
         return Result(False, errors=[ErrorItem('INVALID_VALUE', '方案編號不存在')])
     try:
         _, candidate, affected, errors, _ = _stage_event(data, report.event)
-        changes = report.plans[plan_index].students
+        plan=report.plans[plan_index]
+        if report.relocate_rooms and report.event.event_type=='room_unavailable':
+            errors.extend(apply_room_changes(candidate,report.event,plan.room_changes))
+            if report.strict_travel:
+                moved={(c.source_type,c.source_id) for c in plan.room_changes}
+                items=[o for o in room_occupancies(candidate) if (o.source_type,o.source_id) in moved]
+                errors.extend(ErrorItem('UNKNOWN_BUILDING',f'無法確認重新配置地點：{name}') for name in
+                              unchecked_travel_items(items,candidate.classrooms,report.campus_graph))
+        elif plan.room_changes:
+            raise ValueError('本事件不接受額外教室變更')
+        protected=_original_required(candidate,affected)
+        changes = plan.students
         if set(changes) != set(affected):
             raise ValueError('方案須包含所有受影響學生')
         for sid, change in changes.items():
@@ -219,7 +261,12 @@ def apply_replan(data: SystemData, report: ReplanReport, *, plan_index: int = 0)
                 raise ValueError(f'{sid} 方案課程不在允許清單或有重複')
             candidate.students[sid].enrolled_courses = sorted(codes)
         for sid in affected:
+            errors.extend(ErrorItem('REQUIRED_EXCLUDED',f'{sid} 不得移除原已選必修 {code}',related_id=code)
+                          for code in sorted(protected[sid]-set(candidate.students[sid].enrolled_courses)))
             errors.extend(schedule_errors(candidate, sid, report.students[sid].criteria, report.campus_graph))
+            if report.strict_travel:
+                errors.extend(ErrorItem('UNKNOWN_BUILDING',f'無法確認地點：{name}') for name in
+                              unchecked_travel_items(student_occupancies(candidate,sid),candidate.classrooms,report.campus_graph))
         if errors:
             return Result(False, errors=sorted_errors(errors))
         _append_history(candidate, report)
